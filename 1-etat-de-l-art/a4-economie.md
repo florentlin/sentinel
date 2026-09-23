@@ -25,7 +25,7 @@ Presque toutes les mesures chiffrées de ce domaine sont publiées par les édit
    | Exécution de code via MCP | −98,7 % (scénario illustratif) | −92 % de coût et 25/25 réussites contre 6/25 sur des fichiers de données |
    | Masquage des anciennes sorties d'outils | — | Même taux de succès qu'un résumé par LLM, pour moitié moins cher (étude indépendante) |
 
-   [anthropic-contextmgmt, anthropic-cost-doc, anthropic-advanced-tools, lindenbauer-2025-complexity — A/C]
+   [anthropic-2025-contextmgmt, anthropic-cost-doc, anthropic-advanced-tools, anthropic-2025-codeexec-mcp, lindenbauer-2025-complexity — A/C]
 4. **Les définitions d'outils sont un coût fixe à chaque requête.** 58 outils MCP représentent environ 55 000 tokens. L'API Cloudflare complète exposée en MCP en représente 1,17 million. Au-delà d'environ 10 000 tokens de définitions, il faut les charger à la demande ou exposer une API sous forme de code. [anthropic-advanced-tools, cloudflare-codemode — C]
 5. **La dette de prompt a un coût mesurable.** Des prompts écrits pour le modèle précédent coûtaient 36 % de plus par ticket sur le nouveau, sans gain. Après audit : 14 % de moins et 5 points de précision en plus. Retirer une consigne sur-obéie comme « vérifie deux fois » réduisait le coût d'environ un tiers. [anthropic-cost-doc — C]
 6. **La forme de la sortie compte.** Un mémo en 5 sections coûte 2,8 fois plus qu'une réponse d'une ligne, pour la même précision. [anthropic-cost-doc — C]

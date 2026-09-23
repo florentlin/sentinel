@@ -12,7 +12,7 @@
 4. **Isoler les contextes, partager des artefacts.** Un sous-agent rend un résumé de 1 000 à 2 000 tokens et des références (chemins, IDs). L'état durable vit hors contexte : graphe de tâches avec dépendances et réservations (claims), fichier de progression, liste de features en JSON, git. Communiquer davantage réduit les conflits de merge sans améliorer le succès. [anthropic-2025-context, anthropic-2025-harness, claudecode-agentteams, beads, khatua-2026-cooperbench — B/C]
 5. **Les échecs dominants sont sémantiques.** Dans CooperBench, 42 % viennent d'attentes erronées sur l'autre, 32 % d'engagements non tenus et 26 % de la communication. Dans MAST, 37 % des échecs relèvent du désalignement inter-agents. Worktrees et merge queues règlent les conflits de fichiers, pas les décisions implicites. [khatua-2026-cooperbench, cemri-2025-mast, cognition-2025-dont — A/B/C]
 6. **Un humain sollicité rarement, au bon moment, rapporte beaucoup.** Le taux de réussite monte de 30 % à 52 % avec un utilisateur simulé consulté dans seulement 10 % des tâches. Les primitives natives n'imposent aucun point de contrôle : dans Claude Code, le lead approuve le plan d'un teammate sans le relire. [mozannar-2025-magenticui, claudecode-agentteams — C]
-7. **Les plateformes convergent :** subagents en étoile, profondeur bornée (1 à 3 niveaux), messages courts, rapports d'agents sans autorité. Les agent teams de Claude Code restent expérimentales. A2A v1.0 (2026-03) sert les échanges entre organisations, pas le partage de contexte dans un projet. [claudecode-subagents, claudecode-agentteams, codex-subagents, opencode-agents, a2a — C]
+7. **Les plateformes convergent :** subagents en étoile, profondeur bornée (1 à 3 niveaux), messages courts, rapports d'agents sans autorité. Les agent teams de Claude Code restent expérimentales. A2A v1.0 (2026-03) sert les échanges entre organisations, pas le partage de contexte dans un projet. [claudecode-subagents, claudecode-agentteams, codex-subagents, opencode-agents, a2a-protocol — C]
 
 ## Approches
 
@@ -24,7 +24,7 @@
 | Planners / workers / judge | Workers indépendants, redémarrages périodiques | Grands chantiers autonomes, chiffres éditeur [cursor-2026-scaling] | Qualité non évaluée indépendamment |
 | Pairs + état partagé | Coordination par fichier et verrous | 20 agents au débit de 2 ou 3 [cursor-2026-scaling] ; −30 % [khatua-2026-cooperbench] | Contention, aversion au risque |
 | Pipeline de rôles (SOP) | PM → archi → dev → QA | Positif en 2023 [hong-2024-metagpt] ; neutre ou négatif en 2026 [teambench-2026] | Coût des handoffs, perte d'information |
-| Blackboard / pub-sub | Tableau partagé, abonnements par rôle | Préprints hors génie logiciel [han-2025-blackboard] | Aucune évaluation en génie logiciel |
+| Blackboard / pub-sub | Tableau partagé, abonnements par rôle | Préprints hors génie logiciel [blackboard-2025] | Aucune évaluation en génie logiciel |
 | Mémoire transactive | Annuaire « qui sait quoi » + dépôt partagé | Préprints 2026 [matm-2026] | Embryonnaire |
 
 ## Tensions

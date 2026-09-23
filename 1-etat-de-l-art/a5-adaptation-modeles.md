@@ -26,7 +26,7 @@
    - Anthropic : « CRITICAL: You MUST » provoque un sur-déclenchement des outils. Pour Fable 5.1, « prompts written for prior models are often too prescriptive and reduce output quality ».
    - Coût mesuré : +36 % par tâche avec des prompts de l'ancien modèle ([A4](a4-economie.md)).
 
-   [openai-gpt5-guide, openai-codex-guide, anthropic-prompting-doc, anthropic-cost-doc — C]
+   [openai-gpt5-guides, openai-codex-guide, anthropic-prompting-doc, anthropic-cost-doc — C]
 5. **Ce mécanisme explique le cas observé avec GPT-5.6 Sol et OmO** : environ 4 h de réflexion avec la surcouche, contre moins d'une heure avec un seul prompt et sans surcouche, pour le même résultat. Une surcouche conçue pour des modèles plus faibles (consignes impératives, plans imposés, délégation systématique) fait dépenser au modèle récent du raisonnement pour concilier ses consignes. C'est une hypothèse plausible et cohérente avec les guides, mais non mesurée (voir [A6](a6-perennite.md)).
 
 ### Paysage des modèles (2026-09)
