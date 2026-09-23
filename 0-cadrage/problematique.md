@@ -1,5 +1,7 @@
 # Problématique
 
+Version 1 — 2026-09-23, révisée après l'[état de l'art](../1-etat-de-l-art/README.md).
+
 ## Contexte
 
 Projets clients à plusieurs rôles (chef de projet, conception, design, dev, QA…). Les informations arrivent au fil des réunions et des échanges ; la documentation client est abondante, hétérogène, parfois contradictoire. Les agents IA sont efficaces sur des tâches isolées ; l'enjeu est leur efficacité à l'échelle d'un projet.
@@ -18,26 +20,31 @@ Projets clients à plusieurs rôles (chef de projet, conception, design, dev, QA
 | QR8 | Socle et spécialisation | Quel socle commun, et quelle mise en place par typologie de projet ? |
 | QR9 | Sécurité et confidentialité | Quelles contraintes imposent les données et projets clients ? |
 
-## Hypothèses de travail
+## Hypothèses
 
-À confirmer ou réfuter par l'état de l'art, puis par le POC.
+À tester par le POC. Entre parenthèses : ce qui a changé par rapport à la version 0.
 
-- **H1 (QR1)** — Un état de projet partagé, structuré et en ajout seul, consulté via des vues par rôle, suffit à la coordination pour un coût de contexte très inférieur au partage d'historiques.
-- **H2 (QR2)** — Des assertions datées et sourcées, avec remplacement explicite, réduisent les erreurs dues aux contradictions par rapport à l'accès aux documents bruts.
-- **H3 (QR3)** — Des fichiers conventionnels (AGENTS.md, skills, MCP) couvrent l'essentiel ; les spécificités de plateforme restent des adaptateurs optionnels.
-- **H4 (QR4, QR5)** — Router chaque tâche vers le modèle et l'effort adaptés réduit le coût sans perte de qualité ; les décisions de contrôle (router, relancer, escalader, arrêter) peuvent être confiées à des modèles légers.
-- **H5 (QR6)** — La valeur d'un composant de harness décroît, jusqu'à devenir négative, avec la capacité du modèle : chaque composant se justifie par ablation, rejouée à chaque nouveau modèle.
-- **H6 (QR8)** — La spécialisation par typologie de projet relève de connaissances (gabarits, glossaires, checklists) plutôt que de workflows distincts.
+- **H1 (QR1)** — Les rôles du projet se coordonnent par un état de projet externe (état, journal, annuaire, assertions) servi en vues par rôle ; les agents, eux, sont découpés par contexte, avec un écrivain par zone et une vérification à contexte propre. On obtient ainsi moins d'erreurs d'attente et moins de tokens qu'avec un pipeline de rôles ou une messagerie libre. *(v0 ne distinguait pas rôles du projet et découpage des agents.)*
+- **H2 (QR2)** — Des assertions datées, sourcées et hiérarchisées (date de validité × autorité), filtrées avant d'entrer dans le contexte, avec un arbitrage humain des conflits, produisent moins d'erreurs dues aux contradictions et aux informations périmées que l'accès aux documents bruts, même avec 1 M tokens de contexte. *(Ajout de l'autorité et du filtrage préalable.)*
+- **H3 (QR3)** — `AGENTS.md`, des skills conformes à la spec et MCP suffisent au fonctionnement ; les adaptateurs par outil n'améliorent que l'ergonomie et ne portent aucune règle de sécurité.
+- **H4 (QR4, QR5)** — À qualité égale, le coût par tâche réussie baisse surtout grâce à trois leviers : une architecture pensée pour le cache, un audit anti-surcharge des instructions, un effort bas avec escalade sur échec vérifiable. Un modèle de décision léger, calibré sur nos données, tranche les micro-décisions aux extrêmes. *(Leviers précisés et hiérarchisés.)*
+- **H5 (QR6)** — Les composants « béquille » (consignes de comportement, orchestration imposée) perdent leur valeur en une ou deux générations de modèles et peuvent devenir nuisibles ; les composants « environnement » (outils, tests, état, connaissance projet) la gardent. Une ablation composant par composant, rejouée à chaque nouveau modèle, suffit à tenir le dispositif à jour. *(Distinction béquille / environnement.)*
+- **H6 (QR8)** — La spécialisation par typologie de projet relève de connaissances (gabarits, glossaires, checklists, hiérarchie des sources) et du niveau de cérémonie, plutôt que de workflows distincts.
+- **H7 (QR9)** — Séparer l'agent qui lit du contenu non fiable de celui qui agit, et isoler l'exécution, coûte peu en efficacité sur les tâches d'agence. *(Nouvelle.)*
+
+QR7 n'a pas d'hypothèse propre : c'est la méthode ([méthodologie](methodologie.md)).
 
 ## Forme envisagée
 
-Hypothèse de travail. Trois couches, de la plus durable à la plus périssable :
+Un modèle en trois couches, de la plus durable à la plus périssable. L'état de l'art confirme cette séparation ([A6](../1-etat-de-l-art/a6-perennite.md)). La spécification se trouve dans le [modèle v0](../2-poc/modele-v0.md).
 
 | Couche | Contenu | Durée de vie |
 |---|---|---|
-| Connaissance projet | Faits datés et sourcés, décisions, glossaire, état d'avancement | Le projet |
-| Protocoles | Coordination des rôles, intégration des nouvelles informations, arbitrage des contradictions | Plusieurs générations de modèles |
-| Adaptateurs | Spécificités plateforme et modèle : skills, hooks, subagents, prompts | Jusqu'au prochain modèle |
+| Connaissance projet | Assertions datées et sourcées, décisions, glossaire, état, journal | Le projet |
+| Protocoles | Intégrer une source, arbitrer, prendre son poste, passer la main, vérifier | Plusieurs générations de modèles |
+| Adaptateurs | Fichiers propres à chaque outil, réglages de modèle et d'effort, skills spécifiques | Jusqu'au prochain modèle ; justifiés par une mesure |
+
+Un pack par typologie de projet s'ajoute aux deux premières couches, sous forme de connaissances (H6).
 
 ## Périmètre
 

@@ -1,0 +1,3 @@
+# Conflits et questions à arbitrer par un humain.
+# Champs : id, titre, statut (ouverte|fermee), sujet, assertions, roles, ouverte_le, fermee_le, decision (fichier de decisions/).
+[]

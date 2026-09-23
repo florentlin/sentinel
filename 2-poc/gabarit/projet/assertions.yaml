@@ -1,0 +1,5 @@
+# Faits, exigences et contraintes du projet. Jamais supprimés : statut remplacee ou abandonnee.
+# Champs : id, enonce, sujet, statut (proposee|validee|contestee|remplacee|abandonnee),
+#          valide_depuis (date de l'événement), source, auteur, autorite (1-7), remplace, roles.
+# Vérifier après chaque modification : python3 outils/projet.py verifier
+[]

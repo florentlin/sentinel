@@ -1,16 +1,23 @@
 # POC
 
-Non démarré. Conçu à l'issue de l'état de l'art ; protocole dans la [méthodologie](../0-cadrage/methodologie.md).
+État au 2026-09-23 : conçu, pas encore exécuté. Il attend le choix des modèles, des plateformes et du budget ([protocole](protocole.md#à-décider-avant-de-lancer)).
 
-## Pistes
+| Fichier | Contenu |
+|---|---|
+| [`modele-v0.md`](modele-v0.md) | Spécification du modèle : principes, trois couches, adaptateurs, routage de départ |
+| [`gabarit/`](gabarit/) | Le modèle prêt à l'emploi : `projet/`, skills (`.agents/skills/`), `outils/projet.py`, `AGENTS.md` |
+| [`registre-hypotheses.md`](registre-hypotheses.md) | L'hypothèse derrière chaque composant et son résultat d'ablation |
+| [`protocole.md`](protocole.md) | Conditions, expériences E1 à E7, mesures, procédure |
+| [`scenario/`](scenario/) | Projet fictif : 12 entrées, 7 contradictions, 3 points de contrôle, vérité terrain |
 
-À confirmer après l'état de l'art. Une piste par hypothèse ([problématique](../0-cadrage/problematique.md)).
+## Vérifications déjà faites
 
-| Piste | Hypothèse | Expérience | Mesures clés |
-|---|---|---|---|
-| E1 | H1 | Rôles PM, dev, QA sur le scénario de référence : contexte partagé complet vs état structuré et vues par rôle vs isolement | Tokens, doublons, conflits, décisions ignorées |
-| E2 | H2 | Flux d'entrées à contradictions injectées : documents bruts vs registre d'assertions datées | Contradictions détectées, informations obsolètes utilisées |
-| E3 | H3 | Même socle sur Claude Code, Codex, OpenCode, API | Écarts de résultat, effort d'adaptation |
-| E4 | H4 | Routage modèle/effort par tâche, décisions de contrôle par un modèle léger vs modèle unique au maximum | Coût, qualité, temps |
-| E5 | H5 | Harness aucun / léger / complet, sur plusieurs modèles | Qualité, temps, tokens |
-| E6 | H6 | Mise en place sur deux typologies de projet | Part de connaissances vs de workflows modifiés |
+- `projet.py verifier` accepte la solution de référence du scénario : 47 assertions, 4 questions, aucune erreur.
+- `projet.py vue --date` restitue les états attendus à J1 et J2.
+- `projet.py a-revoir` repère les livrables qui citent une assertion remplacée.
+
+## Limites connues
+
+- La vue datée (`--date`) utilise les statuts actuels ; l'historique exact vient de git.
+- Il n'est pas encore vérifié que Claude Code suit le lien symbolique `.claude/skills` vers `.agents/skills`.
+- Le scénario et le modèle ont le même auteur (voir [scénario, limites](scenario/README.md#limites)).
