@@ -41,6 +41,7 @@ Pour chacun de ces points, aucune étude publique n'a été trouvée. Chacun peu
 
 ## Limites de cette collecte
 
+- **Poids des éditeurs.** Sur les 179 sources du [registre](sources.md), 24 sont évaluées par les pairs (A), 29 sont des préprints ou des benchmarks (B), 85 viennent d'éditeurs ou d'autres sources officielles (C) et 41 de la communauté ou de la presse (D).
 - **Accès restreint.** Le proxy réseau bloquait de nombreux sites : arxiv.org, openai.com, metr.org, les docs Cursor, entre autres. Plusieurs chiffres viennent donc de résumés de moteur de recherche. Ils sont signalés dans les notes et doivent être vérifiés dans la source primaire avant le papier.
 - **Recherche tronquée.** Le budget de recherches web de la session s'est épuisé avant la fin de la collecte : certains articles ne sont cités que par leur titre.
 - **Récence.** Les modèles de septembre 2026 (Opus 5.5, GPT-6) sont sortis la veille de la collecte. Aucune mesure indépendante n'existe encore à leur sujet.

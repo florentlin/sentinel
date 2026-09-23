@@ -4,6 +4,8 @@ Comment travailler efficacement avec des agents IA sur des projets.
 
 Démarche académique : **état de l'art → POC → papier**.
 
+**Relecture en cours :** voir [RELECTURE.md](RELECTURE.md).
+
 ## Questions de recherche
 
 1. **Coordination** — des rôles parallèles ou dépendants, informés des autres sans saturer leur contexte.
@@ -23,8 +25,8 @@ Détail, hypothèses et forme envisagée : [problématique](0-cadrage/problemati
 | Dossier | Contenu |
 |---|---|
 | [`0-cadrage/`](0-cadrage/) | Problématique, méthodologie, glossaire |
-| [`1-etat-de-l-art/`](1-etat-de-l-art/) | Synthèses par axe, outils, sources ; notes brutes datées dans `collecte/` |
-| [`2-poc/`](2-poc/) | Expérimentations |
+| [`1-etat-de-l-art/`](1-etat-de-l-art/) | Synthèse transversale, synthèses par axe, outils, sources ; notes brutes datées dans `collecte/` |
+| [`2-poc/`](2-poc/) | Modèle v0, gabarit, registre des hypothèses, protocole, scénario de référence |
 | [`3-papier/`](3-papier/) | Rédaction |
 | [`decisions/`](decisions/) | Décisions structurantes (ADR) |
 
@@ -34,7 +36,7 @@ Détail, hypothèses et forme envisagée : [problématique](0-cadrage/problemati
 
 | Phase | État |
 |---|---|
-| Cadrage | v0 — 2026-09-23 |
-| État de l'art | Collecte initiale — 2026-09-23 |
-| POC | Non démarré |
+| Cadrage | v1 — 2026-09-23 : hypothèses révisées après l'état de l'art |
+| État de l'art | Première revue complète — 2026-09-23 : 9 axes, 179 sources |
+| POC | Conçu, non exécuté : modèle v0, gabarit testé, scénario, protocole |
 | Papier | Non démarré |

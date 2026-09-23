@@ -5,7 +5,8 @@ Research repo: how to work efficiently with AI agents on projects. Phases: state
 ## Layout
 - `0-cadrage/`: research questions QR1–QR9, hypotheses, methodology, glossary.
 - `1-etat-de-l-art/`: one synthesis per axis (`aN-*.md`), `outils.md`, `sources.md`; raw notes in `collecte/<date>/`.
-- `2-poc/`, `3-papier/`: next phases.
+- `2-poc/`: model v0 spec, `gabarit/` (template, tested with `outils/projet.py`), protocol, `scenario/` (fictional project). Never put `scenario/verite-terrain/` in the context of an agent under evaluation.
+- `3-papier/`: paper.
 - `decisions/`: ADRs `NNNN-slug.md`, same format as `0001`.
 
 ## Writing
