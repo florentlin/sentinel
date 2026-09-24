@@ -98,7 +98,7 @@ Minces et jetables : chacun se justifie par une mesure.
 | Élément | Socle | Claude Code | Codex | OpenCode | API directe |
 |---|---|---|---|---|---|
 | Règles | `AGENTS.md` | `CLAUDE.md` = `@AGENTS.md` | Natif | Natif | Injecté dans le prompt système |
-| Protocoles | `.agents/skills/` | `.claude/skills` : lien symbolique, à valider | Natif | Natif | Chargement par le client applicatif |
+| Protocoles | `.agents/skills/` | Lien `.claude/skills` → `../.agents/skills` (vérifié, [capture](capture/README.md)) | Natif | Natif | Chargement par le client applicatif |
 | Vues, vérifications | `outils/projet.py` | Shell | Shell | Shell | Appel direct |
 | Modèle et effort | Table ci-dessous | Réglages, sous-agents | Profils `config.toml` | Configuration par agent | Paramètres d'API |
 | Sécurité | Conteneur, proxy de sortie, politique centrale | Réglages gérés, sandbox | `requirements.toml`, sandbox | Permissions ; conteneur obligatoire (pas de sandbox) | Passerelle |

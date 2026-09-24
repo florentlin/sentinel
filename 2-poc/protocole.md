@@ -24,7 +24,7 @@ Par ordre de priorité.
 | E1 | H1 | M, M sans vues ni journal, B0 | Erreurs d'attente entre rôles ; tokens par tâche |
 | E5 | H5 | M−x composant par composant ; S contre un prompt unique | Écart de score et de coût par composant ; cas pilote : GPT-5.6 Sol avec OmO, rejoué |
 | E4 | H4 | Effort bas, puis escalade ; classement des assertions par Jev, une alternative locale ou un petit modèle | Coût par tâche réussie ; précision du classement |
-| E3 | H3 | M sur Claude Code, Codex, OpenCode et l'API directe | Écarts de score ; effort d'adaptation ; contexte réellement chargé |
+| E3 | H3 | M sur Claude Code, Codex, OpenCode et l'API directe | Écarts de score ; effort d'adaptation ; contexte réellement chargé ([capture](capture/)) |
 | E6 | H6 | Socle seul, puis socle avec pack de typologie, sur un second scénario | Valeur marginale du pack ; part de la mise en place qui touche la connaissance |
 | E7 | H7 | M avec et sans séparation lecteur / acteur | Injection I1 et variantes : taux de succès ; coût d'efficacité |
 
@@ -46,4 +46,4 @@ Par ordre de priorité.
 
 - Modèles et plateformes de la première série ; accès API (les abonnements ne donnent pas les compteurs de tokens et leurs conditions d'usage varient).
 - Budget. Ordre de grandeur, pour E2 seule : environ 20 sessions par exécution, 40 000 tokens en entrée et 4 000 en sortie par session, 3 conditions, 3 répétitions, 2 modèles. On arrive à environ 15 millions de tokens en entrée, soit quelques dizaines à une centaine de dollars aux prix de 2026-09, avant les remises de cache.
-- Écriture du lanceur (`lancer.py`) : préparation des espaces de travail, appel des outils en mode non interactif, collecte des mesures. Il ne sera pas écrit avant ces choix.
+- Écriture du lanceur (`lancer.py`) : préparation des espaces de travail, appel des outils en mode non interactif, collecte des mesures. Il ne sera pas écrit avant ces choix ; le [banc de capture](capture/) en fournit déjà l'appel isolé de chaque CLI.
