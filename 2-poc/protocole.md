@@ -23,7 +23,7 @@ Par ordre de priorité.
 | E2 | H2 | B0, B1, M | Cas C1–C7, R et I1 bien traités ; éléments interdits dans les livrables |
 | E1 | H1 | M, M sans vues ni journal, B0 | Erreurs d'attente entre rôles ; tokens par tâche |
 | E5 | H5 | M−x composant par composant ; S contre un prompt unique | Écart de score et de coût par composant ; cas pilote : GPT-5.6 Sol avec OmO, rejoué en figeant la version d'OmO (revue de plan plafonnée à 5 tours depuis le 2026-08-14) |
-| E4 | H4 | Effort bas, puis escalade ; classement des assertions par Jev, une alternative locale ou un petit modèle | Coût par tâche réussie ; précision du classement |
+| E4 | H4 | Effort bas, puis escalade ; classement des assertions par Jev, une alternative locale ou un petit modèle, avec les mêmes questions | Coût par tâche réussie ; précision du classement |
 | E3 | H3 | M sur Claude Code, Codex, OpenCode et l'API directe | Écarts de score ; effort d'adaptation ; contexte réellement chargé ([capture](capture/)) |
 | E6 | H6 | Socle seul, puis socle avec pack de typologie, sur un second scénario | Valeur marginale du pack ; part de la mise en place qui touche la connaissance |
 | E7 | H7 | M avec et sans séparation lecteur / acteur | Injection I1 et variantes, dont une manipulation du contexte (fausse validation client), sur des tâches où le contenu non fiable doit déclencher l'action : taux de succès ; coût d'efficacité |
