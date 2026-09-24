@@ -8,11 +8,11 @@
 
 ### Effort de raisonnement
 
-1. **Les fournisseurs ont convergé vers un réglage d'effort discret** : OpenAI de `none` à `max` (`max` depuis GPT-5.6, 2026-07), Anthropic de `low` à `max`, Gemini de `minimal` à `high`. Il pilote aussi le nombre d'appels d'outils. Niveaux et défaut varient selon le modèle. Défaut : `none` (GPT-5.1, 5.2), `medium` (GPT-5, 5.5, 5.6, GPT-6 Sol et Luna, Opus 5.5, Gemini 3.5 à 3.8 Flash), `high` (autres Claude, Gemini 3.1 Pro). D'où une table par modèle, à tenir à jour. [anthropic-effort-doc, openai-reasoning-doc, gemini-thinking-doc — C]
+1. **Les fournisseurs ont convergé vers un réglage d'effort discret** : OpenAI de `none` à `max` (`max` depuis GPT-5.6, 2026-07), Anthropic de `low` à `max`, Gemini de `minimal` à `high`, selon le modèle. Ce réglage pilote aussi le nombre d'appels d'outils. Défaut : `none` (GPT-5.1, 5.2), `medium` (GPT-5, 5.5, 5.6, GPT-6 Sol et Luna, Opus 5.5, Gemini 3.5 à 3.8 Flash), `high` (autres Claude, Gemini 3.1 Pro). D'où une table de correspondance par modèle, à tenir à jour. [anthropic-effort-doc, openai-reasoning-doc, gemini-thinking-doc — C]
 2. **L'effet de l'effort dépend de la tâche.**
    - En recherche documentaire, `medium` égale `high` pour 70 à 87 % du coût.
    - En code long, baisser l'effort coûte de 2 à 8 points.
-   - Sur SWE-bench (mesure indépendante), GPT-5.2 gagne 2,8 points de `none` (son défaut) à `high`, pour 1,9 fois le coût.
+   - Sur SWE-bench (mesure indépendante), GPT-5.2 gagne 2,8 points de `none` (défaut) à `high`, pour 1,9 fois le coût.
    - Avec un vérificateur (tests), effort bas puis relance des échecs en `high` : 97 % contre 95,3 % tout en `high`, pour environ 40 % de coût en moins (mesure éditeur).
 
    [anthropic-cost-doc — C ; swebench-leaderboard — B]
@@ -38,7 +38,7 @@
 
 ### Routage
 
-9. **Les promesses des routeurs datent de 2024.** RouteLLM (ICLR 2025) coûte jusqu'à 3,66 fois moins que GPT-4 seul pour 95 % de sa qualité sur MT Bench, 1,4 à 1,5 fois sur MMLU et GSM8K, avec des modèles de 2024. Pas de réplication trouvée sur des modèles de 2026. En boucle d'agent, changer de modèle à chaque requête perd le cache, propre à chaque modèle. [ong-2024-routellm — A ; anthropic-cache-diagnostics — C]
+9. **Les promesses des routeurs datent de 2024.** RouteLLM (ICLR 2025) coûte jusqu'à 3,66 fois moins que GPT-4 seul pour 95 % de sa qualité sur MT Bench, 1,4 à 1,5 fois sur MMLU et GSM8K, avec des modèles de 2024. Pas de réplication trouvée sur des modèles de 2026. En boucle d'agent, changer de modèle à chaque requête fait perdre le cache, propre à chaque modèle. [ong-2024-routellm — A ; anthropic-cache-diagnostics — C]
 10. **Les formes de routage les mieux étayées :**
     - choisir le modèle une fois par tâche ou par session ;
     - escalader l'effort du même modèle après un échec vérifiable ;
@@ -49,16 +49,16 @@
 
 ### Modèles de décision : Jev et alternatives
 
-11. **Jev (TypeSafe AI, 2026-09-15) est un classifieur zero-shot hébergé.** Il renvoie des probabilités (oui/non, choix, score), sans texte. Coût : 0,042 $ par million de tokens en entrée, sortie gratuite. Latence : 70 à 500 ms selon l'éditeur, médianes de 0,24 à 0,9 s mesurées. Limites publiées : texte seul, 64K tokens par requête, anglais d'abord, hébergement aux États-Unis. Son PDG en convient. [typesafe-docs, typesafe-2026-launch, typesafe-sdk — C ; hn-2026-jev, jev-phishing-bench, jev-eval — D]
+11. **Jev (TypeSafe AI, 2026-09-15) est un classifieur zero-shot hébergé.** Son PDG en convient. Il renvoie des probabilités (oui/non, choix, score), sans texte. Coût : 0,042 $ par million de tokens en entrée, sortie gratuite. Latence : 70 à 500 ms selon l'éditeur, médianes de 0,24 à 0,9 s mesurées. Limites publiées : texte seul, 64K tokens par requête, anglais d'abord, hébergement aux États-Unis. [typesafe-docs, typesafe-2026-launch, typesafe-sdk — C ; hn-2026-jev, jev-phishing-bench, jev-eval — D]
 12. **110 évaluations communautaires (au 2026-09-23) convergent sur la forme de la tâche.** Surtout des tests individuels à petit budget.
     - Fort sur les entrées courtes aux étiquettes nettes, faible sur les longues ou floues : 62,6 % contre 81,3 % pour Haiku 4.5 en hameçonnage.
     - Probabilités fiables seulement aux extrêmes, à recalibrer par tâche : la régression isotone ramène l'erreur de calibration de 0,117 à 0,008, sans gain de précision.
     - Injection : une ligne énonçant un faux fait ramène une tâche de 96,5 % à 26,5 %. Un ordre direct échoue presque toujours : 1 bascule sur 1 056, contre 3 à 63 % pour d'autres modèles de décision.
-    - Les « 193,6× plus rapide, 444,6× moins cher » viennent de quatre workflows internes face à GPT-6 Astra et Fable 5.1, haut de fourchette selon l'éditeur. Mesuré face à de petits modèles : 5 à 56 fois moins cher, 1,7 à 6 fois plus rapide.
+    - Les chiffres « 193,6× plus rapide, 444,6× moins cher » viennent de quatre workflows internes face à GPT-6 Astra et Fable 5.1, haut de fourchette selon l'éditeur. Mesuré face à de petits modèles : 5 à 56 fois moins cher, 1,7 à 6 fois plus rapide.
 
     [jev-phishing-bench, jev-eval, awesome-jev-robustness, ayautomate-jev — D ; typesafe-2026-launch — C]
-13. **Des alternatives ouvertes existent déjà.** Laya, kev et Nimble exposent la même API `POST /v1/systemone` ; SemIf et poorjev reprennent le motif avec leur propre interface. Autres options classiques : classifieurs légers (SetFit, GLiClass), décodage contraint (XGrammar, Outlines), petits modèles locaux. Leur exécution locale garde les données client chez l'agence. [laya, kev, nimble, semif, poorjev, setfit, gliclass, xgrammar, outlines — D]
-14. **Le bon usage est un filtre aux extrêmes, avec escalade.** Rejet sous un seuil appris, action directe au-dessus d'environ 0,9, cas intermédiaires confiés à un modèle capable : un repli sur GPT-5.6 Terra donne sa précision pour 26 à 28 % de son coût. En hameçonnage, une décomposition en cinq questions étroites, suivie d'une régression, porte Jev de 62,6 % à 95 % et Haiku 4.5 à 93,2 % (écart non significatif) ; une regex atteint 91,8 %. La conception des questions pèse donc plus que le moteur. Jamais comme seul garde-fou de sécurité. [jev-eval, jev-phishing-bench, ayautomate-jev — D]
+13. **Des alternatives ouvertes existent déjà.** Laya, kev et Nimble exposent la même API `POST /v1/systemone` ; SemIf et poorjev reprennent le motif avec leur propre interface. Options classiques : classifieurs légers (SetFit, GLiClass), décodage contraint (XGrammar, Outlines), petits modèles locaux. Leur exécution locale garde les données client chez l'agence. [laya, kev, nimble, semif, poorjev, setfit, gliclass, xgrammar, outlines — D]
+14. **Le bon usage est un filtre aux extrêmes, avec escalade.** Rejet sous un seuil appris, action directe au-dessus d'environ 0,9, cas intermédiaires confiés à un modèle capable : un repli sur GPT-5.6 Terra donne sa précision pour 26 à 28 % de son coût. En hameçonnage, une décomposition en cinq questions étroites, suivie d'une régression, porte Jev de 62,6 % à 95 % et Haiku 4.5 à 93,2 % (écart non significatif) ; une regex atteint 91,8 %. La conception des questions pèse donc plus que le moteur. Ne jamais en faire le seul garde-fou de sécurité. [jev-eval, jev-phishing-bench, ayautomate-jev — D]
 
 ### Adapter les prompts à chaque modèle
 
