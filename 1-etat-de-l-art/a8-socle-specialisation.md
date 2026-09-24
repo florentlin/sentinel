@@ -35,7 +35,7 @@
 ## Implications
 
 - **Socle** : le [modèle v0](../2-poc/modele-v0.md) — connaissance projet, protocoles, adaptateurs sur fichiers standard.
-- **Pack de typologie** : un dossier de connaissances (glossaire type, checklists, hiérarchie des sources par défaut, rôles, critères d'acceptation types) et un niveau de cérémonie. Pas de workflow propre (H6). Précédents : profils d'Agent OS, Compound Packs.
+- **Pack de typologie** : un dossier de connaissances (glossaire type, checklists, hiérarchie des sources par défaut, rôles, critères d'acceptation types) et un niveau de cérémonie. Pas de workflow propre (H6), alors que Spec Kit et Archon spécialisent aussi par des workflows : H6 reste à tester. Précédents : profils d'Agent OS, Compound Packs.
 - **Deux chemins de cérémonie** : court (proposition, tâches, implémentation testée, revue) et complet (brief, spec, architecture, lots), avec une règle de bascule explicite.
 - **Capitalisation** : à chaque fin de projet, proposer des ajouts au pack, validés par un humain.
 
