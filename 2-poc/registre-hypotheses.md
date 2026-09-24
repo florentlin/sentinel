@@ -15,5 +15,6 @@ Chaque composant du [modèle v0](modele-v0.md) repose sur une hypothèse. Un com
 | `projet.py verifier` | Des contrôles déterministes évitent les erreurs de structure | Environnement | E5 | Non mesuré |
 | `Couvre :` + `projet.py a-revoir` | Sans lien explicite, les livrables qui dépendent d'une information remplacée ne sont pas revus | Environnement | E2 | Non mesuré |
 | `AGENTS.md` minimal | Les conventions non déductibles doivent être écrites ; le reste nuit | Environnement | E3, E5 | Non mesuré |
+| Adaptateurs : lien `.claude/skills`, `CLAUDE.md` = `@AGENTS.md` | Sans eux, un outil ne charge pas tout le socle | Environnement | E3 | Chargement vérifié le 2026-09-24 ([capture](capture/README.md)) : le lien est nécessaire à Claude Code ; `CLAUDE.md` est facultatif depuis la v2.1.281. Effet sur les tâches non mesuré |
 | Routage : modèle de décision pour classer | Un classifieur léger suffit pour les cas tranchés | Économie | E4 | Non mesuré |
 | Séparation lecteur / acteur | Casse la trifecta à faible coût d'efficacité | Sécurité | E7 | Non mesuré |

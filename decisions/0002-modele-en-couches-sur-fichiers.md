@@ -11,7 +11,7 @@ L'état de l'art converge : isoler les contextes et partager des artefacts ; sé
 
 1. Trois couches : connaissance projet (`projet/`), protocoles (skills), adaptateurs par outil ([modèle v0](../2-poc/modele-v0.md)).
 2. La connaissance est stockée en assertions YAML, avec une date de validité et une autorité ; la date d'enregistrement vient de git. Pas de base vectorielle ni de graphe en v0.
-3. Les skills sont au format Agent Skills dans `.agents/skills/`, avec un lien `.claude/skills` pour Claude Code.
+3. Les skills sont au format Agent Skills dans `.agents/skills/`, avec un lien `.claude/skills` pour Claude Code (vérifié en 2.1.281 ; seuls les liens par skill sont documentés).
 4. Les contrôles sont confiés à un script déterministe (`projet.py`) plutôt qu'à des consignes.
 
 ## Conséquences

@@ -21,4 +21,5 @@
 ## Limites connues
 
 - La vue datée (`--date`) utilise les statuts actuels ; l'historique exact vient de git.
+- Sous Windows, un clone sans `core.symlinks` transforme le lien `.claude/skills` en fichier texte : Claude Code ne voit alors aucun skill. Copier le dossier dans ce cas.
 - Le scénario et le modèle ont le même auteur (voir [scénario, limites](scenario/README.md#limites)).

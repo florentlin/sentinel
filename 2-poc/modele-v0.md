@@ -11,7 +11,7 @@ Proposition à tester par le POC, déduite de l'[état de l'art](../1-etat-de-l-
 | P3 | Filtrer avant d'injecter : un agent ne voit que l'information valide et utile à sa tâche. | [A2](../1-etat-de-l-art/a2-contexte-evolutif.md) |
 | P4 | Chaque information a une date de validité et une autorité. | A2 |
 | P5 | Séparer le durable (connaissance, environnement) du périssable (consignes, adaptateurs). | [A6](../1-etat-de-l-art/a6-perennite.md) |
-| P6 | Des instructions minimales, écrites par des humains. | A2, [A5](../1-etat-de-l-art/a5-adaptation-modeles.md) |
+| P6 | Des instructions minimales, écrites ou relues par des humains et évaluées avant adoption. | A2, [A5](../1-etat-de-l-art/a5-adaptation-modeles.md) |
 | P7 | Contrôler par des vérifications déterministes plutôt que par des consignes. | A1, A6 |
 | P8 | L'humain valide aux frontières : spec, plan, fusion, arbitrage. | A1, [A9](../1-etat-de-l-art/a9-securite.md) |
 | P9 | L'agent qui lit du contenu non fiable n'agit pas ; celui qui agit ne le lit pas. | A9 |
@@ -97,11 +97,11 @@ Minces et jetables : chacun se justifie par une mesure.
 
 | Élément | Socle | Claude Code | Codex | OpenCode | API directe |
 |---|---|---|---|---|---|
-| Règles | `AGENTS.md` | `CLAUDE.md` = `@AGENTS.md` | Natif | Natif | Injecté dans le prompt système |
-| Protocoles | `.agents/skills/` | Lien `.claude/skills` → `../.agents/skills` (vérifié, [capture](capture/README.md)) | Natif | Natif | Chargement par le client applicatif |
+| Règles | `AGENTS.md` | `CLAUDE.md` = `@AGENTS.md` dans chaque dossier doté d'un `AGENTS.md` | Natif, de la racine au dossier de lancement | Natif | Injecté dans le prompt système |
+| Protocoles | `.agents/skills/` | Lien `.claude/skills` → `../.agents/skills`, qui fonctionne sans être documenté ([capture](capture/README.md)) | Natif | Natif (lit aussi `.claude/skills/`) | Chargement par le client applicatif |
 | Vues, vérifications | `outils/projet.py` | Shell | Shell | Shell | Appel direct |
-| Modèle et effort | Table ci-dessous | Réglages, sous-agents | Profils `config.toml` | Configuration par agent | Paramètres d'API |
-| Sécurité | Conteneur, proxy de sortie, politique centrale | Réglages gérés, sandbox | `requirements.toml`, sandbox | Permissions ; conteneur obligatoire (pas de sandbox) | Passerelle |
+| Modèle et effort | Table ci-dessous | Réglages, sous-agents | `.codex/config.toml` (projet de confiance), `.codex/agents/*.toml` | Configuration par agent | Paramètres d'API |
+| Sécurité | Conteneur, proxy de sortie, politique centrale | Réglages gérés ; sandbox à activer (désactivé par défaut) | `requirements.toml`, sandbox | Permissions ; conteneur obligatoire (pas de sandbox) | Passerelle |
 
 ### Routage de départ
 
