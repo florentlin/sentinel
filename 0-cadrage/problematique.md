@@ -1,6 +1,6 @@
 # Problématique
 
-Version 1.1 — 2026-09-24 : v1 révisée après l'[état de l'art](../1-etat-de-l-art/README.md), puis ajustée après la vérification des sources (H3, H7).
+Version 1.1 — 2026-09-24 : v1 révisée après l'[état de l'art](../1-etat-de-l-art/README.md), puis ajustée après la vérification des sources (H3, H5, H7).
 
 ## Contexte
 
@@ -28,7 +28,7 @@ Projets clients à plusieurs rôles (chef de projet, conception, design, dev, QA
 - **H2 (QR2)** — Des assertions datées, sourcées et hiérarchisées (date de validité × autorité), filtrées avant d'entrer dans le contexte, avec un arbitrage humain des conflits, produisent moins d'erreurs dues aux contradictions et aux informations périmées que l'accès aux documents bruts, même avec 1 M tokens de contexte. *(Ajout de l'autorité et du filtrage préalable.)*
 - **H3 (QR3)** — Un socle de fichiers standard (`AGENTS.md`, skills conformes à la spec, MCP) porte tout le fonctionnement ; les adaptateurs par outil se réduisent à des liens et des imports mécaniques, sans logique propre ni règle de sécurité. *(v1.1 : le lien `.claude/skills` est nécessaire à Claude Code, pas seulement ergonomique ([capture](../2-poc/capture/README.md)).)*
 - **H4 (QR4, QR5)** — À qualité égale, le coût par tâche réussie baisse surtout grâce à trois leviers : une architecture pensée pour le cache, un audit anti-surcharge des instructions, un effort bas avec escalade sur échec vérifiable. Un modèle de décision léger, calibré sur nos données, tranche les micro-décisions aux extrêmes. *(Leviers précisés et hiérarchisés.)*
-- **H5 (QR6)** — Les composants « béquille » (consignes de comportement, orchestration imposée) perdent leur valeur en une ou deux générations de modèles et peuvent devenir nuisibles ; les composants « environnement » (outils, tests, état, connaissance projet) la gardent. Une ablation composant par composant, rejouée à chaque nouveau modèle, suffit à tenir le dispositif à jour. *(Distinction béquille / environnement.)*
+- **H5 (QR6)** — Les composants « béquille » (consignes de comportement, orchestration imposée) perdent leur valeur en une ou deux générations de modèles, d'autant plus vite que la tâche est facile pour le modèle, et peuvent devenir nuisibles ; les composants « environnement » (outils, tests, état, connaissance projet) la gardent. Une ablation composant par composant, rejouée à chaque nouveau modèle sur des tâches de difficulté variée, suffit à tenir le dispositif à jour. *(Distinction béquille / environnement ; v1.1 : rôle de la difficulté de la tâche ([A6](../1-etat-de-l-art/a6-perennite.md)).)*
 - **H6 (QR8)** — La spécialisation par typologie de projet relève de connaissances (gabarits, glossaires, checklists, hiérarchie des sources) et du niveau de cérémonie, plutôt que de workflows distincts.
 - **H7 (QR9)** — Séparer l'agent qui lit du contenu non fiable de celui qui agit, et isoler l'exécution, coûte peu en efficacité sur les tâches d'agence, y compris quand ce contenu doit déclencher l'action (ticket → modification du code). *(Nouvelle ; v1.1 : ce dernier cas n'est pas résolu dans la littérature ([A9](../1-etat-de-l-art/a9-securite.md)).)*
 

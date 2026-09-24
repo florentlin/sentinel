@@ -26,7 +26,7 @@ Détail, hypothèses et forme envisagée : [problématique](0-cadrage/problemati
 |---|---|
 | [`0-cadrage/`](0-cadrage/) | Problématique, méthodologie, glossaire |
 | [`1-etat-de-l-art/`](1-etat-de-l-art/) | Synthèse transversale, synthèses par axe, outils, sources ; notes brutes datées dans `collecte/` |
-| [`2-poc/`](2-poc/) | Modèle v0, gabarit, registre des hypothèses, protocole, scénario de référence |
+| [`2-poc/`](2-poc/) | Modèle v0, gabarit, registre des hypothèses, protocole, scénario de référence, banc de capture |
 | [`3-papier/`](3-papier/) | Rédaction |
 | [`decisions/`](decisions/) | Décisions structurantes (ADR) |
 
@@ -36,7 +36,7 @@ Détail, hypothèses et forme envisagée : [problématique](0-cadrage/problemati
 
 | Phase | État |
 |---|---|
-| Cadrage | v1 — 2026-09-23 : hypothèses révisées après l'état de l'art |
-| État de l'art | Première revue complète — 2026-09-23 : 9 axes, 179 sources |
-| POC | Conçu, non exécuté : modèle v0, gabarit testé, scénario, protocole |
+| Cadrage | v1.1 — 2026-09-24 : hypothèses révisées après l'état de l'art, puis après la vérification des sources |
+| État de l'art | Revue vérifiée — 2026-09-24 : 9 axes, 246 sources relues dans leur version primaire |
+| POC | Conçu, non exécuté : modèle v0, gabarit testé sur Claude Code, Codex et OpenCode, scénario, protocole |
 | Papier | Non démarré |

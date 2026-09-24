@@ -35,7 +35,7 @@ Sélection utile au projet, au 2026-09-24. Le catalogue complet, avec ses source
 | Gas Town | Espace de travail multi-agents | MIT | ★ | Prérequis lourds (Go, Beads, tmux), sauf via Docker |
 | Boucle Ralph | Itérations à contexte vierge, état dans git | MIT | ★★ | Exige des tests pour ne pas cumuler les erreurs |
 | Task Master, ccpm | PRD vers tâches ; issues GitHub et worktrees | MIT + Commons Clause / MIT | ★ | Licence restrictive (Task Master, sans version depuis 2026-03) |
-| SuperClaude | Instructions comportementales pour Claude Code | MIT | ✗ | Claude Code uniquement ; 32 % du contexte consommé d'emblée (signalé en 2025-08) |
+| SuperClaude | Instructions comportementales pour Claude Code | MIT | ✗ | Claude Code uniquement ; en v4.0, 32 % du contexte consommé d'emblée, surtout par ses outils MCP (signalé en 2025-08) ; la v4.3 ne charge plus ses fichiers de règles |
 
 ## Orchestration parallèle
 

@@ -1,8 +1,8 @@
 # Sources
 
-Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [méthodologie](../0-cadrage/methodologie.md#sources-et-niveau-de-preuve). Les notes de [collecte](collecte/2026-09-23/) contiennent le détail et les sources secondaires.
+Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [méthodologie](../0-cadrage/methodologie.md#sources-et-niveau-de-preuve). Les notes de [collecte](collecte/2026-09-23/) et de [vérification](collecte/2026-09-24/) contiennent le détail et les sources secondaires.
 
-**Accès limité le 2026-09-23.** Plusieurs sites étaient bloqués pendant la collecte (arxiv.org, openai.com, metr.org, entre autres). Pour eux, le contenu provient des résumés des moteurs de recherche ou de miroirs, et doit être relu dans la source primaire avant tout usage dans le papier. Les notes de collecte signalent ces cas.
+**Vérifié le 2026-09-24.** Les sources citées dans les synthèses ont été relues dans leur version primaire, réseau ouvert. La date est celle de la publication ou de la version lue ; pour une documentation, le mois de lecture. Exceptions, signalées dans les notes : les issues GitHub, restées hors de portée, et openai.com, lu via un service de lecture.
 
 | Clé | Référence | Date | Type | Niveau |
 |---|---|---|---|---|
