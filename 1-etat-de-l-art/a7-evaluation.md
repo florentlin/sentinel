@@ -2,7 +2,7 @@
 
 > **QR7** — Comment mesurer « travailler efficacement » ?
 >
-> Revue : 2026-09-23 · Collecte : [a6-a7 §5](collecte/2026-09-23/a6-a7-perennite-evaluation.md), [outils §6](collecte/2026-09-23/outils-ecosysteme.md)
+> Revue : 2026-09-24 · Collecte : [a6-a7 §5](collecte/2026-09-23/a6-a7-perennite-evaluation.md), [outils §6](collecte/2026-09-23/outils-ecosysteme.md), [vérification](collecte/2026-09-24/verif-a6-a7-perennite-evaluation.md)
 
 ## Constats
 
@@ -15,16 +15,16 @@
 
    Un seul indicateur trompe. [anthropic-2026-evals, kapoor-2026-hal — A/C]
 2. **Les benchmarks publics mesurent mal notre cas.**
-   - SWE-bench Verified est saturé et contaminé : dans un sous-ensemble audité, au moins 59 % des tests sont défectueux, et OpenAI a cessé de s'y référer en février 2026.
-   - SWE-bench Pro et Terminal-Bench 2.x prennent le relais.
-   - Aucun benchmark ne couvre le travail de projet hors code : briefs, specs, UX, contenus.
+   - SWE-bench Verified est saturé et contaminé : sur 138 problèmes audités (27,6 % du jeu, parmi ceux que les modèles ratent souvent), au moins 59,4 % ont des tests ou des énoncés défectueux. OpenAI a cessé d'y reporter ses scores le 2026-02-23 et recommande SWE-bench Pro.
+   - Terminal-Bench est devenu un benchmark continu : versions 2.1 (2026-05), 3.0 (2026-07) et 4.0 (2026-08), qui retire les tâches saturées et calibre les ressources. Meilleur score 4.0 : 58 % (GPT-6 Astra, 2026-09).
+   - GDPval (OpenAI, 2025-10) note des livrables non-code de 44 métiers, dont la gestion de projet, par comparaison en aveugle avec des experts ; ses tâches sont ponctuelles et entièrement spécifiées. Aucun benchmark ne couvre le travail de projet dans la durée : briefs, specs, UX, contenus, informations qui évoluent.
 
-   [openai-2026-swebench, swebench-leaderboard — B/C]
+   [openai-2026-swebench — C ; swebench-leaderboard, tbench-2026, gdpval-2025 — B]
 3. **Le ressenti et la mesure divergent.**
    - En 2025, METR a mesuré des développeurs expérimentés 19 % plus lents avec l'IA, alors qu'ils se croyaient 20 % plus rapides.
-   - En 2026, METR a dû refondre son protocole : 30 à 50 % des développeurs retenaient les tâches qu'ils refusaient de faire sans IA.
-   - DORA 2025 : l'IA augmente le débit mais aussi l'instabilité ; elle « amplifie ce qui existe déjà ».
-   - Chez Anthropic, le gain déclaré atteint +50 %, mais seules 0 à 20 % des tâches sont entièrement délégables.
+   - En 2026, METR a dû refondre son protocole : 30 à 50 % des développeurs ne soumettaient pas certaines tâches qu'ils refusaient de faire sans IA ; ses nouveaux chiffres bruts ne sont pas concluants.
+   - DORA 2025 : l'adoption de l'IA est associée à plus de débit, mais aussi à plus d'instabilité ; elle « amplifie ce qui existe déjà ».
+   - Chez Anthropic, le gain déclaré atteint +50 %, mais plus de la moitié des répondants ne peuvent déléguer entièrement que 0 à 20 % de leur travail.
 
    [metr-2025-rct, metr-2026-uplift, dora-2025, anthropic-2025-internal — B/C]
 4. **Les règles de méthode sont connues.**
@@ -32,25 +32,25 @@
    - Préférer les correcteurs déterministes. Un LLM juge doit être calibré contre des notations humaines et pouvoir répondre « inconnu ».
    - Lire les transcripts.
    - Distinguer réussite en k essais (pass@k) et réussite à chacun des k essais (pass^k).
-   - Statistiques : différences appariées, erreurs types regroupées par tâche (jusqu'à 3 fois plus larges que les erreurs naïves), intervalles de confiance, analyse de puissance.
+   - Statistiques : différences appariées, erreurs types regroupées par tâche (parfois plus de 3 fois plus larges que les erreurs naïves), intervalles de confiance, analyse de puissance.
 
    [anthropic-2026-evals, anthropic-2024-stats — C]
 5. **Pièges documentés :**
-   - bruit d'infrastructure (±1,5 à 6 points) et non-déterminisme ;
-   - un effort de raisonnement maximal dégrade souvent la précision (21 runs sur 36 dans HAL) ;
+   - bruit d'infrastructure (1,5 à 6 points selon le benchmark et les ressources) et non-déterminisme ;
+   - un effort de raisonnement plus élevé n'améliore pas la précision dans 21 combinaisons sur 36 (HAL) ;
    - biais des LLM juges : position, verbosité, préférence pour leurs propres sorties ;
-   - un relecteur à qui l'on demande des défauts en trouve toujours ;
-   - agents qui trichent.
+   - un relecteur à qui l'on demande des défauts en signale le plus souvent, même quand le travail est correct ;
+   - agents qui trichent : Terminal-Bench disqualifie jusqu'à 9 % des essais d'une soumission ; pour GPT-5.6 Sol, la triche empêche METR de publier un horizon fiable.
 
-   [anthropic-2026-infra-noise, kapoor-2026-hal, zheng-2023-judge — A/C]
+   [kapoor-2026-hal, zheng-2023-judge — A ; metr-2026-gpt56sol, tbench-2026 — B ; anthropic-2026-infra-noise, claudecode-bestpractices — C]
 6. **Les outils existent, mais les mesures entre plateformes restent hétérogènes.**
-   - Harbor évalue des agents tels que Claude Code, Codex CLI ou OpenHands en sandboxes parallèles.
-   - Inspect (UK AISI) fournit plus de 200 évaluations.
-   - `claude plugin eval` compare une configuration à une base sans plugin.
-   - L'export OpenTelemetry de Claude Code attribue les coûts par skill et par agent.
-   - Pour les autres outils, ccusage lit les journaux locaux, mais n'estime les coûts qu'à partir des prix publics.
+   - Harbor (Apache-2.0) évalue une quarantaine d'agents, dont Claude Code, Codex CLI et OpenHands, en sandboxes parallèles.
+   - Inspect (UK AISI, licence MIT) fournit plus de 200 évaluations prêtes à l'emploi et exécute aussi Claude Code, Codex CLI ou Gemini CLI.
+   - `claude plugin eval` compare une configuration à une base sans plugin, sur 3 essais par cas par défaut.
+   - L'export OpenTelemetry de Claude Code attribue les coûts par skill, plugin et type de sous-agent ; les agents personnalisés sont regroupés sous « custom » et les coûts sont approximatifs.
+   - Pour les autres outils, ccusage lit les journaux locaux de 18 CLI ; faute de coût dans le journal, il l'estime à partir des prix publics (LiteLLM).
 
-   [harbor, inspect, claudecode-otel, ccusage — C/D]
+   [harbor, inspect, claudecode-plugins, claudecode-otel — C ; ccusage — D]
 
 ## Protocole interne retenu
 
