@@ -23,11 +23,11 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | anthropic-2025-internal | Anthropic — [How AI is transforming work at Anthropic](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic) | 2025-12-02 | Recherche éditeur | C |
 | anthropic-2025-multiagent | Hadfield et al. (Anthropic) — [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) | 2025-06-13 | Blog éditeur | C |
 | anthropic-2026-1m | Anthropic — [1M context is now generally available](https://claude.com/blog/1m-context-ga) | 2026-03-13 | Blog éditeur | C |
+| anthropic-2026-cc-postmortem | Anthropic — [An update on recent Claude Code quality reports](https://www.anthropic.com/engineering/april-23-postmortem) | 2026-04-23 | Blog éditeur | C |
 | anthropic-2026-evals | Grace et al. (Anthropic) — [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) | 2026-01-09 | Blog éditeur | C |
 | anthropic-2026-harness-design | P. Rajasekaran (Anthropic) — [Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps) | 2026-03-24 | Blog éditeur | C |
-| anthropic-2026-infra-noise | G. Segato (Anthropic) — [Infrastructure noise in agent evals](https://www.anthropic.com/engineering/infrastructure-noise) | 2026-02-05 | Blog éditeur | C |
+| anthropic-2026-infra-noise | G. Segato (Anthropic) — [Quantifying infrastructure noise in agentic coding evals](https://www.anthropic.com/engineering/infrastructure-noise) | 2026-02-05 | Blog éditeur | C |
 | anthropic-2026-multiagent | C. Phillips et al. (Anthropic) — [Building multi-agent systems: When and how to use them](https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them) | 2026-01-23 | Blog éditeur | C |
-| anthropic-2026-opus46 | Anthropic — [Introducing Claude Opus 4.6](https://www.anthropic.com/news/claude-opus-4-6) | 2026-02-05 | Annonce | C |
 | anthropic-2026-opus47-card | Anthropic — [Claude Opus 4.7 System Card](https://www.anthropic.com/claude-opus-4-7-system-card) | 2026-04-16 | System card | C |
 | anthropic-2026-opus48-card | Anthropic — [Claude Opus 4.8 System Card](https://www.anthropic.com/claude-opus-4-8-system-card) | 2026-05-28 | System card | C |
 | anthropic-2026-opus55-card | Anthropic — [Claude Opus 5.5 System Card](https://www.anthropic.com/claude-opus-5-5-system-card) | 2026-09-22 | System card | C |
@@ -64,20 +64,21 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | bmad-1235 | [BMAD, issue #1235 : 80 000 à 100 000 tokens par étape](https://github.com/bmad-code-org/BMAD-METHOD/issues/1235) | 2026-01-01 | Communauté | D |
 | boeckeler-2025-sdd | B. Böckeler (Thoughtworks) — [Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html) | 2025-10-15 | Blog praticien | D |
 | brooks-1975 | F. P. Brooks — [The Mythical Man-Month](https://www.informit.com/store/mythical-man-month-essays-on-software-engineering-anniversary-9780201835953), Addison-Wesley (éd. anniversaire 1995) | 1975 | Livre | D |
-| bustamante-2026-fit | N. Bustamante — [Model–harness fit](https://nicolasbustamante.com/blog/model-harness-fit) | 2026 | Communauté | D |
+| bustamante-2026-fit | N. Bustamante — [Model–harness fit](https://nicolasbustamante.com/blog/model-harness-fit) | 2026-05-03 | Communauté | D |
 | cattan-2025-conflicts | Cattan et al. — [DRAGged into Conflicts (CONFLICTS)](https://arxiv.org/abs/2506.08500) | 2025-06 | Préprint, benchmark | B |
-| ccusage | [ccusage](https://github.com/ccusage/ccusage) | 2026 | Dépôt | D |
+| ccusage | [ccusage](https://github.com/ccusage/ccusage) | 2026-09 (v20.0.24) | Dépôt | D |
 | cemri-2025-mast | Cemri et al. — [Why Do Multi-Agent LLM Systems Fail? (MAST)](https://arxiv.org/abs/2503.13657) (v3) ; [NeurIPS 2025, spotlight](https://neurips.cc/virtual/2025/poster/121528) | 2025-10-26 (v3) | Article | A |
 | checkpoint-2025-codexcli | I. Mill, O. Vanunu (Check Point Research) — [CVE-2025-61260 : Codex CLI command injection](https://research.checkpoint.com/2025/openai-codex-cli-command-injection-vulnerability/) ; NVD [CVE-2025-61260](https://nvd.nist.gov/vuln/detail/CVE-2025-61260) | 2025-12-01 | Blog éditeur, base CVE | C |
 | checkpoint-2026-claudecode | A. Donenfeld, O. Vanunu (Check Point Research) — [Caught in the Hook : CVE-2025-59536, CVE-2026-21852](https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/) ; NVD [CVE-2025-59536](https://nvd.nist.gov/vuln/detail/CVE-2025-59536), [CVE-2026-21852](https://nvd.nist.gov/vuln/detail/CVE-2026-21852) | 2026-02-25 | Blog éditeur, base CVE | C |
 | chen-2025-halumem | Chen et al. — [HaluMem](https://arxiv.org/abs/2511.03506) (v3 ; 7 auteurs sur 9 chez MemTensor, éditeur de MemOS) | 2025-11 (v3 2026-01-05) | Préprint, benchmark | B |
 | cherny-2026-agentic-search | B. Cherny (Anthropic) — [Recherche agentique contre RAG](https://x.com/bcherny/status/2017824286489383315) | 2026-02-01 | Déclaration éditeur | D |
-| cherny-2026-yc | B. Cherny — [YC Startup School 2026](https://www.ycombinator.com/library/UN-boris-cherny-building-claude-code) (reprises secondaires) | 2026-07 | Conférence | D |
+| cherny-2026-yc | B. Cherny, D. Hu — [Boris Cherny: Building Claude Code](https://www.ycombinator.com/library/UN-boris-cherny-building-claude-code) (YC Startup School 2026, vidéo et transcription) | 2026-07 (en ligne le 2026-07-27) | Conférence, déclaration éditeur | D |
 | chroma-2025-contextrot | Hong, Troynikov, Huber (Chroma) — [Context Rot](https://research.trychroma.com/context-rot) | 2025-07-14 | Benchmark (éditeur) | B |
 | claude-citations-doc | Anthropic — [Citations](https://platform.claude.com/docs/en/build-with-claude/citations) | 2026 | Doc | C |
 | claude-managed-agents | Anthropic — [Managed Agents : multiagent orchestration](https://platform.claude.com/docs/en/managed-agents/multiagent-orchestration) (beta `managed-agents-2026-04-01`) | 2026-09 | Doc | C |
 | claude-pdf-doc | Anthropic — [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support) | 2026 | Doc | C |
 | claudecode-agentteams | Anthropic — [Claude Code : agent teams](https://code.claude.com/docs/en/agent-teams) | 2026-09 | Doc | C |
+| claudecode-bestpractices | Anthropic — [Claude Code : best practices](https://code.claude.com/docs/en/best-practices) | 2026-09 | Doc | C |
 | claudecode-changelog | Anthropic — [Claude Code changelog](https://code.claude.com/docs/en/changelog) | 2026-09 (v2.1.281) | Doc | C |
 | claudecode-datausage | Anthropic — [Claude Code : data usage](https://code.claude.com/docs/en/data-usage) | 2026-09 | Doc | C |
 | claudecode-features | Anthropic — [Claude Code : feature availability](https://code.claude.com/docs/en/feature-availability) | 2026-09 | Doc | C |
@@ -114,16 +115,16 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | debenedetti-2025-camel | Debenedetti et al. — [Defeating Prompt Injections by Design (CaMeL)](https://arxiv.org/abs/2503.18813) | 2026 (SaTML) ; v2 2025-06-24 | Article | A |
 | dialsummer-2026 | Ramnath et al. — [DIAL-SUMMER : taxonomie des erreurs de résumé de dialogue](https://arxiv.org/abs/2602.08149) | 2026-02-08 | Préprint | B |
 | docling | IBM, LF AI & Data — [Docling](https://github.com/docling-project/docling) | 2026-09 | Dépôt | C |
-| dora-2025 | Google Cloud — [DORA 2025 : State of AI-assisted Software Development](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report) | 2025-09-23 | Enquête | B |
+| dora-2025 | Google Cloud — [DORA 2025 : State of AI-assisted Software Development](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report) | 2025-09-23 | Enquête d'un éditeur | C |
 | doyle-1979-tms | J. Doyle — [A Truth Maintenance System](https://doi.org/10.1016/0004-3702(79)90008-0), Artificial Intelligence 12(3) | 1979 | Article fondateur | A |
 | dspy | Stanford NLP — [DSPy](https://github.com/stanfordnlp/dspy) | 2026-09 | Dépôt | D |
 | du-2025-length | Du et al. — [Context Length Alone Hurts LLM Performance Despite Perfect Retrieval](https://aclanthology.org/2025.findings-emnlp.1264/) | 2025 (EMNLP Findings) | Article | A |
 | foundry-claude-regions | Microsoft — [Claude models in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/claude-models) ; Anthropic — [Claude in Microsoft Foundry](https://platform.claude.com/docs/en/build-with-claude/claude-in-microsoft-foundry) | 2026-09-21 | Doc | C |
 | fowler-2021-bitemporal | M. Fowler — [Bitemporal History](https://martinfowler.com/articles/bitemporal-history.html) | 2021-04-07 | Blog praticien | D |
 | gcp-claude-regions | Google Cloud — [Claude Opus 5.5](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/opus-5-5), [Claude Fable 5.1](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/fable-5-1) on Google Cloud | 2026-09 | Doc | C |
+| gdpval-2025 | Patwardhan et al. (OpenAI) — [GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks](https://arxiv.org/abs/2510.04374) | 2025-10-05 | Préprint, benchmark (éditeur) | B |
 | gema-2025-inverse | Gema et al. — [Inverse Scaling in Test-Time Compute](https://arxiv.org/abs/2507.14417) | 2025-12 (TMLR) | Article | A |
 | gemini-cli-docs | Google — [Gemini CLI documentation](https://geminicli.com/docs/) : GEMINI.md, Agent Skills, hooks, sous-agents, sous-agents distants | 2026-09 (v0.61.0) | Doc | C |
-| gemini-thinking-cookbook | Google — [Gemini cookbook : Get started thinking](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Get_started_thinking.ipynb) | 2026 | Doc | C |
 | gemini-thinking-doc | Google — [Gemini API : Thinking](https://ai.google.dev/gemini-api/docs/thinking) | 2026-09 | Doc | C |
 | gepa | Agrawal et al. — [GEPA](https://github.com/gepa-ai/gepa) ([article](https://arxiv.org/abs/2507.19457)) | 2026 (ICLR, oral) | Article, dépôt | A |
 | gepa-2026-skills | GEPA — [Automatically Learning Skills for Coding Agents](https://gepa-ai.github.io/gepa/blog/2026/02/18/automatically-learning-skills-for-coding-agents/) | 2026-02-18 | Blog de projet | C |
@@ -132,23 +133,21 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | gokul-2025-validators | Gokul, Tenneti, Nakkiran — [LLMs as context validators](https://arxiv.org/abs/2504.00180) | 2025-03 | Préprint | B |
 | google-2026-antigravity-cli | Google — [Transitioning Gemini CLI to Antigravity CLI](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) ; [Gemini Code Assist consumer accounts](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) ; [antigravity-cli](https://github.com/google-antigravity/antigravity-cli) | 2026-05-19 | Blog éditeur, doc | C |
 | gotel-1994-traceability | Gotel, Finkelstein — [An Analysis of the Requirements Traceability Problem](https://doi.org/10.1109/ICRE.1994.292398) | 1994 | Article fondateur | A |
-| gpt6-press | TechCrunch — [OpenAI launches GPT-6 Sol and Luna](https://techcrunch.com/2026/09/22/openai-launches-gpt-6-sol-and-luna/) (via extrait) | 2026-09-22 | Presse | D |
 | granola-mcp | Granola — [MCP server](https://docs.granola.ai/help-center/sharing/integrations/mcp) ([annonce](https://www.granola.ai/blog/granola-mcp)) | 2026-02-04 | Doc | C |
 | graphiti | Zep — [Graphiti](https://github.com/getzep/graphiti) | 2026-09 | Dépôt | C |
 | gsd | Open GSD — [GSD Core](https://github.com/open-gsd/gsd-core) ; [ancien dépôt](https://github.com/gsd-build/get-shit-done) | 2026-05 | Dépôt | D |
 | hal | Princeton — [HAL harness](https://github.com/princeton-pli/hal-harness) (archivé) | 2026-07 | Dépôt | B |
-| harbor | Laude Institute — [Harbor](https://github.com/harbor-framework/harbor) | 2026 | Dépôt | C |
+| harbor | Laude Institute — [Harbor](https://github.com/harbor-framework/harbor) | 2026-09 (v0.23.0) | Dépôt | C |
 | hn-2026-jev | Hacker News — [Introducing System One Models and Jev](https://news.ycombinator.com/item?id=49717558) (réponse du PDG : [49718727](https://news.ycombinator.com/item?id=49718727)) | 2026-09-15 | Communauté | D |
 | hong-2024-metagpt | Hong et al. — [MetaGPT](https://proceedings.iclr.cc/paper_files/paper/2024/hash/6507b115562bb0a305f1958ccc87355a-Abstract-Conference.html) | 2024 (ICLR) | Article | A |
 | hou-2024-wikicontradict | Hou et al. — [WikiContradict](https://proceedings.neurips.cc//paper_files/paper/2024/hash/c63819755591ea972f8570beffca6b1b-Abstract-Datasets_and_Benchmarks_Track.html) | 2024 (NeurIPS) | Article, benchmark | A |
 | hsieh-2024-ruler | Hsieh et al. — [RULER](https://arxiv.org/abs/2404.06654) | 2024 (COLM) | Article, benchmark | A |
-| inspect | UK AI Security Institute — [Inspect](https://github.com/UKGovernmentBEIS/inspect_ai) | 2026 | Dépôt | C |
+| inspect | UK AI Security Institute — [Inspect](https://inspect.aisi.org.uk/) ([code](https://github.com/UKGovernmentBEIS/inspect_ai)) ; [Inspect Evals](https://ukgovernmentbeis.github.io/inspect_evals/) | 2026-09 (0.3.268) | Dépôt | C |
 | invariant-2025-githubmcp | M. Milanta, L. Beurer-Kellner (Invariant Labs) — [GitHub MCP Exploited](https://invariantlabs.ai/blog/mcp-github-vulnerability) | 2025-05-26 | Blog éditeur | C |
 | ipi-competition-2026 | Dziemian et al. (Gray Swan AI et al.) — [How Vulnerable Are AI Agents to Indirect Prompt Injections?](https://arxiv.org/abs/2603.15714) | 2026-03-16 | Préprint, benchmark | B |
 | jev-eval | Communauté — [jev-eval](https://github.com/onlyoneaman/jev-eval) | 2026-09 | Évaluation communautaire | D |
 | jev-phishing-bench | Communauté — [jev-phishing-bench](https://github.com/anisselbd/jev-phishing-bench) | 2026-09-17 | Évaluation communautaire | D |
-| jev-press | Tom's Hardware — [TypeSafe AI's Jev…](https://www.tomshardware.com/tech-industry/artificial-intelligence/typesafe-ais-jev-offers-an-alternative-to-llms-that-claims-to-be-193x-faster-and-445x-cheaper-system-one-type-model-is-bespoke-for-probabilistic-decision-making) ; [AI News](https://www.artificialintelligence-news.com/news/chatgpt-pioneer-launches-jev-model-for-programmatic-logic/) | 2026-09 | Presse | D |
-| kapoor-2026-hal | Kapoor et al. — [HAL: Holistic Agent Leaderboard](https://arxiv.org/abs/2510.11977) | 2026 (ICLR) | Article | A |
+| kapoor-2026-hal | Kapoor et al. — [HAL: Holistic Agent Leaderboard](https://arxiv.org/abs/2510.11977) ([ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/file/a0928f924a344aaebbb7f6cd8d56e34c-Paper-Conference.pdf)) | 2026 (ICLR) | Article | A |
 | kev | J. Palmer — [kev](https://github.com/jaredpalmer/kev) | 2026-09 | Dépôt | D |
 | khan-2026-clinejection | A. Khan — [Clinejection](https://adnanthekhan.com/posts/clinejection/) (réponses de Cline citées) ; The Hacker News — [Cline CLI 2.3.0 supply chain attack](https://thehackernews.com/2026/02/cline-cli-230-supply-chain-attack.html) | 2026-02-09 (mis à jour le 2026-02-18) | Blog de chercheur, presse | D |
 | khatua-2026-cooperbench | Khatua, Zhu et al. (Stanford, SAP) — [CooperBench: Why Coding Agents Cannot be Your Teammates Yet](https://arxiv.org/abs/2601.13295) | 2026-01-26 (v2) | Préprint, benchmark | B |
@@ -156,7 +155,7 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | kirstein-2025-meeting | Kirstein, Ruas, Gipp — [What's Wrong? Refining Meeting Summaries with LLM Feedback](https://aclanthology.org/2025.coling-main.143/) | 2025-01 (COLING) | Article | A |
 | koenecke-2024-whisper | Koenecke et al. — [Careless Whisper](https://dl.acm.org/doi/10.1145/3630106.3658996) | 2024 (FAccT) | Article | A |
 | langchain-2025-context | L. Martin (LangChain) — [Context engineering : write, select, compress, isolate](https://github.com/langchain-ai/context_engineering) | 2025 (maj 2026-07) | Dépôt éditeur | C |
-| langchain-2026-deepagents | LangChain — [Improving deep agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering) (via extrait) | 2026 | Blog éditeur | C |
+| langchain-2026-deepagents | V. Trivedy (LangChain) — [Improving Deep Agents with harness engineering](https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering) | 2026-02-17 | Blog éditeur | C |
 | laya | Communauté — [Laya](https://github.com/NandhaKishorM/laya) | 2026-09 | Dépôt | D |
 | letta-2025-filesystem | Letta — [Is a Filesystem All You Need?](https://www.letta.com/blog/benchmarking-ai-agent-memory/) | 2025-08-12 | Blog éditeur | C |
 | letta-2026-contextrepos | Letta — [Introducing Context Repositories](https://www.letta.com/blog/context-repositories/) | 2026-02-12 | Blog éditeur | C |
@@ -172,12 +171,13 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | mcp-2026-spec | MCP — [The 2026-07-28 Specification](https://blog.modelcontextprotocol.io/posts/2026-07-28/) ; [spécification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28) | 2026-07-28 | Spec | C |
 | mem0-2026-algo | mem0 — [Token-Efficient Memory Algorithm](https://mem0.ai/blog/mem0-the-token-efficient-memory-algorithm) | 2026-04-16 (maj 2026-09-22) | Blog éditeur | C |
 | meta-2025-ruleoftwo | Meta AI — [Agents Rule of Two](https://ai.meta.com/blog/practical-ai-agent-security/) | 2025-10-31 | Blog éditeur | C |
-| metr-2025-horizon | METR — [Measuring AI Ability to Complete Long Tasks](https://arxiv.org/abs/2503.14499) | 2025-03 | Préprint | B |
+| metr-2025-horizon | Kwa et al. (METR) — [Measuring AI Ability to Complete Long Software Tasks](https://arxiv.org/abs/2503.14499) | 2025-03 (v4 2026-07-10) | Préprint | B |
 | metr-2025-rct | METR — [Early-2025 AI and experienced open-source developers](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) | 2025-07-10 | Étude contrôlée | B |
+| metr-2026-gpt56sol | METR — [Summary of METR's predeployment evaluation of GPT-5.6 Sol](https://metr.org/blog/2026-06-26-gpt-5-6-sol/) (texte relu par OpenAI) | 2026-06-26 | Évaluation tierce | B |
 | metr-2026-uplift | METR — [Changing our developer productivity experiment design](https://metr.org/blog/2026-02-24-uplift-update/) | 2026-02-24 | Étude | B |
 | metr-public | METR — [eval-analysis-public](https://github.com/METR/eval-analysis-public) (modèles jusqu'à 2026-02) | 2026-03 | Données | B |
 | metr-time-horizons | METR — [Task-Completion Time Horizons of Frontier AI Models](https://metr.org/time-horizons/) | 2026-05-08 | Données | B |
-| miniswe-agent | SWE-agent — [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) | 2026 | Dépôt de recherche | B |
+| miniswe-agent | SWE-agent — [mini-SWE-agent](https://github.com/SWE-agent/mini-swe-agent) | 2026-09 (v2.4.6) | Dépôt de recherche | B |
 | modarressi-2025-nolima | Modarressi et al. — [NoLiMa](https://arxiv.org/abs/2502.05167) | 2025 (ICML) | Article, benchmark | A |
 | mozannar-2025-magenticui | Mozannar et al. (Microsoft Research) — [Magentic-UI: Towards Human-in-the-loop Agentic Systems](https://arxiv.org/abs/2507.22358) ; [billet](https://www.microsoft.com/en-us/research/blog/magentic-ui-an-experimental-human-centered-web-agent/) | 2025-07-30 (billet 2025-05-19) | Préprint | B |
 | narisetty-2026-outofband | Narisetty et al. (LaunchSafe Research) — [Adaptive Evaluation of Out-of-Band Defenses Against Prompt Injection in LLM Agents](https://arxiv.org/abs/2606.26479) | 2026-06-25 | Préprint (auteurs d'un éditeur) | B |
@@ -189,22 +189,20 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | nygard-2011-adr | M. Nygard — [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) | 2011-11-15 | Blog praticien | D |
 | omnidocbench-2026 | OpenDataLab — [OmniDocBench](https://github.com/opendatalab/OmniDocBench), tableau v1.6 (maintenu par l'équipe MinerU) | 2026-09-11 (tableau ; v1.6 2026-04) | Benchmark | B |
 | omo | [oh-my-openagent (OmO)](https://github.com/code-yeongyu/oh-my-openagent) | 2026-09 | Dépôt | D |
-| omo-issues-2026 | OmO — issues [#6074](https://github.com/code-yeongyu/oh-my-openagent/issues/6074), [#6087](https://github.com/code-yeongyu/oh-my-openagent/issues/6087), [#6128](https://github.com/code-yeongyu/oh-my-openagent/issues/6128), [#8190](https://github.com/code-yeongyu/oh-my-openagent/issues/8190) | 2026-07 à 09 | Communauté | D |
+| omo-issues-2026 | OmO — issues [#6074](https://github.com/code-yeongyu/oh-my-openagent/issues/6074), [#6087](https://github.com/code-yeongyu/oh-my-openagent/issues/6087), [#6128](https://github.com/code-yeongyu/oh-my-openagent/issues/6128), [#8190](https://github.com/code-yeongyu/oh-my-openagent/issues/8190) (lues le 2026-09-23 ; #6074 et #6128 corroborées dans le dépôt) | 2026-07 à 09 | Communauté | D |
 | ong-2024-routellm | Ong et al. — [RouteLLM](https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html) ([arXiv](https://arxiv.org/abs/2406.18665)) | 2025 (ICLR) | Article | A |
 | openai-2025-codexmax | OpenAI — [Building more with GPT-5.1-Codex-Max](https://openai.com/index/gpt-5-1-codex-max/) | 2025-11 | Blog éditeur | C |
 | openai-2026-astra | OpenAI — [GPT-6 Astra](https://openai.com/index/gpt-6-astra/) | 2026-09-03 | Annonce | C |
 | openai-2026-gpt55 | OpenAI — [Introducing GPT-5.5](https://openai.com/index/introducing-gpt-5-5/) | 2026-04-23 | Annonce | C |
-| openai-2026-swebench | OpenAI — [Why SWE-bench Verified no longer measures frontier coding capabilities](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) (via extrait) | 2026-02 | Blog éditeur | C |
+| openai-2026-swebench | OpenAI — [Why SWE-bench Verified no longer measures frontier coding capabilities](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) | 2026-02-23 | Blog éditeur | C |
 | openai-agents-sdk | OpenAI — [Agents SDK : models](https://openai.github.io/openai-agents-python/models/) | 2026-09 | Doc | C |
 | openai-api-guides | OpenAI — [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching), [Reasoning models](https://developers.openai.com/api/docs/guides/reasoning), [Structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs), [Function calling](https://developers.openai.com/api/docs/guides/function-calling) | 2026-09 | Doc | C |
-| openai-caching-cookbook | OpenAI — [Prompt Caching 201](https://github.com/openai/openai-cookbook/blob/main/examples/Prompt_Caching_201.ipynb) | 2026-02-18 | Doc | C |
 | openai-caching-doc | OpenAI — [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) | 2026-09 | Doc | C |
 | openai-changelog | OpenAI — [API changelog](https://developers.openai.com/api/docs/changelog) | 2026-09 | Doc | C |
 | openai-codex-guide | OpenAI — [Codex Prompting Guide](https://developers.openai.com/cookbook/examples/gpt-5/codex_prompting_guide) | 2026-02-25 | Doc | C |
 | openai-data-controls | OpenAI — [Data controls in the OpenAI platform](https://developers.openai.com/api/docs/guides/your-data) | 2026-09 | Doc | C |
 | openai-gpt5-guides | OpenAI — [Guides de prompting GPT-5, 5.1, 5.2](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide) | 2025-08 à 12 | Doc | C |
 | openai-gpt6-guide | OpenAI — [Using GPT-6](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra) | 2026-09 | Doc | C |
-| openai-openapi | OpenAI — [Spécification OpenAPI](https://github.com/openai/openai-openapi) | 2026-09 | Spec | C |
 | openai-pricing | OpenAI — [Pricing](https://developers.openai.com/api/docs/pricing) | 2026-09 | Doc | C |
 | openai-reasoning-doc | OpenAI — [Reasoning models](https://developers.openai.com/api/docs/guides/reasoning) | 2026-09 | Doc | C |
 | openai-responses-multiagent | OpenAI — [Multi-agent (Responses API)](https://developers.openai.com/api/docs/guides/responses-multi-agent) | 2026-09 | Doc | C |
@@ -221,7 +219,7 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | ruler | [ruler](https://github.com/intellectronica/ruler) | 2026-06 | Dépôt | D |
 | rulesync | [rulesync](https://github.com/dyoshikawa/rulesync) ([npm](https://www.npmjs.com/package/rulesync)) | 2026-09-24 (v18.0.0) | Dépôt | D |
 | schuster-2026-whosefacts | Schuster, Gautam, Markert — [Whose Facts Win? LLM Source Preferences under Knowledge Conflicts](https://arxiv.org/abs/2601.03746) | 2026-04 (v3) | Préprint | B |
-| self-harness-2026 | [Self-Harness](https://arxiv.org/abs/2606.09498) (via extrait) | 2026-06 | Préprint | B |
+| self-harness-2026 | H. Zhang et al. — [Self-Harness: Harnesses That Improve Themselves](https://arxiv.org/abs/2606.09498) | 2026-06-08 (v3 2026-08-20) | Préprint | B |
 | semif | Communauté — [SemIf](https://github.com/TheoLeeCJ/SemIf) | 2026-09 | Dépôt | D |
 | setfit | Hugging Face — [SetFit](https://github.com/huggingface/setfit) | — | Dépôt | D |
 | shepard-2026-probe | Shepard, Albrecht — [Probe-and-Refine Tuning of Repository Guidance for Coding Agents](https://arxiv.org/abs/2606.20512) | 2026-06 | Préprint | B |
@@ -229,14 +227,15 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | skelton-2019 | M. Skelton, M. Pais — [Team Topologies](https://teamtopologies.com/), IT Revolution | 2019 | Livre | D |
 | snyk-2025-postmarkmcp | L. Tal (Snyk) — [Malicious MCP Server on npm postmark-mcp](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/) ; The Hacker News — [First malicious MCP server found](https://thehackernews.com/2025/09/first-malicious-mcp-server-found.html) | 2025-09-25 | Blog éditeur, presse | C |
 | speckit | GitHub — [Spec Kit](https://github.com/github/spec-kit) | 2026-09-24 (1.0.11) | Dépôt | C |
-| speckit-issues | Spec Kit — issues [#75](https://github.com/github/spec-kit/issues/75), [#1174](https://github.com/github/spec-kit/issues/1174), [#1191](https://github.com/github/spec-kit/issues/1191), [#916](https://github.com/github/spec-kit/issues/916) | 2025–2026 | Communauté | D |
 | sui-2025-overthinking | Sui et al. — [Stop Overthinking: A Survey on Efficient Reasoning](https://arxiv.org/abs/2503.16419) | 2025 (TMLR) | Article | A |
 | sun-2026-taskmatters | Sun, Bai, Dredze — [Task Matters: Knowledge Requirements Shape LLM Responses to Context–Memory Conflict](https://aclanthology.org/2026.findings-acl.202/) | 2026-07 (Findings ACL) | Article | A |
+| superclaude | SuperClaude-Org — [SuperClaude Framework](https://github.com/SuperClaude-Org/SuperClaude_Framework) | 2026-09 (v4.3.0) | Dépôt | D |
 | superclaude-299 | [SuperClaude, issue #299 : 32 % du contexte avant toute saisie](https://github.com/SuperClaude-Org/SuperClaude_Framework/issues/299) | 2025-08-24 | Communauté | D |
 | superpowers | J. Vincent — [Superpowers](https://github.com/obra/superpowers) | 2026-09-18 (v6.4.1) | Dépôt | D |
 | sutton-2019 | R. Sutton — [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) | 2019-03-13 | Essai | D |
 | swebench-leaderboard | SWE-bench — [Leaderboards](https://www.swebench.com/) (JSON embarqué) | 2026-09 (dernière entrée 2026-02-26) | Benchmark | B |
 | tang-2024-minicheck | Tang, Laban, Durrett — [MiniCheck](https://aclanthology.org/2024.emnlp-main.499/) | 2024 (EMNLP) | Article | A |
+| tbench-2026 | Terminal-Bench — [classements 2.0 à 4.0](https://www.tbench.ai/) ; annonces [2.1](https://www.tbench.ai/news/terminal-bench-2-1), [3.0](https://www.tbench.ai/news/terminal-bench-3-0), [4.0](https://www.tbench.ai/news/terminal-bench-4-0), [intégrité du classement](https://www.tbench.ai/news/leaderboard-integrity-update) | 2026-04-19 à 2026-09-24 | Benchmark | B |
 | teambench-2026 | Y. Kim et al. (MIT, Google Research) — [TeamBench: Evaluating Agent Coordination under Enforced Role Separation](https://arxiv.org/abs/2605.07073) | 2026-05-08 | Préprint, benchmark | B |
 | temporal-qa-2025 | Özer, Yıldız — [Question Answering under Temporal Conflict](https://arxiv.org/abs/2506.07270) | 2025-06 | Préprint | B |
 | typesafe-2026-launch | D. Almeida (TypeSafe AI) — [Introducing System One Models & Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev) ; [workflow evals](https://evals.typesafe.ai/) | 2026-09-15 | Blog éditeur | C |

@@ -18,7 +18,7 @@
 
    [swebench-leaderboard, miniswe-agent, tbench-2026 — B ; anthropic-2026-infra-noise, langchain-2026-deepagents — C]
 3. **Les harnesses communautaires dérivent quand le modèle change.**
-   - OmO impose à tout modèle non-Claude de consulter un agent de planification dès deux étapes, et sert à GPT-5.6 comme à GPT-6 les prompts écrits pour GPT-5.5 (code au 2026-09-24). Avec GPT-5.6, ces règles obligatoires et contradictoires provoquent sur-orchestration et sur-planification ; les mainteneurs reconnaissent le risque de sur-orchestration (2026-07-22).
+   - OmO impose à tout modèle non-Claude de consulter un agent de planification dès deux étapes, et sert à GPT-5.6 comme à GPT-6 les prompts écrits pour GPT-5.5 (édition OpenCode, code au 2026-09-24). Avec GPT-5.6, ces règles obligatoires et contradictoires provoquent sur-orchestration et sur-planification ; les mainteneurs reconnaissent le risque de sur-orchestration (2026-07-22).
    - Une revue de plan y a tourné 34 fois ; les mainteneurs l'ont plafonnée à 5 tours (2026-08-14).
    - Un CLI autonome trouve plus de défauts que la revue interne d'OmO, pourtant menée avec le modèle le plus fort.
    - BMAD consommait 80 000 à 100 000 tokens par étape de création de story (2026-01) ; SuperClaude 4.0 occupait 32 % du contexte avant toute saisie (2025-08), surtout via les outils MCP qu'il installe. Les deux ont depuis allégé leur dispositif : BMAD a déprécié cette étape (6.11, 2026-08-09), SuperClaude ne charge plus ses fichiers de règles (4.3).
@@ -62,6 +62,6 @@
 ## Pour le POC
 
 - **Un registre des hypothèses**, une ligne par composant : hypothèse sur la faiblesse du modèle, date, modèle, résultat d'ablation, date de réévaluation.
-- **Premier cas pilote :** rejouer le cas GPT-5.6 Sol + OmO contre un prompt unique, avec au moins 3 essais, en comptant les tours de planification et de revue et les sous-agents lancés.
+- **Premier cas pilote :** rejouer le cas GPT-5.6 Sol + OmO contre un prompt unique, avec au moins 3 essais, en comptant les tours de planification et de revue et les sous-agents lancés. Figer la version d'OmO : la revue de plan est plafonnée à 5 tours depuis le 2026-08-14.
 - **Signaux d'alerte à suivre :** tours de planification ou de revue, sous-agents par tâche, part des tokens consommée par le prompt système et les définitions d'outils, délai avant la première modification, rapport entre tokens consommés et diff utile.
 - **Question ouverte :** faut-il une configuration par famille de modèles, ou une configuration minimale commune ?
