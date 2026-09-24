@@ -16,7 +16,7 @@
    Un seul indicateur trompe. [anthropic-2026-evals, kapoor-2026-hal — A/C]
 2. **Les benchmarks publics mesurent mal notre cas.**
    - SWE-bench Verified est saturé et contaminé : sur 138 problèmes audités (27,6 % du jeu, parmi ceux que les modèles ratent souvent), au moins 59,4 % ont des tests ou des énoncés défectueux. OpenAI a cessé d'y reporter ses scores le 2026-02-23 et recommande SWE-bench Pro.
-   - Terminal-Bench est devenu un benchmark continu : versions 2.1 (2026-05), 3.0 (2026-07) et 4.0 (2026-08), qui retire les tâches saturées et calibre les ressources. Meilleur score 4.0 : 58 % (GPT-6 Astra, 2026-09).
+   - Terminal-Bench est devenu un benchmark continu : versions 2.1 (2026-05), 3.0 (2026-07) et 4.0 (2026-08), qui retire les tâches saturées et calibre les ressources. Meilleur score 4.0 : 58 % (Codex + GPT-6 Astra, 2026-09-03).
    - GDPval (OpenAI, 2025-10) note des livrables non-code de 44 métiers, dont la gestion de projet, par comparaison en aveugle avec des experts ; ses tâches sont ponctuelles et entièrement spécifiées. Aucun benchmark ne couvre le travail de projet dans la durée : briefs, specs, UX, contenus, informations qui évoluent.
 
    [openai-2026-swebench — C ; swebench-leaderboard, tbench-2026, gdpval-2025 — B]
@@ -45,9 +45,9 @@
    [kapoor-2026-hal, zheng-2023-judge — A ; metr-2026-gpt56sol, tbench-2026 — B ; anthropic-2026-infra-noise, claudecode-bestpractices — C]
 6. **Les outils existent, mais les mesures entre plateformes restent hétérogènes.**
    - Harbor (Apache-2.0) évalue une quarantaine d'agents, dont Claude Code, Codex CLI et OpenHands, en sandboxes parallèles.
-   - Inspect (UK AISI, licence MIT) fournit plus de 200 évaluations prêtes à l'emploi et exécute aussi Claude Code, Codex CLI ou Gemini CLI.
+   - Inspect (UK AISI, licence MIT) annonce plus de 200 évaluations ; son catalogue en liste 171 au 2026-09-24. Il exécute aussi Claude Code, Codex CLI ou Gemini CLI.
    - `claude plugin eval` compare une configuration à une base sans plugin, sur 3 essais par cas par défaut.
-   - L'export OpenTelemetry de Claude Code attribue les coûts par skill, plugin et type de sous-agent ; les agents personnalisés sont regroupés sous « custom » et les coûts sont approximatifs.
+   - L'export OpenTelemetry de Claude Code attribue les coûts par skill, plugin et type de sous-agent, mais masque les noms des agents personnalisés et des skills de plugins tiers ; ses coûts sont approximatifs.
    - Pour les autres outils, ccusage lit les journaux locaux de 18 CLI ; faute de coût dans le journal, il l'estime à partir des prix publics (LiteLLM).
 
    [harbor, inspect, claudecode-plugins, claudecode-otel — C ; ccusage — D]

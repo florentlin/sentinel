@@ -11,7 +11,7 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | abdelnabi-2026-contextual | S. Abdelnabi, E. Bagdasarian — [AI Agents May Always Fall for Prompt Injections](https://arxiv.org/abs/2605.17634) | 2026-05-17 | Préprint | B |
 | acp | Zed et al. — [Agent Client Protocol](https://agentclientprotocol.com/get-started/introduction) | 2026-09 | Doc | C |
 | ag-ui | CopilotKit et al. — [AG-UI Overview](https://docs.ag-ui.com/introduction) | 2026-09 | Doc | C |
-| agent-os | Builder Methods — [Agent OS](https://github.com/buildermethods/agent-os) | 2026 | Dépôt | D |
+| agent-os | Builder Methods — [Agent OS](https://github.com/buildermethods/agent-os) ; [doc : Profiles](https://buildermethods.com/agent-os/profiles) | 2026-01 (v3.0) | Dépôt, doc | D |
 | agentskills-spec | Agent Skills — [Specification](https://agentskills.io/specification) ; [Client Showcase](https://agentskills.io/clients) | 2026-09 | Spec | C |
 | aiact-omnibus-2026 | [Règlement (UE) 2026/1744, omnibus numérique sur l'IA](https://eur-lex.europa.eu/eli/reg/2026/1744/oj) ; Commission — [AI Omnibus enters into force](https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force), [FAQ article 50](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act) ; analyse secondaire : Gibson Dunn, [accord provisoire](https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/) (2026-05-27) | 2026-07-24 (JO) | Texte officiel | C |
 | anssi-bsi-2024 | ANSSI, BSI — [AI Coding Assistants](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/KI/ANSSI_BSI_AI_Coding_Assistants.html) | 2024-09 | Régulateur | C |
@@ -50,7 +50,7 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | anthropic-ptc-doc | Anthropic — [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) | 2026-09 | Doc | C |
 | anthropic-residency-doc | Anthropic — [Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency) | 2026 | Doc | C |
 | anthropic-retention-doc | Anthropic — [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) | 2026 | Doc | C |
-| archon | coleam00 — [Archon](https://github.com/coleam00/Archon) | 2026 | Dépôt | D |
+| archon | coleam00 — [Archon](https://github.com/coleam00/Archon) | 2026-09 (0.10.1) | Dépôt | D |
 | artificialanalysis | Artificial Analysis — [Intelligence Index v4.3.2](https://artificialanalysis.ai/leaderboards/models) (évaluateur tiers commercial) | 2026-09-24 | Benchmark | B |
 | awesome-jev-robustness | Communauté — [awesome-jev-robustness](https://github.com/Yifan-Lan/awesome-jev-robustness) | 2026-09 | Évaluations communautaires | D |
 | ayautomate-jev | ayautomate — [Jev vs LLM benchmark](https://www.ayautomate.com/blog/jev-vs-llm-benchmark) | 2026-09 | Communauté | D |
@@ -59,9 +59,10 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | bedrock-claude-regions | AWS — [Amazon Bedrock : Regional availability](https://docs.aws.amazon.com/bedrock/latest/userguide/models-region-compatibility.html) ; fiches [Claude Opus 5.5](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-5.html), [Claude Fable 5.1](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-1.html) | 2026-09 | Doc | C |
 | beurer-2025-patterns | Beurer-Kellner et al. — [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) | 2025-06 | Préprint | B |
 | blackboard-2025 | B. Han, S. Zhang — [Exploring Advanced LLM Multi-Agent Systems Based on Blackboard Architecture](https://arxiv.org/abs/2507.01701) | 2025-07-02 | Préprint | B |
-| bmad | [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) | 2026-09 (v6.12) | Dépôt | D |
+| bloop-2026-shutdown | L. Knight-Webb (bloop) — [Goodbye bloop](https://www.vibekanban.com/blog/shutdown) (Vibe Kanban) | 2026-04-10 | Blog éditeur | C |
+| bmad | [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) ([changelog](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/CHANGELOG.md)) | 2026-09-03 (v6.12.0) | Dépôt | D |
 | bmad-1235 | [BMAD, issue #1235 : 80 000 à 100 000 tokens par étape](https://github.com/bmad-code-org/BMAD-METHOD/issues/1235) | 2026-01-01 | Communauté | D |
-| boeckeler-2025-sdd | B. Böckeler (Thoughtworks) — Understanding Spec-Driven Development: Kiro, spec-kit, and Tessl ([discussion](https://news.ycombinator.com/item?id=45610996)) | 2025-10 | Blog praticien | D |
+| boeckeler-2025-sdd | B. Böckeler (Thoughtworks) — [Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html) | 2025-10-15 | Blog praticien | D |
 | brooks-1975 | F. P. Brooks — [The Mythical Man-Month](https://www.informit.com/store/mythical-man-month-essays-on-software-engineering-anniversary-9780201835953), Addison-Wesley (éd. anniversaire 1995) | 1975 | Livre | D |
 | bustamante-2026-fit | N. Bustamante — [Model–harness fit](https://nicolasbustamante.com/blog/model-harness-fit) | 2026 | Communauté | D |
 | cattan-2025-conflicts | Cattan et al. — [DRAGged into Conflicts (CONFLICTS)](https://arxiv.org/abs/2506.08500) | 2025-06 | Préprint, benchmark | B |
@@ -86,7 +87,7 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | claudecode-memory | Anthropic — [Claude Code : how Claude remembers your project](https://code.claude.com/docs/en/memory) | 2026-09 | Doc | C |
 | claudecode-otel | Anthropic — [Claude Code : monitoring usage](https://code.claude.com/docs/en/monitoring-usage) | 2026-09 | Doc | C |
 | claudecode-permissions | Anthropic — [Claude Code : permission modes](https://code.claude.com/docs/en/permission-modes) | 2026-09 | Doc | C |
-| claudecode-plugins | Anthropic — [Claude Code : plugins](https://code.claude.com/docs/en/plugins) | 2026-09 | Doc | C |
+| claudecode-plugins | Anthropic — [Claude Code : plugins](https://code.claude.com/docs/en/plugins) ; [plugin evals](https://code.claude.com/docs/en/plugin-evals) | 2026-09 | Doc | C |
 | claudecode-sandbox | Anthropic — [Claude Code : sandboxing](https://code.claude.com/docs/en/sandboxing) | 2026-09 | Doc | C |
 | claudecode-skills | Anthropic — [Claude Code : skills](https://code.claude.com/docs/en/skills) | 2026-09 | Doc | C |
 | claudecode-subagents | Anthropic — [Claude Code : subagents](https://code.claude.com/docs/en/sub-agents) | 2026-09 | Doc | C |
@@ -101,7 +102,7 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | cognition-2025-dont | W. Yan (Cognition) — [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) | 2025-06-12 | Blog éditeur | C |
 | cognition-2026-devindesktop | Cognition — [Windsurf is now Devin Desktop](https://devin.ai/blog/windsurf-is-now-devin-desktop) | 2026-06-02 | Blog éditeur | C |
 | cognition-2026-multiagents | W. Yan (Cognition) — [Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) | 2026-04-22 | Blog éditeur | C |
-| compound-engineering | Every — [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin) | 2026 | Dépôt | D |
+| compound-engineering | Every — [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin) ; [Compound Packs](https://github.com/EveryInc/compound-engineering-plugin/blob/main/docs/guides/packs.md) (expérimental) | 2026-09 (3.28.2) | Dépôt | D |
 | contextconflict-2026 | Yang, Liu, Li, Lei — [Large Language Models in Resolving Contextual Knowledge Conflicts (ContextConflict)](https://arxiv.org/abs/2609.03148) ([dépôt](https://github.com/lei-nlp-lab/context_conflict_emnlp_2026)), accepté à EMNLP 2026 | 2026-09-02 | Article, benchmark | A |
 | continue-cursor | Continue — [Continue has joined Cursor](https://continue.dev/) ; P. Sawers (The New Stack) — [Cursor quietly acquires Continue](https://thenewstack.io/cursor-acquires-continue-coding/) | 2026-06 | Annonce, presse | C |
 | conway-1968 | M. Conway — [How Do Committees Invent?](https://www.melconway.com/Home/Committees_Paper.html), *Datamation* | 1968-04 | Article de magazine, fondateur | D |
@@ -134,6 +135,7 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | gpt6-press | TechCrunch — [OpenAI launches GPT-6 Sol and Luna](https://techcrunch.com/2026/09/22/openai-launches-gpt-6-sol-and-luna/) (via extrait) | 2026-09-22 | Presse | D |
 | granola-mcp | Granola — [MCP server](https://docs.granola.ai/help-center/sharing/integrations/mcp) ([annonce](https://www.granola.ai/blog/granola-mcp)) | 2026-02-04 | Doc | C |
 | graphiti | Zep — [Graphiti](https://github.com/getzep/graphiti) | 2026-09 | Dépôt | C |
+| gsd | Open GSD — [GSD Core](https://github.com/open-gsd/gsd-core) ; [ancien dépôt](https://github.com/gsd-build/get-shit-done) | 2026-05 | Dépôt | D |
 | hal | Princeton — [HAL harness](https://github.com/princeton-pli/hal-harness) (archivé) | 2026-07 | Dépôt | B |
 | harbor | Laude Institute — [Harbor](https://github.com/harbor-framework/harbor) | 2026 | Dépôt | C |
 | hn-2026-jev | Hacker News — [Introducing System One Models and Jev](https://news.ycombinator.com/item?id=49717558) (réponse du PDG : [49718727](https://news.ycombinator.com/item?id=49718727)) | 2026-09-15 | Communauté | D |
@@ -210,14 +212,14 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | opencode-docs | OpenCode — [Rules](https://opencode.ai/docs/rules/), [Agent Skills](https://opencode.ai/docs/skills/), [Plugins](https://opencode.ai/docs/plugins/), [Commands](https://opencode.ai/docs/commands/) ; [`instruction.ts`](https://github.com/sst/opencode/blob/dev/packages/opencode/src/session/instruction.ts) | 2026-09 (v1.18.32) | Doc, code source | C |
 | opencode-permissions | OpenCode — [Permissions](https://opencode.ai/docs/permissions) | 2026-09 | Doc | C |
 | opencode-providers | OpenCode — [Providers](https://opencode.ai/docs/providers/) | 2026-09 | Doc | C |
-| openspec | Fission AI — [OpenSpec](https://github.com/Fission-AI/OpenSpec) | 2026 | Dépôt | D |
+| openspec | Fission AI — [OpenSpec](https://github.com/Fission-AI/OpenSpec) | 2026-09 (1.13.2) | Dépôt | D |
 | outlines | dottxt — [Outlines](https://pypi.org/project/outlines/) | 2026-08 | Dépôt | D |
 | poorjev | R. Poojary — [poorjev](https://pypi.org/project/poorjev/) | 2026-09-20 | Dépôt | D |
-| ralph | G. Huntley (motif) — [snarktank/ralph](https://github.com/snarktank/ralph) | 2026 | Dépôt | D |
+| ralph | G. Huntley (motif) — [snarktank/ralph](https://github.com/snarktank/ralph) | 2026-02 | Dépôt | D |
 | rgpd | [Règlement (UE) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj) | 2016 | Texte officiel | C |
 | roocode-shutdown | Roo Code — [Docs : Extension Shutdown](https://roocodeinc.github.io/Roo-Code/) | 2026-05-15 | Doc | C |
 | ruler | [ruler](https://github.com/intellectronica/ruler) | 2026-06 | Dépôt | D |
-| rulesync | [rulesync](https://github.com/dyoshikawa/rulesync) ; [npm](https://www.npmjs.com/package/rulesync) | 2026-09 (v18.0.0, 2026-09-24) | Dépôt | D |
+| rulesync | [rulesync](https://github.com/dyoshikawa/rulesync) ([npm](https://www.npmjs.com/package/rulesync)) | 2026-09-24 (v18.0.0) | Dépôt | D |
 | schuster-2026-whosefacts | Schuster, Gautam, Markert — [Whose Facts Win? LLM Source Preferences under Knowledge Conflicts](https://arxiv.org/abs/2601.03746) | 2026-04 (v3) | Préprint | B |
 | self-harness-2026 | [Self-Harness](https://arxiv.org/abs/2606.09498) (via extrait) | 2026-06 | Préprint | B |
 | semif | Communauté — [SemIf](https://github.com/TheoLeeCJ/SemIf) | 2026-09 | Dépôt | D |
@@ -226,12 +228,12 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | sig-2026-fastrender | W. Heijstek (Software Improvement Group) — [We analyzed the code of Cursor's AI-built browser FastRender](https://www.softwareimprovementgroup.com/blog/quality-of-fastrender/) | 2026-02-19 | Analyse tierce (éditeur d'outils) | D |
 | skelton-2019 | M. Skelton, M. Pais — [Team Topologies](https://teamtopologies.com/), IT Revolution | 2019 | Livre | D |
 | snyk-2025-postmarkmcp | L. Tal (Snyk) — [Malicious MCP Server on npm postmark-mcp](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/) ; The Hacker News — [First malicious MCP server found](https://thehackernews.com/2025/09/first-malicious-mcp-server-found.html) | 2025-09-25 | Blog éditeur, presse | C |
-| speckit | GitHub — [Spec Kit](https://github.com/github/spec-kit) | 2026-09 (1.0.10) | Dépôt | C |
+| speckit | GitHub — [Spec Kit](https://github.com/github/spec-kit) | 2026-09-24 (1.0.11) | Dépôt | C |
 | speckit-issues | Spec Kit — issues [#75](https://github.com/github/spec-kit/issues/75), [#1174](https://github.com/github/spec-kit/issues/1174), [#1191](https://github.com/github/spec-kit/issues/1191), [#916](https://github.com/github/spec-kit/issues/916) | 2025–2026 | Communauté | D |
 | sui-2025-overthinking | Sui et al. — [Stop Overthinking: A Survey on Efficient Reasoning](https://arxiv.org/abs/2503.16419) | 2025 (TMLR) | Article | A |
 | sun-2026-taskmatters | Sun, Bai, Dredze — [Task Matters: Knowledge Requirements Shape LLM Responses to Context–Memory Conflict](https://aclanthology.org/2026.findings-acl.202/) | 2026-07 (Findings ACL) | Article | A |
 | superclaude-299 | [SuperClaude, issue #299 : 32 % du contexte avant toute saisie](https://github.com/SuperClaude-Org/SuperClaude_Framework/issues/299) | 2025-08-24 | Communauté | D |
-| superpowers | J. Vincent — [Superpowers](https://github.com/obra/superpowers) | 2026 | Dépôt | D |
+| superpowers | J. Vincent — [Superpowers](https://github.com/obra/superpowers) | 2026-09-18 (v6.4.1) | Dépôt | D |
 | sutton-2019 | R. Sutton — [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) | 2019-03-13 | Essai | D |
 | swebench-leaderboard | SWE-bench — [Leaderboards](https://www.swebench.com/) (JSON embarqué) | 2026-09 (dernière entrée 2026-02-26) | Benchmark | B |
 | tang-2024-minicheck | Tang, Laban, Durrett — [MiniCheck](https://aclanthology.org/2024.emnlp-main.499/) | 2024 (EMNLP) | Article | A |
@@ -249,5 +251,5 @@ Registre des sources citées dans les synthèses. Niveaux de preuve : voir la [m
 | xgrammar | MLC — [XGrammar](https://github.com/mlc-ai/xgrammar) | 2026 | Dépôt | D |
 | xiang-2026-graphragbench | Xiang et al. — [GraphRAG-Bench : When to use Graphs in RAG](https://arxiv.org/abs/2506.05690) | 2026 (ICLR) | Article, benchmark | A |
 | zep-2025-mem0 | Zep — [Is Mem0 Really SOTA in Agent Memory?](https://blog.getzep.com/lies-damn-lies-statistics-is-mem0-really-sota-in-agent-memory/) | 2025-05-06 | Blog éditeur | C |
-| zhang-2026-ace | Zhang et al. — [Agentic Context Engineering (ACE)](https://arxiv.org/abs/2510.04618) | 2026 (ICLR) | Article | A |
+| zhang-2026-ace | Zhang et al. — [Agentic Context Engineering (ACE)](https://arxiv.org/abs/2510.04618) ([OpenReview](https://openreview.net/forum?id=eC4ygDs02R)) | 2026 (ICLR) | Article | A |
 | zheng-2023-judge | Zheng et al. — [Judging LLM-as-a-Judge](https://arxiv.org/abs/2306.05685) | 2023 (NeurIPS) | Article | A |
