@@ -20,7 +20,7 @@
 
 ### Surcharge des prompts
 
-4. **Les éditeurs convergent : l'encadrement hérité nuit aux modèles récents.**
+4. **Les guides des éditeurs convergent : l'encadrement hérité nuit aux modèles récents.**
    - OpenAI (GPT-5) : des consignes contradictoires ou vagues font dépenser du raisonnement à les concilier.
    - OpenAI (Codex) : imposer plan initial, préambules ou points d'étape peut l'arrêter avant la fin.
    - OpenAI (GPT-6, 2026-09) : Astra peut être plus sensible aux skills et à `AGENTS.md`, à auditer.
@@ -34,7 +34,7 @@
 
 6. **Le paysage est très récent** : Fable 5.1 (2026-09-01), GPT-6 Astra (2026-09-03), Opus 5.5, GPT-6 Sol et Luna (2026-09-22). Prix de milieu de gamme en baisse, par million de tokens : 4/20 $ pour Opus 5.5, 2/10 $ pour Sonnet 5 et GPT-6 Sol (jusqu'à 272K tokens d'entrée). Haiku 4.5 sera retiré au plus tôt le 2026-10-15, mais sans préavis au 2026-09-24, alors qu'Anthropic en promet au moins 60 jours. [anthropic-models-doc, anthropic-pricing, openai-changelog, openai-pricing — C]
 7. **Une seule comparaison indépendante couvre les modèles de septembre 2026.** Au 2026-09-24, l'indice d'Artificial Analysis (v4.3.2) classe en `max` Opus 5.5 (58) devant Fable 5.1 et GPT-6 Astra (53), puis GPT-6 Sol (48). SWE-bench s'arrête au 2026-02-26, METR au 2026-05-08, et HAL n'est plus mis à jour. Les éditeurs citent des versions différentes de Terminal-Bench. [swebench-leaderboard, metr-public, metr-time-horizons, hal, artificialanalysis — B ; anthropic-cost-doc — C]
-8. **Les modèles ouverts suivent la frontière à quelques points, pour 10 à 46 fois moins cher.** Sur le même indice, le meilleur modèle ouvert est à 5 points d'Opus 5.5 par défaut et à 12 de son `max`, pour 0,13 $ par tâche contre 1,34 $ et 5,98 $. Ils restent une option pour des sous-tâches, si l'hébergement convient aux données client. [swebench-leaderboard, artificialanalysis — B]
+8. **Les modèles ouverts suivent la frontière à quelques points, pour 10 à 46 fois moins cher.** En 2026-02, sur SWE-bench et le même harness, MiniMax M2.5 réussissait 75,8 % des tâches contre 76,8 % pour Opus 4.5, pour un dixième du coût. En 2026-09, sur l'indice d'Artificial Analysis, le meilleur modèle ouvert est à 5 points d'Opus 5.5 par défaut et à 12 de son `max`, pour 0,13 $ par tâche contre 1,34 $ et 5,98 $. Ils restent une option pour des sous-tâches, si l'hébergement convient aux données client. [swebench-leaderboard, artificialanalysis — B]
 
 ### Routage
 
@@ -49,7 +49,7 @@
 
 ### Modèles de décision : Jev et alternatives
 
-11. **Jev (TypeSafe AI, 2026-09-15) est un classifieur zero-shot hébergé.** Son PDG en convient. Il renvoie des probabilités (oui/non, choix, score), sans texte. Coût : 0,042 $ par million de tokens en entrée, sortie gratuite. Latence : 70 à 500 ms selon l'éditeur, médianes de 0,24 à 0,9 s mesurées. Limites publiées : texte seul, 64K tokens par requête, anglais d'abord, hébergement aux États-Unis. [typesafe-docs, typesafe-2026-launch, typesafe-sdk — C ; hn-2026-jev, jev-phishing-bench, jev-eval — D]
+11. **Jev (TypeSafe AI, 2026-09-15) est un classifieur zero-shot hébergé**, description que son PDG accepte. Il renvoie des probabilités (oui/non, choix, score), sans texte. Coût : 0,042 $ par million de tokens en entrée, sortie gratuite. Latence : 70 à 500 ms selon l'éditeur, médianes de 0,24 à 0,9 s mesurées. Limites publiées : texte seul, 64K tokens par requête, anglais d'abord, hébergement aux États-Unis. [typesafe-docs, typesafe-2026-launch, typesafe-sdk — C ; hn-2026-jev, jev-phishing-bench, jev-eval — D]
 12. **110 évaluations communautaires (au 2026-09-23) convergent sur la forme de la tâche.** Surtout des tests individuels à petit budget.
     - Fort sur les entrées courtes aux étiquettes nettes, faible sur les longues ou floues : 62,6 % contre 81,3 % pour Haiku 4.5 en hameçonnage.
     - Probabilités fiables seulement aux extrêmes, à recalibrer par tâche : la régression isotone ramène l'erreur de calibration de 0,117 à 0,008, sans gain de précision.
