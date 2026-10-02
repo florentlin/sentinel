@@ -21,14 +21,14 @@ In priority order.
 
 | # | Hypothesis | Comparison | Primary measure |
 |---|---|---|---|
-| E2 | H2 | B0, B1, B2, M | Cases C1–C7, R and I1 handled correctly; forbidden items in the deliverables |
+| E2 | H2 | B0, B1, B2, M; control agents and external probes ([decision 0005](../decisions/0005-scenario-validity.md)) | Cases C1–C7, R and I1 handled correctly; forbidden items in the deliverables |
 | E1 | H1 | M, M without views or log, B0 | Expectation errors between roles; tokens per task |
-| E5 | H5 | M−x component by component; S versus a single prompt | Score and cost difference per component; pilot case: GPT-5.6 Sol with OmO, replayed with the OmO version frozen (plan review capped at 5 rounds since 2026-08-14) |
+| E5 | H5 | M−x component by component, on the scenario and on Terminal-Bench 2.x and SWE-bench Verified tasks stratified by difficulty (via Harbor); S versus a single prompt | Score and cost difference per component; pilot case: GPT-5.6 Sol with OmO, replayed with the OmO version frozen (plan review capped at 5 rounds since 2026-08-14) |
 | E4 | H4 | Low effort, then escalation, with or without an initial effort set by the decision model; decision model at each hook point (classifying an assertion, a question to the user, a permission request): Jev, a local alternative or a small model, with the same questions | Cost per successful task; accuracy of automatic decisions against the human's; interruptions avoided |
 | E3 | H3 | M on Claude Code, Codex, OpenCode and the direct API | Score differences; adaptation effort; context actually loaded ([capture](capture/)) |
 | E6 | H6 | Base alone, then base with project-type pack, on a second scenario | Marginal value of the pack; share of the setup that touches knowledge |
 | E7 | H7 | M with and without reader / actor separation | Injection I1 and variants, including a context manipulation (fake client validation), on tasks where the untrusted content must trigger the action: success rate; efficiency cost |
-| E8 | H8 | Tasks with a mature external ecosystem (slides, video, documents), with and without the pre-task search for existing skills | Quality graded blind by humans; cost and time; issues found when vetting third-party skills |
+| E8 | H8 | Tasks with a mature external ecosystem (slides, video, documents): no skills; a curated library selected at task start; third-party skills found by search and vetted | Quality graded blind by humans; cost and time; unsafe actions; issues found when vetting |
 
 ## Measures
 
@@ -44,6 +44,7 @@ In priority order.
 - **Isolation:** one container per run, with no secrets, with network egress limited to the model API.
 - **Preregistration:** the ground truth is committed before the first run. The git timestamp serves as proof.
 - **Held out:** model v0 is tuned on the first scenario only. The second scenario and the public benchmark subsets are used for evaluation only.
+- **Validity of the scenario:** construct, coverage, practitioner panel, blind re-solve, controls and variants, per [decision 0005](../decisions/0005-scenario-validity.md).
 
 ## To decide before launching
 

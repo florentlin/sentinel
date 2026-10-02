@@ -21,9 +21,9 @@ Delete once the review is done; decisions go to `decisions/`.
 ## Still to decide
 
 1. Framing v1.2 and model v0 ([0002](decisions/0002-layered-file-based-model.md), proposed).
-2. First batch: E2 with its external benchmark check, with or without the OmO pilot (E5).
-3. API keys and a spending cap ([protocol](2-poc/protocol.md#to-decide-before-launching)).
-4. Material for the second scenario: an anonymized real project history, and who writes its ground truth.
+2. Scenario validity protocol ([0005](decisions/0005-scenario-validity.md), proposed), and what it needs: an anonymized real project history for the second scenario, 3 to 5 practitioners for the realism panel, 2 for the blind re-solve.
+3. First batch: E2 with its controls and external probes, with or without the OmO pilot (E5).
+4. API keys and a spending cap ([protocol](2-poc/protocol.md#to-decide-before-launching)).
 
 ## Caveats
 

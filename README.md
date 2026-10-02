@@ -37,6 +37,6 @@ Details, hypotheses and envisioned form: [problem statement](0-framing/problem-s
 | Phase | Status |
 |---|---|
 | Framing | v1.2 — 2026-10-02: owner review (RQ7, H4, H5, H8), to be confirmed; v1.1 — 2026-09-24 after source verification |
-| State of the art | Verified review — 2026-09-24: 9 axes, 246 sources re-read in their primary version |
+| State of the art | Verified review — 2026-09-24: 9 axes, 246 sources re-read in their primary version; additions on 2026-10-02 (273 sources) |
 | POC | Designed, not run: model v0, template tested on Claude Code, Codex and OpenCode (project and workstation level), scenario, protocol |
 | Paper | Not started |

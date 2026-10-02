@@ -2,7 +2,7 @@
 
 > **RQ9** — What constraints do client data and projects impose?
 >
-> Reviewed: 2026-09-24 · Notes: [a9](notes/2026-09-23/a9-security-confidentiality.md) · Verification: [2026-09-24](notes/2026-09-24/check-a9-security.md) · This document is not legal advice: **[LEGAL]** items require review by a lawyer or the DPO.
+> Reviewed: 2026-10-02 · Notes: [a9](notes/2026-09-23/a9-security-confidentiality.md) · Verification: [2026-09-24](notes/2026-09-24/check-a9-security.md) · [skill marketplaces, 2026-10-02](notes/2026-10-02/benchmarks-and-skill-reuse.md) · This document is not legal advice: **[LEGAL]** items require review by a lawyer or the DPO.
 
 ## Findings
 
@@ -15,6 +15,8 @@
 7. **EU data residency is uneven.** OpenAI processes and stores in the EU under conditions: eligibility, Modified Abuse Monitoring or approved zero retention, retention amendment. Anthropic's direct API is limited to `us` or `global`. For Claude in the EU as of 2026-09-24: Google Cloud (Fable included); Bedrock (`eu` profile for Opus 5.5, Opus 5 and Sonnet 5, Fable with global routing only); no EU region in Microsoft Foundry. Residency does not resolve exposure to extraterritorial laws [LEGAL]. [openai-data-controls, anthropic-residency-doc, gcp-claude-regions, bedrock-claude-regions, foundry-claude-regions — C]
 8. **Regulatory framework [LEGAL].** GDPR (Art. 28): if the agency processes personal data for its client, an AI provider or a remote MCP server is a sub-processor, subject to the client's prior written authorization. AI Act: the omnibus regulation (EU) 2026/1744 (OJ of 2026-07-24, in force on 2026-07-27) postpones the "high-risk" obligations to 2027-12-02 (Annex III) and 2028-08-02 (Annex I). What remains for the agency is AI literacy (Art. 4, relaxed) and, depending on use, Art. 50, applicable since 2026-08-02. As of 2026-09-24, the CNIL has no recommendation specific to coding agents; its exploratory note (2026-07-20) finds that agentic AI complicates the attribution of responsibilities. [rgpd, aiact-omnibus-2026, cnil-2024-iagen, cnil-2026-agentique — C]
 9. **Human approval is guaranteed only if enforced on the forge side**: protected branch, mandatory review by another person, dedicated agent identity. Agent-side approvals (plan mode, `ask` rules) protect against mistakes, not against a compromised agent. ANSSI and BSI recommend human review of generated code. [claudecode-permissions, anssi-bsi-2024 — C]
+
+10. **Skill marketplaces are an attack surface.** 26.1% of 31,132 public skills contain at least one vulnerability (5.2% high severity), more often when they bundle scripts; 157 confirmed malicious skills, over half from one actor; a vendor scan flags 13.4% of 3,984 skills as critical. Instructions hidden in a skill succeed in up to 80% of attempts against frontier models. [liu-2026-skillswild, schmotz-2026-skillinject — B; liu-2026-maliciousskills — A; snyk-2026-toxicskills — C]
 
 ## Design requirements
 

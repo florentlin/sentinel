@@ -2,7 +2,7 @@
 
 > **RQ8** — What common base, and what setup per project type?
 >
-> Reviewed: 2026-09-24 · Notes: [tools §2–3](notes/2026-09-23/tools-ecosystem.md) · [verification](notes/2026-09-24/check-a8-tools.md)
+> Reviewed: 2026-10-02 · Notes: [tools §2–3](notes/2026-09-23/tools-ecosystem.md) · [verification](notes/2026-09-24/check-a8-tools.md) · [skill reuse, 2026-10-02](notes/2026-10-02/benchmarks-and-skill-reuse.md)
 
 ## Findings
 
@@ -32,6 +32,8 @@
 
    [gsd, roocode-shutdown, bloop-2026-shutdown, agent-os, speckit, superpowers, bmad — C/D]
 
+9. **Reusing existing skills pays only when they are curated and task-specific.** Curated skills raise the pass rate from 33.9% to 50.5% on average (+4.1 to +25.7 points by model and harness), but 13 of 87 tasks get worse, and skills written by the agent itself in one shot lower it. Of 49 public skills tested on software tasks, 39 bring nothing (+1.2% on average) and some cost up to 4.5 times the tokens. Selecting skills from names and descriptions alone loses 37 to 44 points of routing accuracy compared with reading their bodies, and agents load skills about as often whether or not the task needs them. [li-2026-skillsbench, han-2026-sweskillsbench, zheng-2026-skillrouter, su-2026-srabench — B]
+
 ## Implications
 
 - **Base**: the [model v0](../2-poc/model-v0.md) — project knowledge, protocols, adapters on standard files.
@@ -43,4 +45,5 @@
 
 - **Measure a pack's marginal value**: same task with and without the pack, at equal cost.
 - **Measure the share of the setup** that changes knowledge, and the share that changes the workflow (H6).
+- **Pre-task skill search (H8)**: compare no skills, a curated library selected at task start, and third-party skills found by search and vetted; quality rated blind ([protocol](../2-poc/protocol.md), E8).
 - **Open question:** which project types to retain for the agency, and how to break them down along the four axes?

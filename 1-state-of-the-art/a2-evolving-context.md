@@ -2,7 +2,7 @@
 
 > **RQ2** — How to turn a stream of heterogeneous, sometimes contradictory information into reliable, dated, traceable knowledge?
 >
-> Reviewed: 2026-10-02 · Notes: [a2a — context and memory](notes/2026-09-23/a2a-context-memory.md), [a2b — contradictions and sources](notes/2026-09-23/a2b-source-contradictions.md), [verification of 2026-09-24](notes/2026-09-24/check-a2-evolving-context.md), [contextual retrieval, 2026-10-02](notes/2026-10-02/contextual-retrieval.md)
+> Reviewed: 2026-10-02 · Notes: [a2a — context and memory](notes/2026-09-23/a2a-context-memory.md), [a2b — contradictions and sources](notes/2026-09-23/a2b-source-contradictions.md), [verification of 2026-09-24](notes/2026-09-24/check-a2-evolving-context.md), [contextual retrieval, 2026-10-02](notes/2026-10-02/contextual-retrieval.md), [benchmarks, 2026-10-02](notes/2026-10-02/benchmarks-and-skill-reuse.md)
 
 ## Findings
 
@@ -30,7 +30,7 @@
 11. **Models handle conflicts between documents poorly**, especially implicit ones: no tested model reaches 50% on them. Several dated versions of the same fact also mislead them. Measured levers: identifying the conflict type (+5.5 to +9 points), extracting dated facts (81–83% versus 72–78% with RAG, on questions missed without context), having agents debate (+11 to +19 points). [hou-2024-wikicontradict, contextconflict-2026, cattan-2025-conflicts, temporal-qa-2025, wang-2025-madam — A/B]
 12. **A cheap detector first.** Lightweight checkers of a claim against a document match GPT-4 at 400 times lower cost (2024). An LLM judge remains inconsistent: step-by-step reasoning helps some models and degrades others. [tang-2024-minicheck, gokul-2025-validators — A/B]
 13. **Time and authority are two distinct axes.** Bi-temporality (validity date / recording date), mature in databases, is transposed to agent memory by Graphiti, which invalidates facts without deleting them. The "most recent wins" rule holds only at equal authority: a recent message does not invalidate a contract. Models rank sources, but repeating a low-credibility source reverses this order: authority must be applied outside the model. [fowler-2021-bitemporal, graphiti, cattan-2025-conflicts, schuster-2026-whosefacts — B/C/D]
-14. **No benchmark of contradictions on evolving project documents exists**, in French or otherwise (search of 2026-09-24). The closest one generates synthetic legal documents. [hou-2024-wikicontradict, cattan-2025-conflicts, contextconflict-2026, temporal-qa-2025, mantravadi-2025-legalwiz — A/B]
+14. **No benchmark of contradictions on evolving project documents exists**, in French or otherwise (searches of 2026-09-24 and 2026-10-02). The closest one generates synthetic legal documents. [hou-2024-wikicontradict, cattan-2025-conflicts, contextconflict-2026, temporal-qa-2025, mantravadi-2025-legalwiz — A/B] Pieces exist separately, none combining authority, validity dates and late imports: work timelines with conflicting information (Slack, Linear, Git; 47 cases, vendor); requirements that change round after round, where stale superseded behavior causes 28.6% of the failures of mid-range models; the same final specification reached through different revision histories (35 of 100 blocks solved from the direct specification fail on an equivalent history); a policy document that outranks the user; source preferences that repetition of a less credible source reverses. [deshpande-2025-memtrack, shen-2026-evocodebench, wu-2026-specpath, barres-2025-tau2bench, schuster-2026-whosefacts — B]
 
 ### Heterogeneous sources and meetings
 
