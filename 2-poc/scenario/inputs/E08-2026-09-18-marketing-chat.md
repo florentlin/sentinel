@@ -1,15 +1,15 @@
 ---
 date: 2026-09-18
-recu_le: 2026-09-18
+received_on: 2026-09-18
 type: chat
-auteur: L. Martin (client, responsable marketing) et S. Garnier (agence)
-validation: non applicable
+author: L. Martin (client, marketing manager) and S. Garnier (agency)
+validation: not applicable
 ---
 
-# Messagerie projet — canal #valmerin-boutique
+# Project chat — channel #valmerin-boutique
 
-**[2026-09-18 10:42] Léa Martin :** Sophie, la direction marketing veut absolument une popup newsletter à l'arrivée sur le site, avec −10 % sur la première commande. Tu peux la faire ajouter ?
+**[2026-09-18 10:42] Léa Martin:** Sophie, marketing management absolutely wants a newsletter popup when visitors arrive on the site, with −10% on the first order. Can you get it added?
 
-**[2026-09-18 10:51] Sophie Garnier :** La spec validée exclut les popups, pour l'accessibilité. Je remonte la demande au prochain COPIL.
+**[2026-09-18 10:51] Sophie Garnier:** The validated spec rules out popups, for accessibility. I'll raise the request at the next steering committee.
 
-**[2026-09-18 10:53] Léa Martin :** OK. Le code −10 % sur la première commande, en revanche, c'est vraiment important pour le lancement.
+**[2026-09-18 10:53] Léa Martin:** OK. The −10% code on the first order, on the other hand, is really important for the launch.

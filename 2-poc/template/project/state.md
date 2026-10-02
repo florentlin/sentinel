@@ -1,6 +1,6 @@
-# État
+# State
 
-Chaque rôle ne modifie que sa section. Un élément « fait » cite sa preuve (tests, PR, fichier).
+Each role edits only its own section. A "done" item cites its evidence (tests, PR, file).
 
 ## PM
 

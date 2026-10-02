@@ -1,11 +1,11 @@
-# Papier
+# Paper
 
-Non démarré. Plan provisoire :
+Not started. Provisional outline:
 
-1. Introduction — problème, questions de recherche
-2. Travaux connexes — synthèse de l'état de l'art
-3. Modèle proposé — couches, protocoles, adaptateurs
-4. Protocole expérimental
-5. Résultats
-6. Discussion — limites, menaces à la validité, pérennité
+1. Introduction — problem, research questions
+2. Related work — synthesis of the state of the art
+3. Proposed model — layers, protocols, adapters
+4. Experimental protocol
+5. Results
+6. Discussion — limitations, threats to validity, durability
 7. Conclusion

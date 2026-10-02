@@ -1,42 +1,42 @@
 # Sentinel
 
-Comment travailler efficacement avec des agents IA sur des projets.
+How to work efficiently with AI agents on projects.
 
-Démarche académique : **état de l'art → POC → papier**.
+Academic approach: **state of the art → POC → paper**.
 
-**Relecture en cours :** voir [RELECTURE.md](REVIEW-GUIDE.md).
+**Review in progress:** see [REVIEW-GUIDE.md](REVIEW-GUIDE.md).
 
-## Questions de recherche
+## Research questions
 
-1. **Coordination** — des rôles parallèles ou dépendants, informés des autres sans saturer leur contexte.
-2. **Contexte évolutif** — informations continues, hétérogènes, parfois contradictoires.
-3. **Agnosticité** — Claude Code, Codex, OpenCode, API directe.
-4. **Économie** — tokens, coût, temps.
-5. **Adaptation aux modèles** — dosage du harness et de l'effort de raisonnement.
-6. **Pérennité** — un nouveau modèle chaque mois.
-7. **Évaluation** — mesurer « efficacement ».
-8. **Socle et spécialisation** — un modèle commun, une mise en place par typologie de projet.
-9. **Sécurité et confidentialité** — données et projets clients.
+1. **Coordination** — parallel or dependent roles, informed of the others without saturating their context.
+2. **Evolving context** — continuous, heterogeneous, sometimes contradictory information.
+3. **Agnosticism** — Claude Code, Codex, OpenCode, direct API.
+4. **Economics** — tokens, cost, time.
+5. **Model adaptation** — calibrating the harness and reasoning effort.
+6. **Durability** — a new model every month.
+7. **Evaluation** — measuring "efficiently" on the agency's projects (the method, no hypothesis).
+8. **Base and specialization** — a common model, a setup per project type.
+9. **Security and confidentiality** — client data and projects.
 
-Détail, hypothèses et forme envisagée : [problématique](0-framing/problem-statement.md).
+Details, hypotheses and envisioned form: [problem statement](0-framing/problem-statement.md).
 
 ## Structure
 
-| Dossier | Contenu |
+| Folder | Contents |
 |---|---|
-| [`0-cadrage/`](0-framing/) | Problématique, méthodologie, glossaire |
-| [`1-etat-de-l-art/`](1-state-of-the-art/) | Synthèse transversale, synthèses par axe, outils, sources ; notes brutes datées dans `collecte/` |
-| [`2-poc/`](2-poc/) | Modèle v0, gabarit, registre des hypothèses, protocole, scénario de référence, banc de capture |
-| [`3-papier/`](3-paper/) | Rédaction |
-| [`decisions/`](decisions/) | Décisions structurantes (ADR) |
+| [`0-framing/`](0-framing/) | Problem statement, methodology, glossary |
+| [`1-state-of-the-art/`](1-state-of-the-art/) | Cross-cutting synthesis, per-axis syntheses, tools, sources; dated raw notes in `notes/` |
+| [`2-poc/`](2-poc/) | Model v0, template, hypothesis register, protocol, reference scenario, capture bench |
+| [`3-paper/`](3-paper/) | Writing |
+| [`decisions/`](decisions/) | Structural decisions (ADRs) |
 
-[`AGENTS.md`](AGENTS.md) : règles pour les agents IA, source unique ; [`CLAUDE.md`](CLAUDE.md) l'importe.
+[`AGENTS.md`](AGENTS.md): rules for AI agents, single source; [`CLAUDE.md`](CLAUDE.md) imports it.
 
-## Avancement
+## Progress
 
-| Phase | État |
+| Phase | Status |
 |---|---|
-| Cadrage | v1.1 — 2026-09-24 : hypothèses révisées après l'état de l'art, puis après la vérification des sources |
-| État de l'art | Revue vérifiée — 2026-09-24 : 9 axes, 246 sources relues dans leur version primaire |
-| POC | Conçu, non exécuté : modèle v0, gabarit testé sur Claude Code, Codex et OpenCode, scénario, protocole |
-| Papier | Non démarré |
+| Framing | v1.2 — 2026-10-02: owner review (RQ7, H4, H5, H8), to be confirmed; v1.1 — 2026-09-24 after source verification |
+| State of the art | Verified review — 2026-09-24: 9 axes, 246 sources re-read in their primary version |
+| POC | Designed, not run: model v0, template tested on Claude Code, Codex and OpenCode (project and workstation level), scenario, protocol |
+| Paper | Not started |

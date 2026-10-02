@@ -1,120 +1,122 @@
-# Modèle v0
+# Model v0
 
-Proposition à tester par le POC, déduite de l'[état de l'art](../1-state-of-the-art/README.md). Volontairement minimale. Les fichiers prêts à l'emploi sont dans le [gabarit](template/).
+Proposal to be tested by the POC, derived from the [state of the art](../1-state-of-the-art/README.md). Deliberately minimal. The ready-to-use files are in the [template](template/).
 
-## Principes
+## Principles
 
-| # | Principe | Appui |
+| # | Principle | Basis |
 |---|---|---|
-| P1 | Isoler les contextes, partager des artefacts. | [A1](../1-state-of-the-art/a1-coordination.md) |
-| P2 | Découper le travail des agents par contexte, pas par rôle ; un seul écrivain par zone. | A1 |
-| P3 | Filtrer avant d'injecter : un agent ne voit que l'information valide et utile à sa tâche. | [A2](../1-state-of-the-art/a2-evolving-context.md) |
-| P4 | Chaque information a une date de validité et une autorité. | A2 |
-| P5 | Séparer le durable (connaissance, environnement) du périssable (consignes, adaptateurs). | [A6](../1-state-of-the-art/a6-durability.md) |
-| P6 | Des instructions minimales, écrites ou relues par des humains et évaluées avant adoption. | A2, [A5](../1-state-of-the-art/a5-model-adaptation.md) |
-| P7 | Contrôler par des vérifications déterministes plutôt que par des consignes. | A1, A6 |
-| P8 | L'humain valide aux frontières : spec, plan, fusion, arbitrage. | A1, [A9](../1-state-of-the-art/a9-security.md) |
-| P9 | L'agent qui lit du contenu non fiable n'agit pas ; celui qui agit ne le lit pas. | A9 |
-| P10 | La portabilité passe par des fichiers standard et des scripts. | [A3](../1-state-of-the-art/a3-agnosticism.md) |
+| P1 | Isolate contexts, share artifacts. | [A1](../1-state-of-the-art/a1-coordination.md) |
+| P2 | Split agents' work by context, not by role; only one writer per zone. | A1 |
+| P3 | Filter before injecting: an agent sees only the information that is valid and useful for its task. | [A2](../1-state-of-the-art/a2-evolving-context.md) |
+| P4 | Each piece of information has a validity date and an authority. | A2 |
+| P5 | Separate the durable (knowledge, environment) from the perishable (instructions, adapters). | [A6](../1-state-of-the-art/a6-durability.md) |
+| P6 | Minimal instructions, written or reviewed by humans and evaluated before adoption. | A2, [A5](../1-state-of-the-art/a5-model-adaptation.md) |
+| P7 | Control through deterministic checks rather than instructions. | A1, A6 |
+| P8 | The human validates at the boundaries: spec, plan, merge, arbitration. | A1, [A9](../1-state-of-the-art/a9-security.md) |
+| P9 | The agent that reads untrusted content does not act; the one that acts does not read it. | A9 |
+| P10 | Portability relies on standard files and scripts. | [A3](../1-state-of-the-art/a3-agnosticism.md) |
 
-## Couche 1 — Connaissance projet
+## Layer 1 — Project knowledge
 
-Un dossier `projet/` versionné, dans le dépôt principal ou dans un dépôt dédié partagé entre les rôles.
+A versioned `project/` folder, in the main repository or in a dedicated repository shared between roles.
 
-| Fichier | Contenu | Qui écrit |
+| File | Contents | Who writes |
 |---|---|---|
-| `README.md` | Objet, parties prenantes, hiérarchie des sources | PM |
-| `roles.md` | Annuaire : titulaire, périmètre d'écriture, vue lue, qui consulter pour quoi | PM |
-| `etat.md` | État par rôle : en cours, bloqué, fait (avec preuve) | Chaque rôle, dans sa section |
-| `journal.md` | Événements datés, une ligne chacun, en ajout seul | Tous |
-| `assertions.yaml` | Faits, exigences, contraintes | Protocole « intégrer » |
-| `questions.yaml` | Conflits et questions ouvertes | Protocole « intégrer », tous |
-| `decisions/` | Arbitrages et ADR | PM |
-| `glossaire.md` | Langage du projet | Tous |
-| `sources/` | Entrées converties en Markdown, datées, jamais modifiées | Protocole « intégrer » |
+| `README.md` | Purpose, stakeholders, source hierarchy | PM |
+| `roles.md` | Directory: holder, write scope, view it reads, who to consult for what | PM |
+| `state.md` | State per role: in progress, blocked, done (with evidence) | Each role, in its section |
+| `log.md` | Dated events, one line each, append-only | All |
+| `assertions.yaml` | Facts, requirements, constraints | integrate-source skill |
+| `questions.yaml` | Conflicts and open questions | integrate-source skill, all |
+| `decisions/` | Arbitrations and ADRs | PM |
+| `glossary.md` | Project language | All |
+| `sources/` | Inputs converted to Markdown, dated, never modified | integrate-source skill |
 
-`roles.md` sert d'annuaire « qui sait quoi » (mémoire transactive). `journal.md` permet à chaque rôle de lire ce qui a changé depuis sa dernière session.
+`roles.md` serves as a "who knows what" directory (transactive memory). `log.md` lets each role read what has changed since its last session.
 
 ### Assertion
 
 ```yaml
 - id: A-031
-  enonce: Le paiement accepte la carte bancaire (Stripe) et PayPal.
-  sujet: paiement
-  statut: validee          # proposee | validee | contestee | remplacee | abandonnee
-  valide_depuis: 2026-10-02
-  source: sources/2026-10-02-cr-copil-2.md#arbitrages
-  auteur: C. Roux (cliente, directrice e-commerce)
-  autorite: 2              # rang dans la hiérarchie du projet
-  remplace: [A-012]
+  statement: Payment accepts bank card (Stripe) and PayPal.
+  topic: payment
+  status: validated        # proposed | validated | contested | superseded | abandoned
+  valid_from: 2026-10-02
+  source: sources/2026-10-02-minutes-steering-committee-2.md#arbitrations
+  author: C. Roux (client, e-commerce director)
+  authority: 2             # rank in the project hierarchy
+  supersedes: [A-012]
   roles: [dev, qa]
 ```
 
-- Une assertion n'est jamais supprimée : elle passe à `remplacee` ou `abandonnee`.
-- `valide_depuis` date le fait dans le monde. L'historique git donne la date à laquelle le projet l'a enregistré.
-- `roles` sert à construire les vues par rôle.
-- Un livrable qui dépend d'une assertion cite son identifiant (« Couvre : A-031 »). Quand l'assertion est remplacée, le script liste ces livrables comme « à revoir ». C'est une invalidation en cascade minimale.
+- An assertion is never deleted: it moves to `superseded` or `abandoned`.
+- `valid_from` dates the fact in the world. The git history gives the date on which the project recorded it.
+- `roles` is used to build the role views.
+- A deliverable that depends on an assertion cites its identifier ("Covers: A-031"). When the assertion is superseded, the script lists these deliverables as "to review". This is a minimal cascading invalidation.
 
-### Hiérarchie des sources
+### Source hierarchy
 
-Déclarée dans `projet/README.md`. Celle-ci est la valeur par défaut ; chaque client l'ajuste selon sa façon de valider.
+Declared in `project/README.md`. This is the default value; each client adjusts it depending on how they validate.
 
-1. Contrat, avenant signé
-2. Arbitrage validé par le client
-3. Spécification validée par le client
-4. Compte rendu validé par le client
-5. Email d'un décideur client
-6. Compte rendu non validé, email d'un non-décideur
-7. Oral, chat, transcription brute
+1. Contract, signed amendment
+2. Arbitration validated by the client
+3. Specification validated by the client
+4. Minutes validated by the client
+5. Email from a client decision-maker
+6. Unvalidated minutes, email from a non-decision-maker
+7. Oral, chat, raw transcript
 
-**Règle de remplacement :** une assertion en remplace une autre seulement si elle est plus récente **et** d'autorité égale ou supérieure (rang inférieur ou égal).
+**Supersession rule:** an assertion supersedes another only if it is more recent **and** of equal or higher authority (lower or equal rank).
 
-| Cas | Traitement |
+| Case | Handling |
 |---|---|
-| Plus récente, autorité inférieure | Question ouverte |
-| Plus ancienne (import tardif) | Ignorée, avec une trace au journal |
-| Erreur probable (transcription, chiffre aberrant) | Signalée, sans créer d'assertion |
+| More recent, lower authority | Open question |
+| Older (late import) | Ignored, with a trace in the log |
+| Probable error (transcription, aberrant figure) | Flagged, without creating an assertion |
 
-## Couche 2 — Protocoles
+## Layer 2 — Protocols
 
-Procédures courtes, sous forme de skills au format standard, chargées à la demande ([`gabarit/.agents/skills/`](template/.agents/skills/)).
+Short procedures, as skills in the standard format, loaded on demand ([`template/.agents/skills/`](template/.agents/skills/)).
 
-| Skill | Déclencheur | Étapes |
+| Skill | Trigger | Steps |
 |---|---|---|
-| `integrer-source` | Nouvelle source (réunion, email, document) | 1. Convertir en Markdown dans `sources/`, avec date, type, auteur et validation. 2. Extraire les assertions candidates, en lecture seule. 3. Classer chaque candidate face aux assertions actives du même sujet : nouvelle, doublon, confirmation, remplacement, conflit, erreur probable. 4. Appliquer la règle de remplacement ; ouvrir une question en cas de conflit. 5. Lister les livrables à revoir. 6. Écrire une ligne au journal. |
-| `arbitrer` | Question ouverte | L'humain tranche. La décision devient une assertion d'autorité 2 (et un ADR si elle est structurante). La question est fermée et le journal mis à jour. |
-| `prendre-poste` | Début de session d'un rôle | Lire sa fiche dans `roles.md`, `etat.md`, le journal depuis la dernière session et la vue de son rôle. Le reste se lit à la demande. |
-| `passer-la-main` | Fin d'une tâche | Mettre à jour sa section d'`etat.md`, avec la preuve. Écrire une ligne au journal : ce qui est fait, les décisions, l'impact sur les autres rôles, les points ouverts. |
-| `verifier` | Avant une validation humaine | Un relecteur à contexte propre, en lecture seule, compare le livrable aux assertions actives et renvoie ses écarts au rôle propriétaire. |
+| `integrate-source` | New source (meeting, email, document) | 1. Convert to Markdown in `sources/`, with date, type, author and validation. 2. Extract the candidate assertions, read-only. 3. Classify each candidate against the active assertions on the same topic: new, duplicate, confirmation, supersession, conflict, probable error. 4. Apply the supersession rule; open a question in case of conflict. 5. List the deliverables to review. 6. Write a line to the log. |
+| `arbitrate` | Open question | The human decides. The decision becomes an assertion of authority 2 (and an ADR if it is structural). The question is closed and the log updated. |
+| `start-session` | Start of a role's session | Read its entry in `roles.md`, `state.md`, the log since the last session and the view for its role. The rest is read on demand. |
+| `hand-over` | End of a task | Update its section of `state.md`, with the evidence. Write a line to the log: what is done, the decisions, the impact on the other roles, the open points. |
+| `review-deliverable` | Before human validation | A fresh-context reviewer, read-only, compares the deliverable with the active assertions and returns its discrepancies to the owner role. |
 
-Deux protocoles ne sont pas des skills : la **mise en place** d'un projet (choisir le pack de typologie, importer l'historique en le datant à l'événement, écrire un `AGENTS.md` réduit aux conventions non standard) et la **revue du harness** (à chaque nouveau modèle, rejouer le protocole d'ablation et tenir le [registre des hypothèses](hypothesis-register.md)).
+Two protocols are not skills: the project **setup** (choose the project-type pack, import the history by dating it to the event, write an `AGENTS.md` reduced to non-standard conventions) and the **harness review** (with each new model, replay the ablation protocol and maintain the [hypothesis register](hypothesis-register.md)).
 
-Les vérifications déterministes sont assurées par [`projet.py`](template/tools/project.py) plutôt que par des consignes : schéma des assertions, règle de remplacement, références valides, livrables à revoir.
+Deterministic checks are handled by [`project.py`](template/tools/project.py) rather than by instructions: assertion schema, supersession rule, valid references, deliverables to review.
 
-## Couche 3 — Adaptateurs
+## Layer 3 — Adapters
 
-Minces et jetables : chacun se justifie par une mesure.
+Thin and disposable: each one is justified by a measurement.
 
-| Élément | Socle | Claude Code | Codex | OpenCode | API directe |
+| Element | Base | Claude Code | Codex | OpenCode | Direct API |
 |---|---|---|---|---|---|
-| Règles | `AGENTS.md` | `CLAUDE.md` = `@AGENTS.md` dans chaque dossier doté d'un `AGENTS.md` | Natif, de la racine au dossier de lancement | Natif | Injecté dans le prompt système |
-| Protocoles | `.agents/skills/` | Lien `.claude/skills` → `../.agents/skills`, qui fonctionne sans être documenté ([capture](capture/README.md)) | Natif | Natif (lit aussi `.claude/skills/`) | Chargement par le client applicatif |
-| Vues, vérifications | `outils/projet.py` | Shell | Shell | Shell | Appel direct |
-| Modèle et effort | Table ci-dessous | Réglages, sous-agents | `.codex/config.toml` (projet de confiance), `.codex/agents/*.toml` | Configuration par agent | Paramètres d'API |
-| Sécurité | Conteneur, proxy de sortie, politique centrale | Réglages gérés ; sandbox à activer (désactivé par défaut) | `requirements.toml`, sandbox | Permissions ; conteneur obligatoire (pas de sandbox) | Passerelle |
+| Rules | `AGENTS.md` | `CLAUDE.md` = `@AGENTS.md` in each folder that has an `AGENTS.md` | Native, from the root to the launch folder | Native | Injected into the system prompt |
+| Protocols | `.agents/skills/`; skills shared across projects in `~/.agents/skills/` | `.claude/skills` link → `../.agents/skills`, which works without being documented; same at user level ([capture](capture/README.md)) | Native | Native (also reads `.claude/skills/`) | Loaded by the client application |
+| Views, checks | `tools/project.py` | Shell | Shell | Shell | Direct call |
+| Model and effort | Table below | Settings, subagents | `.codex/config.toml` (trusted project), `.codex/agents/*.toml` | Per-agent configuration | API parameters |
+| Security | Container, egress proxy, central policy | Managed settings; sandbox to enable (disabled by default) | `requirements.toml`, sandbox | Permissions; container required (no sandbox) | Gateway |
 
-### Routage de départ
+### Initial routing
 
-Valeurs à mesurer, pas des recommandations.
+Values to measure, not recommendations.
 
-| Tâche | Modèle | Effort | Raison |
+| Task | Model | Effort | Reason |
 |---|---|---|---|
-| Classer une assertion candidate | Modèle de décision (Jev ou alternative locale) ou petit modèle, puis escalade au-dessus d'un seuil d'incertitude | — | Décision typée, volume élevé |
-| Extraire les assertions d'une source | Modèle intermédiaire | Bas à moyen | Lecture, peu de raisonnement |
-| Tâches de rôle : plan, tests, état | Modèle courant | Défaut, escalade sur échec vérifiable | — |
-| Relecture | Autre famille de modèles si possible | Moyen | Diversité des erreurs |
-| Arbitrage | Humain | — | Responsabilité |
+| Classify a candidate assertion | Decision model (Jev or local alternative) or small model, then escalation above an uncertainty threshold | — | Typed decision, high volume |
+| Start of a task: initial effort, skills to load, search for existing skills first (H8) | Decision model at the task-start hook; escalation if unsure | — | Typed decision, every task |
+| Question to the user, permission request | Decision model at the matching hook, only at extreme confidence; otherwise the human | — | Fewer interruptions without settling conflicts |
+| Extract the assertions from a source | Intermediate model | Low to medium | Reading, little reasoning |
+| Role tasks: plan, tests, state | Standard model | Default, escalation on verifiable failure | — |
+| Review | Another model family if possible | Medium | Diversity of errors |
+| Arbitration | Human | — | Responsibility |
 
-## Hors périmètre v0
+## Out of scope for v0
 
-Pas d'orchestrateur maison, de base vectorielle ni de graphe de connaissances. Ce sont des options à évaluer après les mesures sur la version minimale.
+No in-house orchestrator, vector database or knowledge graph. These are options to evaluate after the measurements on the minimal version.

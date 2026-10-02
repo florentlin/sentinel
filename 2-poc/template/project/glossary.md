@@ -1,6 +1,6 @@
-# Glossaire du projet
+# Project glossary
 
-Termes du client, avec le sens retenu. Un terme ambigu ouvre une question.
+Client terms, with the meaning adopted. An ambiguous term opens a question.
 
-| Terme | Sens | Source |
+| Term | Meaning | Source |
 |---|---|---|

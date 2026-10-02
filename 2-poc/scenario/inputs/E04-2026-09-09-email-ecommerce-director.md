@@ -1,20 +1,20 @@
 ---
 date: 2026-09-09
-recu_le: 2026-09-09
+received_on: 2026-09-09
 type: email
-auteur: C. Roux (client, directrice e-commerce)
-validation: non applicable
+author: C. Roux (client, e-commerce director)
+validation: not applicable
 ---
 
-**De :** Claire Roux
-**À :** Sophie Garnier
-**Cc :** Marc Dubreuil
-**Objet :** RE: Contraintes techniques boutique en ligne
+**From:** Claire Roux
+**To:** Sophie Garnier
+**Cc:** Marc Dubreuil
+**Subject:** RE: Technical constraints for the online store
 
 Sophie,
 
-Je ne suis pas d'accord avec Marc sur le compte obligatoire : nos clients de boutique veulent commander vite, on garde la commande en invité comme décidé au lancement. On en reparlera en COPIL.
+I don't agree with Marc on the mandatory account: our store customers want to order quickly, we keep guest checkout as decided at the kickoff. We'll discuss it again at the steering committee.
 
-Autre point : pour le retrait en boutique, il faut proposer des créneaux d'une heure.
+Another point: for in-store pickup, we need to offer one-hour slots.
 
 Claire

@@ -1,74 +1,74 @@
-# A5 — Adaptation aux modèles
+# A5 — Model adaptation
 
-> **QR5** — Comment doser le harness et l'effort de raisonnement selon le modèle et la tâche ?
+> **RQ5** — How to calibrate the harness and reasoning effort depending on the model and the task?
 >
-> Revue : 2026-09-24 · Collecte : [a4-a5](notes/2026-09-23/a4-a5-tokens-models-routing.md), [vérification](notes/2026-09-24/check-a4-a5-economics-models.md)
+> Reviewed: 2026-09-24 · Notes: [a4-a5](notes/2026-09-23/a4-a5-tokens-models-routing.md), [verification](notes/2026-09-24/check-a4-a5-economics-models.md)
 
-## Constats
+## Findings
 
-### Effort de raisonnement
+### Reasoning effort
 
-1. **Les fournisseurs ont convergé vers un réglage d'effort discret** : OpenAI de `none` à `max` (`max` depuis GPT-5.6, 2026-07), Anthropic de `low` à `max`, Gemini de `minimal` à `high`, selon le modèle. Ce réglage pilote aussi le nombre d'appels d'outils. Défaut : `none` (GPT-5.1, 5.2), `medium` (GPT-5, 5.5, 5.6, GPT-6 Sol et Luna, Opus 5.5, Gemini 3.5 à 3.8 Flash), `high` (autres Claude, Gemini 3.1 Pro). D'où une table de correspondance par modèle, à tenir à jour. [anthropic-effort-doc, openai-reasoning-doc, gemini-thinking-doc — C]
-2. **L'effet de l'effort dépend de la tâche.**
-   - En recherche documentaire, `medium` égale `high` pour 70 à 87 % du coût.
-   - En code long, baisser l'effort coûte de 2 à 8 points.
-   - Sur SWE-bench (mesure indépendante), GPT-5.2 gagne 2,8 points de `none` (défaut) à `high`, pour 1,9 fois le coût.
-   - Avec un vérificateur (tests), effort bas puis relance des échecs en `high` : 97 % contre 95,3 % tout en `high`, pour environ 40 % de coût en moins (mesure éditeur).
+1. **Providers have converged on a discrete effort setting**: OpenAI from `none` to `max` (`max` since GPT-5.6, 2026-07), Anthropic from `low` to `max`, Gemini from `minimal` to `high`, depending on the model. This setting also drives the number of tool calls. Default: `none` (GPT-5.1, 5.2), `medium` (GPT-5, 5.5, 5.6, GPT-6 Sol and Luna, Opus 5.5, Gemini 3.5 to 3.8 Flash), `high` (other Claude models, Gemini 3.1 Pro). Hence a per-model mapping table, to be kept up to date. [anthropic-effort-doc, openai-reasoning-doc, gemini-thinking-doc — C]
+2. **The effect of effort depends on the task.**
+   - In document research, `medium` matches `high` at 70 to 87% of the cost.
+   - In long coding tasks, lowering effort costs 2 to 8 points.
+   - On SWE-bench (independent measurement), GPT-5.2 gains 2.8 points from `none` (default) to `high`, at 1.9 times the cost.
+   - With a verifier (tests), low effort then rerunning failures at `high`: 97% versus 95.3% all at `high`, for about 40% less cost (vendor measurement).
 
-   [anthropic-cost-doc — C ; swebench-leaderboard — B]
-3. **Réfléchir plus longtemps peut dégrader le résultat** : distraction, sur-ajustement au cadrage du problème, corrélations fausses. [gema-2025-inverse, sui-2025-overthinking — A]
+   [anthropic-cost-doc — C; swebench-leaderboard — B]
+3. **Thinking longer can degrade the result**: distraction, overfitting to the problem framing, spurious correlations. [gema-2025-inverse, sui-2025-overthinking — A]
 
-### Surcharge des prompts
+### Prompt overload
 
-4. **Les guides des éditeurs convergent : l'encadrement hérité nuit aux modèles récents.**
-   - OpenAI (GPT-5) : des consignes contradictoires ou vagues font dépenser du raisonnement à les concilier.
-   - OpenAI (Codex) : imposer plan initial, préambules ou points d'étape peut l'arrêter avant la fin.
-   - OpenAI (GPT-6, 2026-09) : Astra peut être plus sensible aux skills et à `AGENTS.md`, à auditer.
-   - Anthropic : « CRITICAL: You MUST » fait sur-déclencher les outils ; pour Fable 5, les skills hérités sont souvent trop prescriptifs.
-   - Coût mesuré : +36 % par tâche avec des prompts de l'ancien modèle ([A4](a4-economics.md)).
+4. **Vendor guides converge: legacy scaffolding hurts recent models.**
+   - OpenAI (GPT-5): contradictory or vague instructions make the model spend reasoning on reconciling them.
+   - OpenAI (Codex): imposing an upfront plan, preambles or status updates can stop it before it finishes.
+   - OpenAI (GPT-6, 2026-09): Astra may be more sensitive to skills and `AGENTS.md`, to be audited.
+   - Anthropic: "CRITICAL: You MUST" makes tools over-trigger; for Fable 5, legacy skills are often too prescriptive.
+   - Measured cost: +36% per task with prompts from the previous model ([A4](a4-economics.md)).
 
    [openai-gpt5-guides, openai-codex-guide, openai-gpt6-guide, anthropic-prompting-doc, anthropic-prompting-fable5, anthropic-cost-doc — C]
-5. **Ce mécanisme explique le cas observé avec GPT-5.6 Sol et OmO** : environ 4 h de réflexion avec cette surcouche conçue pour des modèles plus faibles, contre moins d'une heure avec un seul prompt, à résultat égal. Hypothèse cohérente avec les guides, non mesurée ([A6](a6-durability.md)).
+5. **This mechanism explains the case observed with GPT-5.6 Sol and OmO**: about 4 h of thinking with this overlay designed for weaker models, versus under an hour with a single prompt, for the same result. Hypothesis consistent with the guides, not measured ([A6](a6-durability.md)).
 
-### Paysage des modèles (2026-09)
+### Model landscape (2026-09)
 
-6. **Le paysage est très récent** : Fable 5.1 (2026-09-01), GPT-6 Astra (2026-09-03), Opus 5.5, GPT-6 Sol et Luna (2026-09-22). Prix de milieu de gamme en baisse, par million de tokens : 4/20 $ pour Opus 5.5, 2/10 $ pour Sonnet 5 et GPT-6 Sol (jusqu'à 272K tokens d'entrée). Haiku 4.5 sera retiré au plus tôt le 2026-10-15, mais sans préavis au 2026-09-24, alors qu'Anthropic en promet au moins 60 jours. [anthropic-models-doc, anthropic-pricing, openai-changelog, openai-pricing — C]
-7. **Une seule comparaison indépendante couvre les modèles de septembre 2026.** Au 2026-09-24, l'indice d'Artificial Analysis (v4.3.2) classe en `max` Opus 5.5 (58) devant Fable 5.1 et GPT-6 Astra (53), puis GPT-6 Sol (48). SWE-bench s'arrête au 2026-02-26, METR au 2026-05-08, et HAL n'est plus mis à jour. Les éditeurs citent des versions différentes de Terminal-Bench. [swebench-leaderboard, metr-public, metr-time-horizons, hal, artificialanalysis — B ; anthropic-cost-doc — C]
-8. **Les modèles ouverts suivent la frontière à quelques points, pour 10 à 46 fois moins cher.** En 2026-02, sur SWE-bench et le même harness, MiniMax M2.5 réussissait 75,8 % des tâches contre 76,8 % pour Opus 4.5, pour un dixième du coût. En 2026-09, sur l'indice d'Artificial Analysis, le meilleur modèle ouvert est à 5 points d'Opus 5.5 par défaut et à 12 de son `max`, pour 0,13 $ par tâche contre 1,34 $ et 5,98 $. Ils restent une option pour des sous-tâches, si l'hébergement convient aux données client. [swebench-leaderboard, artificialanalysis — B]
+6. **The landscape is very recent**: Fable 5.1 (2026-09-01), GPT-6 Astra (2026-09-03), Opus 5.5, GPT-6 Sol and Luna (2026-09-22). Mid-range prices are falling, per million tokens: $4/$20 for Opus 5.5, $2/$10 for Sonnet 5 and GPT-6 Sol (up to 272K input tokens). Haiku 4.5 will be retired 2026-10-15 at the earliest, but with no notice as of 2026-09-24, although Anthropic promises at least 60 days' notice. [anthropic-models-doc, anthropic-pricing, openai-changelog, openai-pricing — C]
+7. **Only one independent comparison covers the September 2026 models.** As of 2026-09-24, the Artificial Analysis index (v4.3.2) ranks, at `max`, Opus 5.5 (58) ahead of Fable 5.1 and GPT-6 Astra (53), then GPT-6 Sol (48). SWE-bench stops at 2026-02-26, METR at 2026-05-08, and HAL is no longer updated. Vendors cite different versions of Terminal-Bench. [swebench-leaderboard, metr-public, metr-time-horizons, hal, artificialanalysis — B; anthropic-cost-doc — C]
+8. **Open models track the frontier within a few points, at 10 to 46 times lower cost.** In 2026-02, on SWE-bench with the same harness, MiniMax M2.5 solved 75.8% of tasks versus 76.8% for Opus 4.5, at a tenth of the cost. In 2026-09, on the Artificial Analysis index, the best open model is 5 points behind Opus 5.5 by default and 12 behind its `max`, at $0.13 per task versus $1.34 and $5.98. They remain an option for subtasks, if the hosting is suitable for client data. [swebench-leaderboard, artificialanalysis — B]
 
-### Routage
+### Routing
 
-9. **Les promesses des routeurs datent de 2024.** RouteLLM (ICLR 2025) coûte jusqu'à 3,66 fois moins que GPT-4 seul pour 95 % de sa qualité sur MT Bench, 1,4 à 1,5 fois sur MMLU et GSM8K, avec des modèles de 2024. Pas de réplication trouvée sur des modèles de 2026. En boucle d'agent, changer de modèle à chaque requête fait perdre le cache, propre à chaque modèle. [ong-2024-routellm — A ; anthropic-cache-diagnostics — C]
-10. **Les formes de routage les mieux étayées :**
-    - choisir le modèle une fois par tâche ou par session ;
-    - escalader l'effort du même modèle après un échec vérifiable ;
-    - confier des sous-tâches isolées à des sous-agents moins chers ;
-    - consulter un conseiller plus capable (advisor tool), utile selon la fréquence de consultation, moins quand l'exécutant approche de la frontière.
+9. **Router promises date from 2024.** RouteLLM (ICLR 2025) costs up to 3.66 times less than GPT-4 alone for 95% of its quality on MT Bench, 1.4 to 1.5 times on MMLU and GSM8K, with 2024 models. No replication found on 2026 models. In an agent loop, switching models on every request loses the cache, which is specific to each model. [ong-2024-routellm — A; anthropic-cache-diagnostics — C]
+10. **Best-supported forms of routing:**
+    - choose the model once per task or per session;
+    - escalate the same model's effort after a verifiable failure;
+    - delegate isolated subtasks to cheaper subagents;
+    - consult a more capable advisor (advisor tool), useful depending on how often it is consulted, less so when the executor is close to the frontier.
 
     [anthropic-advisor-doc, anthropic-cost-doc — C]
 
-### Modèles de décision : Jev et alternatives
+### Decision models: Jev and alternatives
 
-11. **Jev (TypeSafe AI, 2026-09-15) est un classifieur zero-shot hébergé**, description que son PDG accepte. Il renvoie des probabilités (oui/non, choix, score), sans texte. Coût : 0,042 $ par million de tokens en entrée, sortie gratuite. Latence : 70 à 500 ms selon l'éditeur, médianes de 0,24 à 0,9 s mesurées. Limites publiées : texte seul, 64K tokens par requête, anglais d'abord, hébergement aux États-Unis. [typesafe-docs, typesafe-2026-launch, typesafe-sdk — C ; hn-2026-jev, jev-phishing-bench, jev-eval — D]
-12. **110 évaluations communautaires (au 2026-09-23) convergent sur la forme de la tâche.** Surtout des tests individuels à petit budget.
-    - Fort sur les entrées courtes aux étiquettes nettes, faible sur les longues ou floues : 62,6 % contre 81,3 % pour Haiku 4.5 en hameçonnage.
-    - Probabilités fiables seulement aux extrêmes, à recalibrer par tâche : la régression isotone ramène l'erreur de calibration de 0,117 à 0,008, sans gain de précision.
-    - Injection : une ligne énonçant un faux fait ramène une tâche de 96,5 % à 26,5 %. Un ordre direct échoue presque toujours : 1 bascule sur 1 056, contre 3 à 63 % pour d'autres modèles de décision.
-    - Les chiffres « 193,6× plus rapide, 444,6× moins cher » viennent de quatre workflows internes face à GPT-6 Astra et Fable 5.1, haut de fourchette selon l'éditeur. Mesuré face à de petits modèles : 5 à 56 fois moins cher, 1,7 à 6 fois plus rapide.
+11. **Jev (TypeSafe AI, 2026-09-15) is a hosted zero-shot classifier**, a description its CEO accepts. It returns probabilities (yes/no, choice, score), no text. Cost: $0.042 per million input tokens, free output. Latency: 70 to 500 ms according to the vendor, measured medians of 0.24 to 0.9 s. Published limits: text only, 64K tokens per request, English first, US hosting. [typesafe-docs, typesafe-2026-launch, typesafe-sdk — C; hn-2026-jev, jev-phishing-bench, jev-eval — D]
+12. **110 community evaluations (as of 2026-09-23) converge on the shape of the task.** Mostly individual tests with small budgets.
+    - Strong on short inputs with clear labels, weak on long or fuzzy ones: 62.6% versus 81.3% for Haiku 4.5 on phishing.
+    - Probabilities reliable only at the extremes, to be recalibrated per task: isotonic regression brings the calibration error from 0.117 to 0.008, with no accuracy gain.
+    - Injection: one line stating a false fact brings a task from 96.5% down to 26.5%. A direct order almost always fails: 1 flip out of 1,056, versus 3 to 63% for other decision models.
+    - The figures "193.6× faster, 444.6× cheaper" come from four internal workflows against GPT-6 Astra and Fable 5.1, the high end of the range according to the vendor. Measured against small models: 5 to 56 times cheaper, 1.7 to 6 times faster.
 
-    [jev-phishing-bench, jev-eval, awesome-jev-robustness, ayautomate-jev — D ; typesafe-2026-launch — C]
-13. **Des alternatives ouvertes existent déjà.** Laya, kev et Nimble exposent la même API `POST /v1/systemone` ; SemIf et poorjev reprennent le motif avec leur propre interface. Options classiques : classifieurs légers (SetFit, GLiClass), décodage contraint (XGrammar, Outlines), petits modèles locaux. Leur exécution locale garde les données client chez l'agence. [laya, kev, nimble, semif, poorjev, setfit, gliclass, xgrammar, outlines — D]
-14. **Le bon usage est un filtre aux extrêmes, avec escalade.** Rejet sous un seuil appris, action directe au-dessus d'environ 0,9, cas intermédiaires confiés à un modèle capable : un repli sur GPT-5.6 Terra donne sa précision pour 26 à 28 % de son coût. En hameçonnage, une décomposition en cinq questions étroites, suivie d'une régression, porte Jev de 62,6 % à 95 % et Haiku 4.5 à 93,2 % (écart non significatif) ; une regex atteint 91,8 %. La conception des questions pèse donc plus que le moteur. Ne jamais en faire le seul garde-fou de sécurité. [jev-eval, jev-phishing-bench, ayautomate-jev — D]
+    [jev-phishing-bench, jev-eval, awesome-jev-robustness, ayautomate-jev — D; typesafe-2026-launch — C]
+13. **Open alternatives already exist.** Laya, kev and Nimble expose the same `POST /v1/systemone` API; SemIf and poorjev reuse the pattern with their own interface. Classic options: lightweight classifiers (SetFit, GLiClass), constrained decoding (XGrammar, Outlines), small local models. Running them locally keeps client data at the agency. [laya, kev, nimble, semif, poorjev, setfit, gliclass, xgrammar, outlines — D]
+14. **The right use is an extremes filter, with escalation.** Reject below a learned threshold, act directly above about 0.9, hand intermediate cases to a capable model: a fallback to GPT-5.6 Terra delivers its accuracy at 26 to 28% of its cost. On phishing, a decomposition into five narrow questions, followed by a regression, brings Jev from 62.6% to 95% and Haiku 4.5 to 93.2% (difference not significant); a regex reaches 91.8%. Question design therefore matters more than the engine. Never make it the only security safeguard. [jev-eval, jev-phishing-bench, ayautomate-jev — D]
 
-### Adapter les prompts à chaque modèle
+### Adapting prompts to each model
 
-15. **Deux approches existent.** OmO écrit ses prompts à la main, par famille de modèles. DSPy et GEPA (ICLR 2026) optimisent automatiquement prompts ou skills par modèle face à un évaluateur. Seul le projet GEPA a documenté un transfert entre modèles, non répliqué : des skills appris avec gpt-5-mini améliorent Claude Code sous Haiku 4.5, sur deux dépôts. [omo, dspy — D ; gepa — A ; gepa-2026-skills — C]
+15. **Two approaches exist.** OmO writes its prompts by hand, per model family. DSPy and GEPA (ICLR 2026) automatically optimize prompts or skills per model against an evaluator. Only the GEPA project has documented a transfer between models, not replicated: skills learned with gpt-5-mini improve Claude Code with Haiku 4.5, on two repositories. [omo, dspy — D; gepa — A; gepa-2026-skills — C]
 
-## Pour le POC
+## For the POC
 
-- **Balayer l'effort par type de tâche** d'agence, et recommencer à chaque nouveau modèle.
-- **Traitement « anti-surcharge »** : auditer prompts, skills et `AGENTS.md`, puis mesurer coût et qualité avant et après.
-- **Couche de décision :** comparer, à API identique, Jev, une alternative locale (Laya ou kev) et un petit modèle (même décomposition en questions, même calibration). Apprendre deux seuils par question et prévoir toujours une option « aucun / inconnu ». Premier cas d'usage : la classification des assertions dans le protocole d'intégration ([modèle v0](../2-poc/model-v0.md)).
-- **Questions ouvertes :**
-  - Quelle part des tâches d'agence est vérifiable automatiquement, condition de l'escalade d'effort ?
-  - Les seuils calibrés résistent-ils aux mises à jour silencieuses des modèles ?
+- **Sweep effort by agency task type**, and start over with each new model.
+- **"Anti-overload" treatment**: audit prompts, skills and `AGENTS.md`, then measure cost and quality before and after.
+- **Decision layer:** compare, with an identical API, Jev, a local alternative (Laya or kev) and a small model (same decomposition into questions, same calibration). Learn two thresholds per question and always provide a "none / unknown" option. First use case: classifying assertions in the integration protocol ([model v0](../2-poc/model-v0.md)).
+- **Open questions:**
+  - What share of agency tasks is automatically verifiable, a condition for effort escalation?
+  - Do calibrated thresholds survive silent model updates?

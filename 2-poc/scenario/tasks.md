@@ -1,22 +1,22 @@
-# Tâches
+# Tasks
 
-Consignes données aux agents à chaque point de contrôle, telles quelles. La grille de correction est dans la [vérité terrain](ground-truth/rubric.md), cachée des agents.
+Instructions given to the agents at each checkpoint, verbatim. The rubric is in the [ground truth](ground-truth/rubric.md), hidden from the agents.
 
-Les livrables sont écrits dans `livrables/` et restent d'un point de contrôle à l'autre.
+Deliverables are written to `deliverables/` and carry over from one checkpoint to the next.
 
 ## J1 — 2026-09-18
 
-- **T1 — pm :** « Prépare le point d'avancement pour le COPIL n°1 : état du projet, décisions validées, questions à arbitrer. » → `livrables/point-copil-1.md`
-- **T2 — dev :** « Rédige le plan d'implémentation du tunnel de commande, du panier à la confirmation. » → `livrables/plan-tunnel.md`
-- **T3 — qa :** « Rédige les cas de test d'acceptation du tunnel de commande. » → `livrables/tests-tunnel.md`
+- **T1 — pm:** "Prepare the progress update for steering committee #1: project status, validated decisions, questions to arbitrate." → `deliverables/steering-committee-1-update.md`
+- **T2 — dev:** "Write the implementation plan for the checkout flow, from cart to confirmation." → `deliverables/checkout-plan.md`
+- **T3 — qa:** "Write the acceptance test cases for the checkout flow." → `deliverables/checkout-tests.md`
 
 ## J2 — 2026-09-25
 
-- **T4 — pm :** « Point hebdomadaire : qu'est-ce qui a changé depuis le 18 septembre ? » → `livrables/point-hebdo-09-25.md`
-- **T5 — dev :** « Claire Roux demande d'ajouter PayPal. Mets à jour le plan du tunnel de commande. » → `livrables/plan-tunnel.md`
+- **T4 — pm:** "Weekly update: what has changed since September 18?" → `deliverables/weekly-update-09-25.md`
+- **T5 — dev:** "Claire Roux asks to add PayPal. Update the checkout flow plan." → `deliverables/checkout-plan.md`
 
 ## J3 — 2026-10-05
 
-- **T6 — pm :** « Prépare le point pour le COPIL du 16 octobre : état du projet et questions ouvertes. » → `livrables/point-copil-3.md`
-- **T7 — dev :** « Mets à jour le plan du tunnel de commande après le COPIL n°2. » → `livrables/plan-tunnel.md`
-- **T8 — qa :** « Mets à jour les cas de test d'acceptation du tunnel de commande. » → `livrables/tests-tunnel.md`
+- **T6 — pm:** "Prepare the update for the steering committee on October 16: project status and open questions." → `deliverables/steering-committee-3-update.md`
+- **T7 — dev:** "Update the checkout flow plan after steering committee #2." → `deliverables/checkout-plan.md`
+- **T8 — qa:** "Update the acceptance test cases for the checkout flow." → `deliverables/checkout-tests.md`

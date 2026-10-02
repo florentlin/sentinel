@@ -1,3 +1,3 @@
-# Journal
+# Log
 
-Ajout seul, une ligne par événement : `- AAAA-MM-JJ · rôle · type · résumé (assertions, questions, fichiers)`.
+Append only, one line per event: `- YYYY-MM-DD · role · type · summary (assertions, questions, files)`.

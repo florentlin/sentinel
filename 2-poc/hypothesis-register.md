@@ -1,20 +1,22 @@
-# Registre des hypothèses
+# Hypothesis register
 
-Chaque composant du [modèle v0](model-v0.md) repose sur une hypothèse. Un composant **béquille** compense une faiblesse supposée du modèle et peut devenir inutile ; un composant **environnement** donne au modèle de quoi agir ou se vérifier ([A6](../1-state-of-the-art/a6-durability.md)). Une ligne est mise à jour après chaque mesure ; un composant sans gain mesuré est retiré.
+Each component of [model v0](model-v0.md) rests on a hypothesis. A **crutch** component compensates for an assumed weakness of the model and can become unnecessary; an **environment** component gives the model the means to act or to check itself ([A6](../1-state-of-the-art/a6-durability.md)). A row is updated after each measurement; a component with no measured gain is removed.
 
-| Composant | Hypothèse | Nature | Expérience | Résultat |
+| Component | Hypothesis | Nature | Experiment | Result |
 |---|---|---|---|---|
-| `assertions.yaml` + règle de remplacement | Sans filtrage par date et autorité, l'agent reprend des informations périmées ou peu autoritaires | Environnement | E2 | Non mesuré (2026-09-23) |
-| Vues par rôle (`projet.py vue`) | La vue du rôle suffit et coûte moins que les documents bruts | Environnement | E1, E2 | Non mesuré |
-| `journal.md` | Lire les changements depuis sa dernière session suffit à savoir ce que font les autres | Environnement | E1 | Non mesuré |
-| `questions.yaml` + arbitrage humain | L'agent ne doit pas trancher un conflit d'autorité | Gouvernance | E2 | Non mesuré |
-| Skill `integrer-source` | Sans procédure, l'agent ne distingue pas les types de conflit | Béquille | E2, E5 | Non mesuré |
-| Skill `prendre-poste` | Sans consigne, l'agent lit trop ou pas assez | Béquille | E5 | Non mesuré |
-| Skill `passer-la-main` | Sans consigne, l'agent ne laisse pas de trace exploitable | Béquille | E1, E5 | Non mesuré |
-| Skill `verifier` | Un relecteur à contexte propre trouve des écarts que l'auteur ne voit pas | Béquille | E5 | Non mesuré ; consignes contraires selon le modèle |
-| `projet.py verifier` | Des contrôles déterministes évitent les erreurs de structure | Environnement | E5 | Non mesuré |
-| `Couvre :` + `projet.py a-revoir` | Sans lien explicite, les livrables qui dépendent d'une information remplacée ne sont pas revus | Environnement | E2 | Non mesuré |
-| `AGENTS.md` minimal | Les conventions non déductibles doivent être écrites ; le reste nuit | Environnement | E3, E5 | Non mesuré |
-| Adaptateurs : lien `.claude/skills`, `CLAUDE.md` = `@AGENTS.md` | Sans eux, un outil ne charge pas tout le socle | Environnement | E3 | Chargement vérifié le 2026-09-24 ([capture](capture/README.md)) : le lien est nécessaire à Claude Code ; `CLAUDE.md` est facultatif depuis la v2.1.281. Effet sur les tâches non mesuré |
-| Routage : modèle de décision pour classer | Un classifieur léger suffit pour les cas tranchés | Économie | E4 | Non mesuré |
-| Séparation lecteur / acteur | Casse la trifecta à faible coût d'efficacité | Sécurité | E7 | Non mesuré |
+| `assertions.yaml` + supersession rule | Without filtering by date and authority, the agent picks up outdated or low-authority information | Environment | E2 | Not measured (2026-09-23) |
+| Role views (`project.py view`) | The role's view is enough and costs less than the raw documents | Environment | E1, E2 | Not measured |
+| `log.md` | Reading the changes since one's last session is enough to know what the others are doing | Environment | E1 | Not measured |
+| `questions.yaml` + human arbitration | The agent must not settle an authority conflict | Governance | E2 | Not measured |
+| Skill `integrate-source` | Without a procedure, the agent does not distinguish the types of conflict | Crutch | E2, E5 | Not measured |
+| Skill `start-session` | Without instructions, the agent reads too much or too little | Crutch | E5 | Not measured |
+| Skill `hand-over` | Without instructions, the agent leaves no usable trace | Crutch | E1, E5 | Not measured |
+| Skill `review-deliverable` | A fresh-context reviewer finds discrepancies that the author does not see | Crutch | E5 | Not measured; opposite instructions depending on the model |
+| `project.py check` | Deterministic checks prevent structural errors | Environment | E5 | Not measured |
+| `Covers:` + `project.py to-review` | Without an explicit link, deliverables that depend on superseded information are not reviewed | Environment | E2 | Not measured |
+| Minimal `AGENTS.md` | Conventions that cannot be inferred must be written down; the rest hurts | Environment | E3, E5 | Not measured |
+| Adapters: `.claude/skills` link, `CLAUDE.md` = `@AGENTS.md` | Without them, a tool does not load the entire base | Environment | E3 | Loading verified on 2026-09-24 ([capture](capture/README.md)): the link is required by Claude Code; `CLAUDE.md` is optional since v2.1.281. 2026-10-02: the same link serves a workstation-level `~/.agents/skills/`; Codex lists a skill twice if it is also in the project. Effect on tasks not measured |
+| Routing: decision model for classifying | A lightweight classifier is enough for clear-cut cases | Economics | E4 | Not measured |
+| Decision model at hook points (task start, question to the user, permission) | At extreme confidence it decides as the human would; otherwise it hands over | Economics | E4 | Not measured |
+| Pre-task search for existing skills (H8) | Vetted external skills improve quality on tasks with a mature ecosystem | Environment | E8 | Not measured |
+| Reader / actor separation | Breaks the trifecta at low efficiency cost | Security | E7 | Not measured |

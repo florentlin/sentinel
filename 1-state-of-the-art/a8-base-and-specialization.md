@@ -1,46 +1,46 @@
-# A8 — Socle et spécialisation
+# A8 — Base and specialization
 
-> **QR8** — Quel socle commun, et quelle mise en place par typologie de projet ?
+> **RQ8** — What common base, and what setup per project type?
 >
-> Revue : 2026-09-24 · Collecte : [outils §2–3](notes/2026-09-23/tools-ecosystem.md) · [vérification](notes/2026-09-24/check-a8-tools.md)
+> Reviewed: 2026-09-24 · Notes: [tools §2–3](notes/2026-09-23/tools-ecosystem.md) · [verification](notes/2026-09-24/check-a8-tools.md)
 
-## Constats
+## Findings
 
-1. **Aucune méthode ne fournit de taxonomie de types de projet** (site vitrine, e-commerce, application mobile…). Agent OS prévoit des profils par type de projet, mais n'en livre qu'un. Les méthodes spécialisent par douze mécanismes génériques :
-   - instructions hiérarchiques, constitution et presets de gouvernance ;
-   - bundles par rôle, modules de domaine, profils de standards, personas surchargeables ;
-   - skills, workflows surchargeables par le dépôt, cérémonie adaptée à la taille du changement ;
-   - routage de modèle par rôle, mémoire persistante, distribution sur plusieurs harnesses.
+1. **No method provides a taxonomy of project types** (brochure site, e-commerce, mobile app…). Agent OS plans per-project-type profiles, but ships only one. Methods specialize through twelve generic mechanisms:
+   - hierarchical instructions, constitution and governance presets;
+   - per-role bundles, domain modules, standards profiles, overridable personas;
+   - skills, repository-overridable workflows, ceremony adapted to the size of the change;
+   - per-role model routing, persistent memory, distribution across several harnesses.
 
    [speckit, bmad, agent-os, archon, omo, compound-engineering, claudecode-plugins — C/D]
-2. **Les plus proches d'un « socle + packs »** : presets et bundles de Spec Kit, modules de BMAD, packs de workflows d'Archon, plugins Claude Code, et deux packs de connaissances seules (profils d'Agent OS, Compound Packs expérimentaux). `claude plugin eval` (2026-09) compare avec et sans plugin, un protocole réutilisable pour mesurer un pack. [speckit, bmad, agent-os, archon, compound-engineering, claudecode-plugins — C/D]
-3. **Les méthodes convergent vers des skills portables**, avec `AGENTS.md`, MCP et des artefacts Markdown versionnés. Superpowers cible 15 outils, BMAD 48, OpenSpec plus de 30. [superpowers, bmad, openspec — D]
-4. **Le « type de projet » combine quatre axes indépendants** : domaine, stack, gouvernance et risque, taille du changement. Agent OS y ajoute le client. Une typologie d'agence les combinerait (inférence). [bmad, agent-os, speckit — C/D]
-5. **La rigueur a un coût de cérémonie.**
-   - Selon Böckeler (2025-10-15), Spec Kit a produit beaucoup de Markdown répétitif, fastidieux à relire : elle aurait codé la fonctionnalité sans lui dans le même temps. Kiro a tiré d'un petit bug 4 user stories et 16 critères d'acceptation.
-   - Spec Kit a depuis ajouté des chemins légers : preset `lean`, workflow de correction de bogue.
-   - Selon l'éditeur, OpenSpec est léger et part de l'existant.
-   - BMAD (2026-09-03) dose la cérémonie après investigation.
+2. **Closest to a "base + packs"**: Spec Kit presets and bundles, BMAD modules, Archon workflow packs, Claude Code plugins, and two knowledge-only packs (Agent OS profiles, experimental Compound Packs). `claude plugin eval` (2026-09) compares with and without a plugin, a protocol reusable to measure a pack. [speckit, bmad, agent-os, archon, compound-engineering, claudecode-plugins — C/D]
+3. **Methods converge on portable skills**, with `AGENTS.md`, MCP and versioned Markdown artifacts. Superpowers targets 15 tools, BMAD 48, OpenSpec more than 30. [superpowers, bmad, openspec — D]
+4. **The "project type" combines four independent axes**: domain, stack, governance and risk, size of the change. Agent OS adds the client. An agency typology would combine them (inference). [bmad, agent-os, speckit — C/D]
+5. **Rigor has a ceremony cost.**
+   - According to Böckeler (2025-10-15), Spec Kit produced a lot of repetitive Markdown, tedious to review: she would have coded the feature without it in the same time. Kiro turned a small bug into 4 user stories and 16 acceptance criteria.
+   - Spec Kit has since added lightweight paths: `lean` preset, bug-fix workflow.
+   - According to the vendor, OpenSpec is lightweight and starts from what exists.
+   - BMAD (2026-09-03) scales the ceremony after investigation.
 
    [boeckeler-2025-sdd, speckit, openspec, bmad — C/D]
-6. **Les rôles se compriment au profit des points de contrôle.** Chez BMAD, le développeur cumule planification de sprint, revue de code et rétrospective, et le relecteur adversarial a perdu son persona. Selon un A/B de l'éditeur, ce persona ne changeait rien aux bogues détectés, contrairement à l'exigence d'au moins dix constats. Superpowers se passe de personas. La valeur se déplace vers le TDD, la revue et la vérification, comme dans [A1](a1-coordination.md). [bmad, superpowers — D]
-7. **La capitalisation émerge, surtout au sein d'un projet** : Compound Engineering consigne les apprentissages pour la planification suivante, la boucle Ralph dans `AGENTS.md`, ACE dans des playbooks incrémentaux. Entre projets, deux mécanismes récents : synchronisation des standards vers un profil d'Agent OS (2026-01) et Compound Packs. Mais aucun fichier de contexte n'apporte de gain significatif. Généré par LLM, il coûte 20 à 23 % de plus et fait moins bien qu'écrit par les développeurs ([A2](a2-evolving-context.md)). La capitalisation doit donc être curée (par un humain ou contre un retour d'exécution, comme ACE), minimale et mesurée. [compound-engineering, ralph, agent-os, zhang-2026-ace, gloaguen-2026-agentsmd — A/B/D]
-8. **Rien n'a été évalué indépendamment.**
-   - Aucun module, preset ou profil n'est comparé au socle seul ; les seules mesures publiées sont internes (Superpowers, BMAD).
-   - Aucune méthode ne vise les spécificités d'agence : plusieurs clients, confidentialité, livrables non-code.
-   - Plusieurs outils sont instables : GSD déplacé vers un nouveau dépôt (2026-05), Roo Code fermé (2026-05-15), Vibe Kanban laissé à la communauté après la fermeture de son éditeur (2026-04-10).
+6. **Roles are compressing in favor of checkpoints.** In BMAD, the developer combines sprint planning, code review and retrospective, and the adversarial reviewer has lost its persona. According to a vendor A/B test, this persona made no difference to the bugs detected, unlike the requirement of at least ten findings. Superpowers does without personas. Value shifts toward TDD, review and verification, as in [A1](a1-coordination.md). [bmad, superpowers — D]
+7. **Knowledge capitalization is emerging, mostly within a single project**: Compound Engineering records lessons for the next planning, the Ralph loop in `AGENTS.md`, ACE in incremental playbooks. Across projects, two recent mechanisms: syncing standards to an Agent OS profile (2026-01) and Compound Packs. But no context file brings a significant gain. LLM-generated, it costs 20 to 23% more and performs worse than one written by developers ([A2](a2-evolving-context.md)). Capitalization must therefore be curated (by a human or against execution feedback, as in ACE), minimal and measured. [compound-engineering, ralph, agent-os, zhang-2026-ace, gloaguen-2026-agentsmd — A/B/D]
+8. **Nothing has been evaluated independently.**
+   - No module, preset or profile is compared to the base alone; the only published measurements are internal (Superpowers, BMAD).
+   - No method targets agency specifics: multiple clients, confidentiality, non-code deliverables.
+   - Several tools are unstable: GSD moved to a new repository (2026-05), Roo Code shut down (2026-05-15), Vibe Kanban left to the community after its vendor shut down (2026-04-10).
 
    [gsd, roocode-shutdown, bloop-2026-shutdown, agent-os, speckit, superpowers, bmad — C/D]
 
 ## Implications
 
-- **Socle** : le [modèle v0](../2-poc/model-v0.md) — connaissance projet, protocoles, adaptateurs sur fichiers standard.
-- **Pack de typologie** : un dossier de connaissances (glossaire type, checklists, hiérarchie des sources par défaut, rôles, critères d'acceptation types) et un niveau de cérémonie. Pas de workflow propre (H6), alors que Spec Kit et Archon spécialisent aussi par des workflows : H6 reste à tester. Précédents : profils d'Agent OS, Compound Packs.
-- **Deux chemins de cérémonie** : court (proposition, tâches, implémentation testée, revue) et complet (brief, spec, architecture, lots), avec une règle de bascule explicite.
-- **Capitalisation** : à chaque fin de projet, proposer des ajouts au pack, validés par un humain.
+- **Base**: the [model v0](../2-poc/model-v0.md) — project knowledge, protocols, adapters on standard files.
+- **Project-type pack**: a knowledge folder (typical glossary, checklists, default source hierarchy, roles, typical acceptance criteria) and a ceremony level. No dedicated workflow (H6), whereas Spec Kit and Archon also specialize through workflows: H6 remains to be tested. Precedents: Agent OS profiles, Compound Packs.
+- **Two ceremony paths**: short (proposal, tasks, tested implementation, review) and full (brief, spec, architecture, work packages), with an explicit switching rule.
+- **Capitalization**: at the end of each project, propose additions to the pack, validated by a human.
 
-## Pour le POC
+## For the POC
 
-- **Mesurer la valeur marginale d'un pack** : même tâche avec et sans pack, à coût égal.
-- **Mesurer la part de la mise en place** qui modifie la connaissance, et celle qui modifie le workflow (H6).
-- **Question ouverte :** quelles typologies retenir pour l'agence, et comment les décomposer selon les quatre axes ?
+- **Measure a pack's marginal value**: same task with and without the pack, at equal cost.
+- **Measure the share of the setup** that changes knowledge, and the share that changes the workflow (H6).
+- **Open question:** which project types to retain for the agency, and how to break them down along the four axes?

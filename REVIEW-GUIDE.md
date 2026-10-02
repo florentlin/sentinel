@@ -1,48 +1,33 @@
-# Relecture — base du 2026-09-24
+# Review guide — 2026-10-02
 
-À supprimer une fois la relecture faite ; les décisions prises iront dans `decisions/`.
+Delete once the review is done; decisions go to `decisions/`.
 
-## Parcours de lecture (environ 30 min)
+## Recorded from the review of 2026-10-02
 
-1. [Synthèse transversale de l'état de l'art](1-state-of-the-art/README.md)
-2. [Problématique v1.1](0-framing/problem-statement.md) : hypothèses révisées
-3. [Modèle v0](2-poc/model-v0.md), puis le [gabarit](2-poc/template/) pour voir le concret
-4. [Scénario](2-poc/scenario/README.md) et sa [vérité terrain](2-poc/scenario/ground-truth/README.md)
-5. [Protocole](2-poc/protocol.md) et [banc de capture](2-poc/capture/README.md)
+- **English everywhere**, AI rules included ([0004](decisions/0004-english-everywhere.md)). The repo was translated on 2026-10-02, paths included.
+- **Data protection** (providers, accounts, EU residency): decided by the project owner. No blocker for the POC, which uses fictional data.
+- **Approved as written:** H2, H6, H7. H1: agent split and measure approved; the coordination mechanism was explained.
+- **Second scenario:** drawn from real agency material and written by someone other than the model's author.
+- **Framing v1.2** drafts the requested changes, to be confirmed ([problem statement](0-framing/problem-statement.md)): RQ7 scoped to this project; H4 names when the decision model is called; H5 relies on an existing benchmark; H8 tests a pre-task search for existing skills.
 
-Pour approfondir : les synthèses A1 à A9 ; les notes de `collecte/` sont brutes.
+## Next: contents to check
 
-## Depuis la base du 2026-09-23
+1. [Source hierarchy and supersession rule](2-poc/model-v0.md#source-hierarchy): do they match how the agency settles conflicts?
+2. [Scenario ground truth](2-poc/scenario/ground-truth/README.md): would an agency project manager handle the 7 contradictions the same way?
+3. The 5 [skills of the template](2-poc/template/.agents/skills/): do the procedures match practice?
+4. Sample check: about ten claims of the [cross-cutting synthesis](1-state-of-the-art/README.md) against the [verification notes](1-state-of-the-art/notes/2026-09-24/).
+5. GPT-5.6 Sol + OmO case, needed to replay it (E5): OmO version, task, how the 4 h and the under 1 h were measured.
 
-- **Sources vérifiées.** Avec le réseau ouvert, 501 affirmations ont été relues dans leur source primaire : 59 corrigées, 95 nuancées, 2 infirmées. Le registre passe à 246 sources. Les corrections les plus lourdes :
-  - les fichiers d'instructions (`AGENTS.md`) n'ont pas d'effet significatif sur la réussite et coûtent environ 20 % de plus ([A2](1-state-of-the-art/a2-evolving-context.md)) ;
-  - le sandbox de Claude Code est désactivé par défaut ([A9](1-state-of-the-art/a9-security.md)) ;
-  - l'horizon METR à 80 % de réussite atteint 3 h pour le modèle le plus récent mesuré (2026-04), contre environ 1 h retenu la veille ([A6](1-state-of-the-art/a6-durability.md)) ;
-  - seuls Laya, kev et Nimble reprennent l'API de Jev ([A5](1-state-of-the-art/a5-model-adaptation.md)).
-- **Confirmations utiles.** Au-delà d'environ 45 % de réussite d'un agent seul, ajouter des agents n'apporte rien (étude désormais publiée). La dérive d'OmO avec GPT-5.6 est documentée dans son propre dépôt.
-- **Gabarit testé.** Claude Code, Codex et OpenCode chargent `AGENTS.md` et les 5 skills ; le lien `.claude/skills` est nécessaire pour Claude Code ([capture](2-poc/capture/README.md)).
-- **Hypothèses v1.1.** H3, H5 et H7 sont ajustées ([problématique](0-framing/problem-statement.md)).
-- **Synthèses resserrées.** Les détails de vérification restent dans les notes de `collecte/2026-09-24/`.
+## Still to decide
 
-## Ce que l'état de l'art change à l'intention de départ
+1. Framing v1.2 and model v0 ([0002](decisions/0002-layered-file-based-model.md), proposed).
+2. First batch: E2 with its external benchmark check, with or without the OmO pilot (E5).
+3. API keys and a spending cap ([protocol](2-poc/protocol.md#to-decide-before-launching)).
+4. Material for the second scenario: an anonymized real project history, and who writes its ground truth.
 
-- **Rôles.** Faire tenir un rôle par agent (PM, dev, QA) n'apporte rien en moyenne. On découpe les agents par contexte ; les rôles restent humains et partagent un état de projet (H1).
-- **Harness.** Il faut distinguer les béquilles, périssables, de l'environnement, durable. Le cas GPT-5.6 Sol + OmO correspond à un mécanisme documenté : des consignes impératives et contradictoires font brûler du raisonnement (H5).
-- **Jev.** C'est un classifieur zero-shot hébergé aux États-Unis, utile comme filtre aux extrêmes. La formulation des questions compte plus que le moteur ; Laya, kev et Nimble offrent la même API en local. Premier usage proposé : classer les assertions à l'intégration (H4).
-- **Ajouts.** Deux axes : l'évaluation (QR7) et la sécurité et la confidentialité (QR9, H7).
+## Caveats
 
-## Décisions attendues
-
-1. Valider ou amender les hypothèses H1 à H7 et le modèle v0 ([décision 0002](decisions/0002-layered-file-based-model.md), proposée).
-2. Premier lot d'expériences : E2 seule, ou E2 accompagnée du pilote OmO (E5).
-3. Plateformes, modèles, accès API et budget (ordre de grandeur dans le [protocole](2-poc/protocol.md#à-décider-avant-de-lancer)).
-4. Typologies de projet de l'agence pour le second scénario, et qui l'écrit (biais d'auteur).
-5. Langue des règles pour l'IA : l'anglais aujourd'hui ([décision 0001](decisions/0001-structure-and-conventions.md)).
-6. Fournisseurs et comptes autorisés pour des données client, dont la résidence UE selon le cloud (point juridique, [A9](1-state-of-the-art/a9-security.md)).
-
-## Points de vigilance
-
-- **Preuves.** Plus de la moitié des sources sont des documents officiels non évalués, surtout d'éditeurs (niveau C). Les chiffres de 2026 sont surtout des chiffres éditeurs.
-- **Modèles récents.** Seul l'indice d'Artificial Analysis compare les modèles sortis le 2026-09-22.
-- **Agents.** Collecte, vérification et resserrement ont été faits par des agents. Contrôler un échantillon d'affirmations contre les notes de vérification avant le papier.
-- **Biais d'auteur.** Le scénario et le modèle ont été conçus par le même auteur.
+- **Evidence.** More than half of the sources are unreviewed official documents, mostly from vendors (level C). Most 2026 figures are vendor figures.
+- **Recent models.** Only the Artificial Analysis index compares the models released on 2026-09-22.
+- **Agents.** Collection, verification, tightening and translation were done by agents. Check a sample before the paper.
+- **Author bias.** The scenario and the model were designed by the same author; the second scenario addresses it.

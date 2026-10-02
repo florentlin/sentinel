@@ -1,52 +1,52 @@
-# A1 — Coordination multi-rôles
+# A1 — Multi-role coordination
 
-> **QR1** — Comment des rôles (agents et humains) parallèles ou dépendants restent-ils informés du travail des autres sans dégrader leur propre contexte ?
+> **RQ1** — How do parallel or dependent roles (agents and humans) stay informed of the work of others without degrading their own context?
 >
-> Revue : 2026-09-24 · Collecte : [a1](notes/2026-09-23/a1-multi-role-coordination.md), [vérification](notes/2026-09-24/check-a1-coordination.md)
+> Reviewed: 2026-09-24 · Notes: [a1](notes/2026-09-23/a1-multi-role-coordination.md), [verification](notes/2026-09-24/check-a1-coordination.md)
 
-## Constats
+## Findings
 
-1. **Le multi-agent paie en lecture parallélisable et coûte en écriture couplée.** Il consomme 3 à 10 fois plus de tokens qu'un agent seul selon Anthropic. Il gagne jusqu'à +81 % sur des tâches décomposables (analyse financière), mais perd 39 à 70 % en planification séquentielle. Deux agents pairs codant chacun une feature d'un même dépôt réussissent en moyenne 30 % moins bien qu'un agent seul chargé des deux. [anthropic-2025-multiagent, anthropic-2026-multiagent, kim-2025-scaling, khatua-2026-cooperbench — A/B/C]
-2. **Architecture qui tient en pratique :** hiérarchie peu profonde, contextes isolés, un seul écrivain par zone, vérification séparée. Cognition l'applique en 2026 (« writes stay single-threaded »), comme Claude Managed Agents et sa délégation à un niveau. Cursor s'en approche. [cursor-2026-scaling, cognition-2026-multiagents, claude-managed-agents — C]
-3. **Découper par contexte, pas par rôle.** Dans une expérience d'Anthropic, des agents planner, implementer, tester et reviewer dépensent plus de tokens à se coordonner qu'à travailler. Sur TeamBench, une équipe planner, executor, verifier ne bat pas un agent seul en moyenne (+0,5 point, non significatif), même avec des rôles imposés par l'OS ; son vérificateur approuve 49 % des soumissions en échec. MetaGPT concluait l'inverse avec les modèles de 2023. [anthropic-2026-multiagent, teambench-2026, hong-2024-metagpt — A/B/C]
-4. **Isoler les contextes, partager des artefacts.** Un sous-agent rend un résumé (souvent 1 000 à 2 000 tokens) et des références. L'état durable vit hors contexte : graphe de tâches avec dépendances et réservations, fichier de progression, liste de features en JSON, git. Communiquer davantage réduit les conflits de merge sans améliorer le succès. [anthropic-2025-context, anthropic-2025-harness, claudecode-agentteams, beads, khatua-2026-cooperbench — B/C/D]
-5. **Les échecs dominants sont sémantiques.** Dans CooperBench, 42 % des échecs viennent d'attentes erronées sur l'autre, 32 % d'engagements non tenus et 26 % de la communication. Dans MAST, 32 % relèvent du désalignement inter-agents. Worktrees et merge queues règlent les conflits de fichiers, pas les décisions implicites. [khatua-2026-cooperbench, cemri-2025-mast, cognition-2025-dont — A/B/C]
-6. **Un humain informé, sollicité au bon moment, rapporte beaucoup.** Sur GAIA, un utilisateur simulé muni d'un plan de résolution porte la réussite de 30 % à 52 % : il n'est appelé à l'aide que dans 10 % des tâches et fournit la réponse finale dans 18 %. Aucune primitive native n'impose de revue humaine des plans : Claude Code approuve d'office le plan d'un teammate ; seules ses actions passent par les demandes de permission. [mozannar-2025-magenticui, claudecode-agentteams — B/C]
-7. **Les plateformes convergent, sauf sur la profondeur.** Partout, des subagents à contexte isolé, en nombre plafonné, rendent un résumé, pas leur historique. Profondeur par défaut : de 1 niveau (OpenCode, Claude Managed Agents) à 3 (Claude Code), sans limite fixe chez OpenAI (Codex multi-agent V2, API Responses ; état au 2026-09-24). Claude Code déclare sans autorité les rapports d'agents ; ses agent teams restent expérimentales. A2A v1.0 (2026-03-12) vise les échanges entre organisations, pas le contexte partagé d'un projet. [claudecode-subagents, claudecode-agentteams, claude-managed-agents, codex-subagents, openai-responses-multiagent, opencode-agents, a2a-protocol — C]
+1. **Multi-agent pays off in parallelizable reading and costs in coupled writing.** It consumes 3 to 10 times more tokens than a single agent, according to Anthropic. It gains up to +81% on decomposable tasks (financial analysis), but loses 39 to 70% in sequential planning. Two peer agents, each coding a feature in the same repo, do 30% worse on average than a single agent handling both. [anthropic-2025-multiagent, anthropic-2026-multiagent, kim-2025-scaling, khatua-2026-cooperbench — A/B/C]
+2. **Architecture that holds up in practice:** shallow hierarchy, isolated contexts, one writer per zone, separate verification. Cognition applies it in 2026 ("writes stay single-threaded"), as does Claude Managed Agents with its one-level delegation. Cursor comes close. [cursor-2026-scaling, cognition-2026-multiagents, claude-managed-agents — C]
+3. **Split by context, not by role.** In an Anthropic experiment, planner, implementer, tester and reviewer agents spend more tokens coordinating than working. On TeamBench, a planner/executor/verifier team does not beat a single agent on average (+0.5 point, not significant), even with roles enforced by the OS; its verifier approves 49% of failing submissions. MetaGPT concluded the opposite with 2023 models. [anthropic-2026-multiagent, teambench-2026, hong-2024-metagpt — A/B/C]
+4. **Isolate contexts, share artifacts.** A subagent returns a summary (often 1,000 to 2,000 tokens) and references. Durable state lives outside the context: task graph with dependencies and claims, progress file, feature list in JSON, git. Communicating more reduces merge conflicts without improving success. [anthropic-2025-context, anthropic-2025-harness, claudecode-agentteams, beads, khatua-2026-cooperbench — B/C/D]
+5. **The dominant failures are semantic.** In CooperBench, 42% of failures come from wrong expectations about the other agent, 32% from unfulfilled commitments and 26% from communication. In MAST, 32% fall under inter-agent misalignment. Worktrees and merge queues resolve file conflicts, not implicit decisions. [khatua-2026-cooperbench, cemri-2025-mast, cognition-2025-dont — A/B/C]
+6. **An informed human, consulted at the right moment, yields a lot.** On GAIA, a simulated user given a solution plan raises success from 30% to 52%: it is called on for help in only 10% of tasks and provides the final answer in 18%. No native primitive requires human review of plans: Claude Code approves a teammate's plan automatically; only its actions go through permission requests. [mozannar-2025-magenticui, claudecode-agentteams — B/C]
+7. **Platforms converge, except on depth.** Everywhere, subagents with isolated context, capped in number, return a summary, not their history. Default depth: from 1 level (OpenCode, Claude Managed Agents) to 3 (Claude Code), with no fixed limit at OpenAI (Codex multi-agent V2, Responses API; status as of 2026-09-24). Claude Code declares agent reports non-authoritative; its agent teams remain experimental. A2A v1.0 (2026-03-12) targets exchanges between organizations, not a project's shared context. [claudecode-subagents, claudecode-agentteams, claude-managed-agents, codex-subagents, openai-responses-multiagent, opencode-agents, a2a-protocol — C]
 
-## Approches
+## Approaches
 
-| Approche | Principe | Preuves | Limites |
+| Approach | Principle | Evidence | Limitations |
 |---|---|---|---|
-| Agent seul + état externe | Un contexte, progression en fichiers | Référence de base [anthropic-2025-harness] | Saturation sur les longues tâches |
-| Orchestrateur → workers | Délégation, retour de résumés | +90 % en recherche, chiffre éditeur [anthropic-2025-multiagent] | ~15× les tokens d'un chat ; peu adapté au code couplé |
-| Un écrivain + agents conseil | Les autres agents relisent, conseillent, n'écrivent pas | Revue agent contre agent [cognition-2026-multiagents] | Données éditeur |
-| Planners / workers / judge | Workers indépendants, redémarrages périodiques | Grands chantiers autonomes, chiffres éditeur [cursor-2026-scaling] | Code peu maintenable selon une analyse tierce (1,3/5) [sig-2026-fastrender] |
-| Pairs + état partagé | Coordination par fichier et verrous | 20 agents au débit de 2 ou 3 [cursor-2026-scaling] ; −30 % [khatua-2026-cooperbench] | Contention, aversion au risque |
-| Pipeline de rôles (SOP) | PM → archi → dev → QA | Positif en 2023 [hong-2024-metagpt] ; neutre en moyenne en 2026 [teambench-2026] | Coût des handoffs, perte d'information [teambench-2026] |
-| Blackboard / pub-sub | Tableau partagé, abonnements par rôle | Préprints [blackboard-2025] | Aucune évaluation en génie logiciel |
-| Mémoire transactive | Annuaire « qui sait quoi » + dépôt partagé | Préprints 2026 [matm-2026, wu-2026-llmamem] | Embryonnaire |
+| Single agent + external state | One context, progress in files | Baseline reference [anthropic-2025-harness] | Saturation on long tasks |
+| Orchestrator → workers | Delegation, summaries returned | +90% on research, vendor figure [anthropic-2025-multiagent] | ~15× the tokens of a chat; poorly suited to coupled code |
+| One writer + advisory agents | The other agents review, advise, do not write | Agent-on-agent review [cognition-2026-multiagents] | Vendor data |
+| Planners / workers / judge | Independent workers, periodic restarts | Large autonomous projects, vendor figures [cursor-2026-scaling] | Hard-to-maintain code according to a third-party analysis (1.3/5) [sig-2026-fastrender] |
+| Peers + shared state | Coordination through files and locks | 20 agents at the throughput of 2 or 3 [cursor-2026-scaling]; −30% [khatua-2026-cooperbench] | Contention, risk aversion |
+| Role pipeline (SOP) | PM → architect → dev → QA | Positive in 2023 [hong-2024-metagpt]; neutral on average in 2026 [teambench-2026] | Handoff costs, information loss [teambench-2026] |
+| Blackboard / pub-sub | Shared board, per-role subscriptions | Preprints [blackboard-2025] | No evaluation in software engineering |
+| Transactive memory | "Who knows what" directory + shared repo | 2026 preprints [matm-2026, wu-2026-llmamem] | Embryonic |
 
 ## Tensions
 
-- **Traces complètes ou résumés ?** Cognition (2025) partage les traces complètes, Anthropic ne transmet que des résumés. Cognition (2026) les réconcilie (constat 2) [cognition-2025-dont, anthropic-2025-multiagent, cognition-2026-multiagents].
-- **Valeur des rôles et force du modèle.** L'équipe aide quand l'agent seul peine ; quand il dépasse environ 45 % de réussite, elle n'apporte rien ou nuit [kim-2025-scaling, teambench-2026]. Le bénéfice des rôles décroît à mesure que les modèles progressent ([A6](a6-durability.md)).
+- **Full traces or summaries?** Cognition (2025) shares full traces, Anthropic passes only summaries. Cognition (2026) reconciles them (finding 2) [cognition-2025-dont, anthropic-2025-multiagent, cognition-2026-multiagents].
+- **Value of roles and model strength.** The team helps when the single agent struggles; when it exceeds about 45% success, it brings nothing or hurts [kim-2025-scaling, teambench-2026]. The benefit of roles declines as models improve ([A6](a6-durability.md)).
 
-## Apports des sciences des organisations
+## Contributions from organizational science
 
-Analogies étayées indirectement, non testées sur des agents, sauf la mémoire transactive (préprints).
+Indirectly supported analogies, not tested on agents, except transactive memory (preprints).
 
 | Concept | Transposition |
 |---|---|
-| Mémoire transactive [wegner-1987] | Annuaire « qui sait quoi » externalisé en fichiers, les agents oubliant entre sessions |
-| Team Topologies [skelton-2019] | Charge cognitive ≈ budget de contexte. X-as-a-Service ≈ sous-agent sous contrat ; collaboration ≈ agent teams (coûteux) ; facilitating ≈ agent conseil |
-| Loi de Brooks [brooks-1975] | Coûts de coordination mesurés (constat 1) ; l'« équipe chirurgicale » ≈ un écrivain assisté |
-| Loi de Conway [conway-1968] | Un pipeline calqué sur l'organigramme PM → dev → QA reproduit ses silos |
+| Transactive memory [wegner-1987] | "Who knows what" directory externalized in files, since agents forget between sessions |
+| Team Topologies [skelton-2019] | Cognitive load ≈ context budget. X-as-a-Service ≈ subagent under contract; collaboration ≈ agent teams (costly); facilitating ≈ advisory agent |
+| Brooks's law [brooks-1975] | Measured coordination costs (finding 1); the "surgical team" ≈ an assisted writer |
+| Conway's law [conway-1968] | A pipeline modeled on the PM → dev → QA org chart reproduces its silos |
 
-## Pour le POC
+## For the POC
 
-- **Distinguer deux niveaux.** Les rôles du projet (humains assistés d'agents) partagent un état ; les agents se découpent par contexte. H1 est révisée en ce sens ([problématique](../0-framing/problem-statement.md)).
-- **À tester :** un état de projet externe servi en vues par rôle, contre la messagerie libre. Contribution possible : seules existent des données exploratoires (CooperBench, harnais corrigé depuis), où un état partagé (56 à 62 % de succès) bat la messagerie seule (26 %) et l'agent seul (48 %) [cooperbench-2026-team].
-- **Statuts dérivés de signaux vérifiables** (tests, merge) plutôt que déclarés. Les agents laissent des statuts périmés et approuvent trop facilement.
-- **Mesures :** succès sur critères exécutables, multiplicateur de tokens face à un agent seul, doublons, conflits, fausses approbations, temps humain, échecs classés selon CooperBench et MAST.
-- **Questions ouvertes :** comment mesurer la conscience partagée ([A7](a7-evaluation.md)), quelle granularité donner aux vues par rôle, où placer les points de contrôle humains.
+- **Distinguish two levels.** Project roles (humans assisted by agents) share a state; agents are split by context. H1 is revised accordingly ([problem statement](../0-framing/problem-statement.md)).
+- **To test:** an external project state served as role views, against free-form messaging. Possible contribution: only exploratory data exists (CooperBench, harness since corrected), where a shared state (56 to 62% success) beats messaging alone (26%) and a single agent (48%) [cooperbench-2026-team].
+- **Statuses derived from verifiable signals** (tests, merge) rather than declared. Agents leave stale statuses and approve too easily.
+- **Measures:** success on executable criteria, token multiplier versus a single agent, duplicates, conflicts, false approvals, human time, failures classified according to CooperBench and MAST.
+- **Open questions:** how to measure shared awareness ([A7](a7-evaluation.md)), what granularity to give role views, where to place human checkpoints.

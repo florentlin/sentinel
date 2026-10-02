@@ -1,52 +1,54 @@
-# Problématique
+# Problem statement
 
-Version 1.1 — 2026-09-24 : v1 révisée après l'[état de l'art](../1-state-of-the-art/README.md), puis ajustée après la vérification des sources (H3, H5, H7).
+Version 1.2 — 2026-10-02: owner review (RQ7, H4, H5, H8; to be confirmed). v1.1 — 2026-09-24: v1 revised after the [state of the art](../1-state-of-the-art/README.md), then adjusted after source verification (H3, H5, H7).
 
-## Contexte
+## Context
 
-Projets clients à plusieurs rôles (chef de projet, conception, design, dev, QA…). Les informations arrivent au fil des réunions et des échanges ; la documentation client est abondante, hétérogène, parfois contradictoire. Les agents IA sont efficaces sur des tâches isolées ; l'enjeu est leur efficacité à l'échelle d'un projet.
+Client projects with several roles (project manager, UX design, UI design, dev, QA…). Information arrives over the course of meetings and exchanges; client documentation is abundant, heterogeneous, sometimes contradictory. AI agents are effective on isolated tasks; the challenge is their effectiveness at project scale.
 
-## Questions de recherche
+## Research questions
 
-| QR | Axe | Question |
+| RQ | Axis | Question |
 |---|---|---|
-| QR1 | Coordination | Comment des rôles (agents et humains) parallèles ou dépendants restent-ils informés du travail des autres sans dégrader leur propre contexte ? |
-| QR2 | Contexte évolutif | Comment transformer un flux d'informations hétérogènes, parfois contradictoires, en connaissance fiable, datée et traçable ? |
-| QR3 | Agnosticité | Quel socle reste portable entre Claude Code, Codex, OpenCode et l'API directe ? |
-| QR4 | Économie | Quels leviers réduisent tokens, coût et temps à qualité égale ? |
-| QR5 | Adaptation aux modèles | Comment doser le harness et l'effort de raisonnement selon le modèle et la tâche ? |
-| QR6 | Pérennité | Comment concevoir un dispositif qui reste utile — ou s'efface — quand les modèles progressent ? |
-| QR7 | Évaluation | Comment mesurer « travailler efficacement » ? |
-| QR8 | Socle et spécialisation | Quel socle commun, et quelle mise en place par typologie de projet ? |
-| QR9 | Sécurité et confidentialité | Quelles contraintes imposent les données et projets clients ? |
+| RQ1 | Coordination | How do parallel or dependent roles (agents and humans) stay informed of the work of others without degrading their own context? |
+| RQ2 | Evolving context | How to turn a stream of heterogeneous, sometimes contradictory information into reliable, dated, traceable knowledge? |
+| RQ3 | Agnosticism | What base stays portable across Claude Code, Codex, OpenCode and the direct API? |
+| RQ4 | Economics | Which levers reduce tokens, cost and time at equal quality? |
+| RQ5 | Model adaptation | How to calibrate the harness and reasoning effort depending on the model and the task? |
+| RQ6 | Durability | How to design a system that stays useful — or fades away — as models improve? |
+| RQ7 | Evaluation | How to measure "working efficiently" on the agency's projects? |
+| RQ8 | Base and specialization | What common base, and what setup per project type? |
+| RQ9 | Security and confidentiality | What constraints do client data and projects impose? |
 
-## Hypothèses
+## Hypotheses
 
-À tester par le POC. Entre parenthèses : ce qui a changé par rapport à la version 0, puis en v1.1.
+To be tested by the POC. In parentheses: what changed relative to version 0, then in v1.1 and v1.2.
 
-- **H1 (QR1)** — Les rôles du projet se coordonnent par un état de projet externe (état, journal, annuaire, assertions) servi en vues par rôle ; les agents, eux, sont découpés par contexte, avec un écrivain par zone et une vérification à contexte propre. On obtient ainsi moins d'erreurs d'attente et moins de tokens qu'avec un pipeline de rôles ou une messagerie libre. *(v0 ne distinguait pas rôles du projet et découpage des agents.)*
-- **H2 (QR2)** — Des assertions datées, sourcées et hiérarchisées (date de validité × autorité), filtrées avant d'entrer dans le contexte, avec un arbitrage humain des conflits, produisent moins d'erreurs dues aux contradictions et aux informations périmées que l'accès aux documents bruts, même avec 1 M tokens de contexte. *(Ajout de l'autorité et du filtrage préalable.)*
-- **H3 (QR3)** — Un socle de fichiers standard (`AGENTS.md`, skills conformes à la spec, MCP) porte tout le fonctionnement ; les adaptateurs par outil se réduisent à des liens et des imports mécaniques, sans logique propre ni règle de sécurité. *(v1.1 : le lien `.claude/skills` est nécessaire à Claude Code, pas seulement ergonomique ([capture](../2-poc/capture/README.md)).)*
-- **H4 (QR4, QR5)** — À qualité égale, le coût par tâche réussie baisse surtout grâce à trois leviers : une architecture pensée pour le cache, un audit anti-surcharge des instructions, un effort bas avec escalade sur échec vérifiable. Un modèle de décision léger, calibré sur nos données, tranche les micro-décisions aux extrêmes. *(Leviers précisés et hiérarchisés.)*
-- **H5 (QR6)** — Les composants « béquille » (consignes de comportement, orchestration imposée) perdent leur valeur en une ou deux générations de modèles, d'autant plus vite que la tâche est facile pour le modèle, et peuvent devenir nuisibles ; les composants « environnement » (outils, tests, état, connaissance projet) la gardent. Une ablation composant par composant, rejouée à chaque nouveau modèle sur des tâches de difficulté variée, suffit à tenir le dispositif à jour. *(Distinction béquille / environnement ; v1.1 : rôle de la difficulté de la tâche ([A6](../1-state-of-the-art/a6-durability.md)).)*
-- **H6 (QR8)** — La spécialisation par typologie de projet relève de connaissances (gabarits, glossaires, checklists, hiérarchie des sources) et du niveau de cérémonie, plutôt que de workflows distincts.
-- **H7 (QR9)** — Séparer l'agent qui lit du contenu non fiable de celui qui agit, et isoler l'exécution, coûte peu en efficacité sur les tâches d'agence, y compris quand ce contenu doit déclencher l'action (ticket → modification du code). *(Nouvelle ; v1.1 : ce dernier cas n'est pas résolu dans la littérature ([A9](../1-state-of-the-art/a9-security.md)).)*
+- **H1 (RQ1)** — Project roles coordinate through an external project state (state, log, directory, assertions) served as role views; agents, for their part, are split by context, with one writer per zone and a fresh-context review. This yields fewer expectation errors and fewer tokens than a role pipeline or free-form messaging. *(v0 did not distinguish project roles from agent splitting.)*
+- **H2 (RQ2)** — Dated, sourced and ranked assertions (validity date × authority), filtered before entering the context, with human arbitration of conflicts, produce fewer errors caused by contradictions and outdated information than access to raw documents, even with 1M tokens of context. *(Authority and prior filtering added.)*
+- **H3 (RQ3)** — A base of standard files (`AGENTS.md`, spec-compliant skills, MCP) carries all the functionality; per-tool adapters are reduced to mechanical links and imports, with no logic or security rule of their own. *(v1.1: the `.claude/skills` link is necessary for Claude Code, not just ergonomic ([capture](../2-poc/capture/README.md)).)*
+- **H4 (RQ4, RQ5)** — At equal quality, cost per successful task drops mainly thanks to three levers: an architecture designed for the cache, an anti-overload audit of the instructions, low effort with escalation on verifiable failure. Escalation is deterministic: a failed check triggers a retry at higher effort. A lightweight decision model, calibrated on our data, is called only at fixed hook points: integrating a source, a question to the user, a permission request, the start of a task (initial effort, skills to load). It decides alone only when its confidence is extreme; otherwise it hands over to a larger model or a human. *(Levers specified and ranked; v1.2: invocation points defined, initial effort set by the decision model.)*
+- **H5 (RQ6)** — "Crutch" components (behavior instructions, imposed orchestration) lose their value within one or two model generations, all the faster when the task is easy for the model, and can become harmful; "environment" components (tools, tests, state, project knowledge) retain it. A component-by-component ablation, replayed with each new model on tasks of varying difficulty, is enough to keep the system up to date. The difficulty range comes from an existing benchmark with difficulty labels, plus our scenario. *(Crutch / environment distinction; v1.1: role of task difficulty ([A6](../1-state-of-the-art/a6-durability.md)); v1.2: existing benchmark rather than tasks we build.)*
+- **H6 (RQ8)** — Specialization by project type is a matter of knowledge (templates, glossaries, checklists, source hierarchy) and level of ceremony, rather than distinct workflows.
+- **H7 (RQ9)** — Separating the agent that reads untrusted content from the one that acts, and isolating execution, costs little in efficiency on agency tasks, including when that content must trigger the action (ticket → code change). *(New; v1.1: this last case is not resolved in the literature ([A9](../1-state-of-the-art/a9-security.md)).)*
 
-QR7 n'a pas d'hypothèse propre : c'est la méthode ([méthodologie](methodology.md)).
+- **H8 (RQ8)** — For tasks with a mature external ecosystem (slides, video, documents), a pre-task step that looks for existing skills or frameworks, vets them and loads the relevant ones improves quality more than it costs. A decision model at the task-start hook decides whether to search (H4). Third-party skills are untrusted content and pass a security check before use (H7). *(v1.2: added at the owner's request.)*
 
-## Forme envisagée
+RQ7 has no hypothesis: it is this project's evaluation method, applied to the agency's projects, not a general one ([methodology](methodology.md)).
 
-Un modèle en trois couches, de la plus durable à la plus périssable. L'état de l'art confirme cette séparation ([A6](../1-state-of-the-art/a6-durability.md)). La spécification se trouve dans le [modèle v0](../2-poc/model-v0.md).
+## Envisioned form
 
-| Couche | Contenu | Durée de vie |
+A three-layer model, from the most durable to the most perishable. The state of the art confirms this separation ([A6](../1-state-of-the-art/a6-durability.md)). The specification is in [model v0](../2-poc/model-v0.md).
+
+| Layer | Content | Lifespan |
 |---|---|---|
-| Connaissance projet | Assertions datées et sourcées, décisions, glossaire, état, journal | Le projet |
-| Protocoles | Intégrer une source, arbitrer, prendre son poste, passer la main, vérifier | Plusieurs générations de modèles |
-| Adaptateurs | Fichiers propres à chaque outil, réglages de modèle et d'effort, skills spécifiques | Jusqu'au prochain modèle ; justifiés par une mesure |
+| Project knowledge | Dated and sourced assertions, decisions, glossary, state, log | The project |
+| Protocols | Integrate a source, arbitrate, start a session, hand over, review a deliverable | Several model generations |
+| Adapters | Files specific to each tool, model and effort settings, specific skills | Until the next model; justified by a measurement |
 
-Un pack par typologie de projet s'ajoute aux deux premières couches, sous forme de connaissances (H6).
+A pack per project type is added to the first two layers, in the form of knowledge (H6).
 
-## Périmètre
+## Scope
 
-- **Inclus** : projets clients ; agents de code et de production documentaire ; équipes mixtes humains-agents.
-- **Exclu pour l'instant** : entraînement et fine-tuning de modèles ; agents déployés en production chez le client.
+- **Included**: client projects; coding and document-production agents; mixed human-agent teams.
+- **Excluded for now**: model training and fine-tuning; agents deployed in production at the client.

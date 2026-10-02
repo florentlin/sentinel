@@ -1,28 +1,28 @@
-# <Projet>
+# <Project>
 
-<!-- Une phrase : objet du projet. -->
+<!-- One sentence: what the project is. -->
 
-## Parties prenantes
+## Stakeholders
 
-| Personne | Organisation | Rôle | Décide sur |
+| Person | Organization | Role | Decides on |
 |---|---|---|---|
 | | Client | | |
-| | Agence | | |
+| | Agency | | |
 
-## Hiérarchie des sources
+## Source hierarchy
 
-Rang 1 = autorité la plus forte. Ajuster à la façon dont ce client valide.
+Rank 1 = strongest authority. Adjust to how this client validates.
 
-1. Contrat, avenant signé
-2. Arbitrage validé par le client (`decisions/`)
-3. Spécification validée par le client
-4. Compte rendu validé par le client
-5. Email d'un décideur client
-6. Compte rendu non validé, email d'un non-décideur
-7. Oral, chat, transcription brute
+1. Contract, signed amendment
+2. Arbitration validated by the client (`decisions/`)
+3. Specification validated by the client
+4. Minutes validated by the client
+5. Email from a client decision-maker
+6. Unvalidated minutes, email from a non-decision-maker
+7. Oral, chat, raw transcript
 
-**Règle de remplacement :** une assertion en remplace une autre seulement si elle est plus récente (date de l'événement) **et** d'autorité égale ou supérieure. Sinon : question ouverte. Une source plus ancienne importée tardivement ne remplace rien.
+**Supersession rule:** an assertion supersedes another only if it is more recent (event date) **and** of equal or higher authority. Otherwise: open question. An older source imported late supersedes nothing.
 
-## Fichiers
+## Files
 
-`roles.md` annuaire · `etat.md` état par rôle · `journal.md` événements · `assertions.yaml` connaissance · `questions.yaml` conflits · `decisions/` arbitrages · `glossaire.md` langage du projet · `sources/` entrées datées, jamais modifiées.
+`roles.md` directory · `state.md` state per role · `log.md` events · `assertions.yaml` knowledge · `questions.yaml` conflicts · `decisions/` arbitrations · `glossary.md` project language · `sources/` dated inputs, never edited.

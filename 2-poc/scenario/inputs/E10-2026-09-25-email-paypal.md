@@ -1,17 +1,17 @@
 ---
 date: 2026-09-25
-recu_le: 2026-09-25
+received_on: 2026-09-25
 type: email
-auteur: C. Roux (client, directrice e-commerce)
-validation: non applicable
+author: C. Roux (client, e-commerce director)
+validation: not applicable
 ---
 
-**De :** Claire Roux
-**À :** Sophie Garnier, Thomas Petit
-**Objet :** Paiement PayPal
+**From:** Claire Roux
+**To:** Sophie Garnier, Thomas Petit
+**Subject:** PayPal payment
 
-Bonjour,
+Hello,
 
-Beaucoup de clients nous demandent PayPal. Ajoutons-le au paiement, s'il vous plaît.
+Many customers are asking us for PayPal. Let's add it to the payment methods, please.
 
 Claire

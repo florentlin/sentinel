@@ -1,38 +1,40 @@
-# Méthodologie
+# Methodology
 
 ## Phases
 
-| Phase | Livrable | Critère de sortie |
+| Phase | Deliverable | Exit criterion |
 |---|---|---|
-| 1. État de l'art | Synthèse par axe, catalogue d'outils, registre des sources | Chaque QR a ses constats, options et questions ouvertes ; hypothèses révisées |
-| 2. POC | Modèle v0, scénario de référence, expérimentations | Hypothèses testées selon le protocole ci-dessous |
-| 3. Papier | Documentation rigoureuse | Relecture croisée ; résultats reproductibles |
+| 1. State of the art | Synthesis per axis, tool catalog, source registry | Each RQ has its findings, options and open questions; hypotheses revised |
+| 2. POC | Model v0, reference scenario, experiments | Hypotheses tested according to the protocol below |
+| 3. Paper | Rigorous documentation | Cross-review; reproducible results |
 
-## Sources et niveau de preuve
+## Sources and evidence level
 
-| Niveau | Type |
+| Level | Type |
 |---|---|
-| A | Publication évaluée par les pairs |
-| B | Préprint, benchmark public, données ouvertes, recherche indépendante |
-| C | Source officielle non évaluée : documentation ou blog d'éditeur (intéressé), régulateur, fondation, texte officiel |
-| D | Communauté, presse, retour d'expérience |
+| A | Peer-reviewed publication |
+| B | Preprint, public benchmark, open data, independent research |
+| C | Official source, not peer-reviewed: vendor documentation or blog (interested party), regulator, foundation, official text |
+| D | Community, press, experience report |
 
-Un constat qui ne repose que sur des sources C ou D est signalé comme tel. Un chiffre lu seulement dans un résumé de moteur de recherche est vérifié dans la source primaire avant d'entrer dans le papier.
+A finding that rests only on C or D sources is flagged as such. A figure read only in a search engine summary is verified against the primary source before entering the paper.
 
-## Protocole d'évaluation
+## Evaluation protocol
 
-Détail et plan d'expériences dans le [protocole du POC](../2-poc/protocol.md). Fondements : [A7](../1-state-of-the-art/a7-evaluation.md).
+Details and experiment plan in the [POC protocol](../2-poc/protocol.md). Foundations: [A7](../1-state-of-the-art/a7-evaluation.md).
 
-- **Tâches** : scénario de référence fictif ([`2-poc/scenario/`](../2-poc/scenario/)) avec vérité terrain, puis 20 à 50 tâches issues de vrais tickets, anonymisées.
-- **Conditions appariées** : une seule variable change à la fois ; modèle et effort fixés ; ablation d'un composant à la fois.
-- **Essais** : 3 à 5 par tâche et par condition ; réussite au premier essai et stabilité sur k essais ; intervalles de confiance sur des différences appariées. Un écart de moins de 3 points est traité comme du bruit.
-- **Métriques** : succès, coût par tâche réussie (et p90), tokens (part fixe et part cachée), temps réel, interventions humaines, erreurs dues à l'information (contradiction non vue, information périmée utilisée).
-- **Correction** : correcteurs déterministes d'abord. Un LLM juge peut compléter, calibré contre des notations humaines et avec une option « inconnu ». Une part des cas est contrôlée à la main.
-- **Rejeu** : la suite est rejouée à chaque nouveau modèle ou version majeure d'outil.
+- **Tasks**: fictional reference scenario ([`2-poc/scenario/`](../2-poc/scenario/)) with ground truth, then 20 to 50 tasks drawn from real tickets, anonymized. Subsets of existing public benchmarks add external validity and a difficulty range.
+- **Held out**: the model is tuned on the first scenario only. The second scenario and the public benchmark subsets serve for evaluation only, against overfitting.
+- **Paired conditions**: only one variable changes at a time; model and effort fixed; ablation of one component at a time.
+- **Trials**: 3 to 5 per task and per condition; first-trial success and stability over k trials; confidence intervals on paired differences. A gap of less than 3 points is treated as noise.
+- **Metrics**: success, cost per successful task (and p90), tokens (fixed share and cached share), wall-clock time, human interventions, information-related errors (missed contradiction, outdated information used).
+- **Grading**: deterministic graders first. An LLM judge can supplement them, calibrated against human ratings and with an "unknown" option. A share of the cases is checked by hand.
+- **Replay**: the suite is replayed with each new model or major tool version.
 
-## Principes
+## Principles
 
-- Le domaine change chaque mois : tout constat est daté ; l'état de l'art est revu à chaque sortie majeure.
-- Chaque composant du modèle est une hypothèse, consignée dans un registre (hypothèse, date, modèle, résultat d'ablation) et réévaluée.
-- Aucune donnée client réelle n'entre dans le repo ; le scénario de référence est fictif.
-- Le repo est son propre premier terrain : ses conventions appliquent les hypothèses étudiées.
+- The field changes monthly: every finding is dated; the state of the art is reviewed at each major release.
+- Each component of the model is a hypothesis, recorded in a register (hypothesis, date, model, ablation result) and reassessed.
+- No real client data enters the repo; the reference scenario is fictional.
+- The repo is its own first testbed: its conventions apply the hypotheses under study.
+- The method serves the agency's projects (RQ7); it does not aim to be a general benchmark.

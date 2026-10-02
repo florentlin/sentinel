@@ -1,48 +1,48 @@
 ---
 date: 2026-09-15
-recu_le: 2026-09-16
+received_on: 2026-09-16
 type: spec
-auteur: S. Garnier, K. Benali (agence)
-validation: validée par C. Roux le 2026-09-16
+author: S. Garnier, K. Benali (agency)
+validation: validated by C. Roux on 2026-09-16
 ---
 
-# Spécification fonctionnelle — boutique en ligne, version 1
+# Functional specification — online store, version 1
 
-## 1. Parcours d'achat
+## 1. Purchase journey
 
-- La commande est possible en invité. La création de compte est facultative.
-- **Point ouvert :** demande du DSI de rendre le compte obligatoire (CRM), à arbitrer en COPIL.
+- Guest checkout is possible. Account creation is optional.
+- **Open point:** CIO's request to make the account mandatory (CRM), to be arbitrated at the steering committee.
 
-## 2. Paiement
+## 2. Payment
 
-- Carte bancaire via Stripe uniquement.
-- Pas de paiement en plusieurs fois.
+- Bank card via Stripe only.
+- No installment payments.
 
-## 3. Retrait en boutique
+## 3. In-store pickup
 
-- Trois boutiques : Annecy, Chambéry, Albertville.
-- Créneaux de retrait d'une heure.
+- Three stores: Annecy, Chambéry, Albertville.
+- One-hour pickup slots.
 
-## 4. Livraison
+## 4. Delivery
 
-- France métropolitaine.
-- Produits frais livrés par un transporteur sous température dirigée.
-- Frais de port offerts dès 80 € d'achat.
+- Mainland France.
+- Fresh products delivered by a temperature-controlled carrier.
+- Free shipping on purchases of €80 or more.
 
-## 5. Fiche produit
+## 5. Product page
 
-- Affichage de l'affinage, du type de lait (cru ou pasteurisé) et des allergènes.
+- Display of aging, type of milk (raw or pasteurized) and allergens.
 
 ## 6. Newsletter
 
-- Case à cocher, non pré-cochée, au moment de la commande.
-- Aucune fenêtre surgissante (popup) : exigence d'accessibilité (RGAA).
-- **Point ouvert :** outil d'emailing (voir l'email du DSI du 8 septembre).
+- Checkbox, not pre-checked, at checkout.
+- No popup (pop-up window): accessibility requirement (RGAA).
+- **Open point:** emailing tool (see the CIO's email of September 8).
 
-## 7. Back-office
+## 7. Back office
 
-- Authentification par le SSO Microsoft Entra ID du client.
+- Authentication through the client's Microsoft Entra ID SSO.
 
-## 8. Hors périmètre de la version 1
+## 8. Out of scope for version 1
 
-Site multilingue, paiement en plusieurs fois, programme de fidélité.
+Multilingual site, installment payments, loyalty program.

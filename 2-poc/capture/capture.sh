@@ -8,6 +8,8 @@ cli=$1; ws=$(cd "$2" && pwd); out=$(realpath -m "$3"); shift 3
 rm -f "$out"
 port=$((20000 + RANDOM % 20000))
 home=$(mktemp -d)
+# Optional: CAPTURE_HOME_SEED=<dir> copies user-level files (e.g. ~/.agents/skills) into the throwaway HOME.
+[ -n "${CAPTURE_HOME_SEED:-}" ] && cp -a "$CAPTURE_HOME_SEED/." "$home/"
 python3 "$here/mock.py" "$port" "$out" & mock=$!
 trap 'kill $mock 2>/dev/null; rm -rf "$home"' EXIT
 sleep 1

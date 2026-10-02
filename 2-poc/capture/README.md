@@ -1,35 +1,52 @@
-# Capture du contexte chargé
+# Capture of the loaded context
 
-Montre ce que chaque CLI envoie réellement au modèle, sans clé ni appel payant : un faux serveur local ([`mock.py`](mock.py)) enregistre les requêtes et répond « OK ». Sert à l'expérience E3 ([protocole](../protocol.md)) et à valider les adaptateurs du [gabarit](../template/).
+Shows what each CLI actually sends to the model, without a key or a paid call: a local fake server ([`mock.py`](mock.py)) records the requests and replies "OK". Used for experiment E3 ([protocol](../protocol.md)) and to validate the adapters of the [template](../template/).
 
-## Utilisation
+## Usage
 
 ```sh
-./run-all.sh [SORTIE]                       # variantes du gabarit × CLI installés, puis résumé
-./capture.sh codex ../gabarit /tmp/c.jsonl  # une capture (claude, claude-bedrock, claude-vertex, codex, opencode)
-python3 summary.py ../gabarit /tmp/*.jsonl  # AGENTS.md chargé ? skills listés ?
+./run-all.sh [OUT_DIR]                       # template variants × installed CLIs, then summary
+./capture.sh codex ../template /tmp/c.jsonl  # one capture (claude, claude-bedrock, claude-vertex, codex, opencode)
+python3 summary.py ../template /tmp/*.jsonl  # AGENTS.md loaded? skills listed?
+CAPTURE_HOME_SEED=DIR ./capture.sh ...       # copy DIR into the throwaway HOME first (user-level skills)
 ```
 
-Chaque CLI tourne avec un environnement vide et un `HOME` jetable. Les captures contiennent les prompts système des outils : ne pas les committer.
+Each CLI runs with an empty environment and a throwaway `HOME`. The captures contain the tools' system prompts: do not commit them.
 
-## Résultats du 2026-09-24
+## Results from 2026-09-24
 
-Versions : Claude Code 2.1.281, Codex CLI 0.156.1, OpenCode 1.18.32. Une requête « Reply with OK. » par cas.
+Versions: Claude Code 2.1.281, Codex CLI 0.156.1, OpenCode 1.18.32. One "Reply with OK." request per case.
 
-| Variante du gabarit | Claude Code | Codex | OpenCode |
+| Template variant | Claude Code | Codex | OpenCode |
 |---|---|---|---|
-| Complète : `CLAUDE.md` = `@AGENTS.md`, lien `.claude/skills` | `AGENTS.md` chargé, 5/5 skills | chargé, 5/5 | chargé, 5/5 |
-| Sans `CLAUDE.md` | chargé (repli), 5/5 | chargé, 5/5 | chargé, 5/5 |
-| `CLAUDE.md` qui n'importe pas `AGENTS.md` | **non chargé**, 5/5 | chargé, 5/5 | chargé, 5/5 |
-| Sans le lien `.claude/skills` | chargé, **0/5** | chargé, 5/5 | chargé, 5/5 |
-| Skills seulement dans `.claude/skills/` | chargé, 5/5 | chargé, **0/5** | chargé, 5/5 |
+| Full: `CLAUDE.md` = `@AGENTS.md`, `.claude/skills` link | `AGENTS.md` loaded, 5/5 skills | loaded, 5/5 | loaded, 5/5 |
+| No `CLAUDE.md` | loaded (fallback), 5/5 | loaded, 5/5 | loaded, 5/5 |
+| `CLAUDE.md` that does not import `AGENTS.md` | **not loaded**, 5/5 | loaded, 5/5 | loaded, 5/5 |
+| No `.claude/skills` link | loaded, **0/5** | loaded, 5/5 | loaded, 5/5 |
+| Skills only in `.claude/skills/` | loaded, 5/5 | loaded, **0/5** | loaded, 5/5 |
 
-- **Skills.** Claude Code ne lit pas `.agents/skills/`, et Codex ne lit pas `.claude/skills/`. Le lien `.claude/skills` → `../.agents/skills` suffit, bien que la [documentation](https://code.claude.com/docs/en/skills) ne décrive que des liens par skill. OpenCode lit les deux dossiers et ne liste chaque skill qu'une fois.
-- **Repli `AGENTS.md` de Claude Code.** Sans `CLAUDE.md`, il a fonctionné dans les quatre configurations testées : API directe, télémétrie et trafic non essentiel coupés, Bedrock, Vertex. Un `CLAUDE.md` qui n'importe pas `AGENTS.md` le masque.
-- **Budget de la liste des skills.** Chez Claude Code, il vaut 1 % de la fenêtre de contexte, avec un repli à 8 000 caractères ([variables d'environnement](https://code.claude.com/docs/en/env-vars), `SLASH_COMMAND_TOOL_CHAR_BUDGET`). Avec les 12 skills fournis par cette installation, en mode Bedrock ou Vertex (sans la fenêtre de 1 M tokens annoncée en API directe), 2 des 5 skills du gabarit étaient listés sans description, donc sans déclencheur pour le modèle.
-- **Différences mineures.** Claude Code retire les commentaires HTML d'`AGENTS.md` ; Codex et OpenCode les transmettent. OpenCode envoie une requête de plus par session, pour le titre.
-- **Préfixe fixe**, en Ko de JSON pour la requête principale : Claude Code 82, Codex 42, OpenCode 33. C'est un ordre de grandeur : il dépend des outils activés et ne se convertit pas directement en tokens.
+- **Skills.** Claude Code does not read `.agents/skills/`, and Codex does not read `.claude/skills/`. The `.claude/skills` → `../.agents/skills` link is enough, although the [documentation](https://code.claude.com/docs/en/skills) only describes per-skill links. OpenCode reads both folders and lists each skill only once.
+- **Claude Code's `AGENTS.md` fallback.** Without `CLAUDE.md`, it worked in the four configurations tested: direct API, telemetry and nonessential traffic turned off, Bedrock, Vertex. A `CLAUDE.md` that does not import `AGENTS.md` masks it.
+- **Skill list budget.** In Claude Code, it is 1% of the context window, with a fallback of 8,000 characters ([environment variables](https://code.claude.com/docs/en/env-vars), `SLASH_COMMAND_TOOL_CHAR_BUDGET`). With the 12 skills provided by this installation, in Bedrock or Vertex mode (without the 1M-token window announced for the direct API), 2 of the template's 5 skills were listed without a description, hence without a trigger for the model.
+- **Minor differences.** Claude Code strips the HTML comments from `AGENTS.md`; Codex and OpenCode pass them through. OpenCode sends one more request per session, for the title.
+- **Fixed prefix**, in KB of JSON for the main request: Claude Code 82, Codex 42, OpenCode 33. It is an order of magnitude: it depends on the tools enabled and does not convert directly into tokens.
 
-## Limites
+## Results from 2026-10-02: user-level skills
 
-Aucune tâche réelle n'est exécutée : le banc vérifie ce qui est chargé, pas ce que le modèle en fait. L'installation de Claude Code de cet environnement fournit ses propres skills et outils. Les résultats valent pour ces versions et sont à rejouer à chaque mise à jour.
+Versions: Claude Code 2.1.287, Codex CLI 0.156.1, OpenCode 1.18.32. Workspace: the template without its project skills; the 5 skills placed in the throwaway `HOME`.
+
+| User-level location | Claude Code | Codex | OpenCode |
+|---|---|---|---|
+| `~/.agents/skills/` | 0/5 | 5/5 | 5/5 |
+| `~/.claude/skills/` | 5/5 | 0/5 | 5/5 |
+| `~/.agents/skills/` + link `~/.claude/skills` → `.agents/skills` | **5/5** | **5/5** | **5/5** |
+| `~/.config/opencode/skills/` | 0/5 | 0/5 | 5/5 |
+| `~/.codex/skills/` (`$CODEX_HOME`) | 0/5 | 5/5 | 0/5 |
+
+- **One shared folder works.** A workstation-level `~/.agents/skills/` plus one link serves the three CLIs, as at project level. No conversion is needed: the format is the same.
+- **Same skill at both levels.** Codex lists it twice (two roots), which spends context; Claude Code and OpenCode list it once. Keep each skill at one level.
+- **Name collisions.** A project skill named `verify` collided with a skill of the same name already present in this Claude Code environment, which disambiguated it with a path prefix. The template now uses `review-deliverable`. Prefer specific names.
+
+## Limitations
+
+No real task is run: the bench checks what is loaded, not what the model does with it. The Claude Code installation in this environment provides its own skills and tools. The results hold for these versions and should be replayed with each update.

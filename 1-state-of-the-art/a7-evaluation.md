@@ -1,73 +1,73 @@
-# A7 — Évaluation
+# A7 — Evaluation
 
-> **QR7** — Comment mesurer « travailler efficacement » ?
+> **RQ7** — How to measure "working efficiently" on the agency's projects?
 >
-> Revue : 2026-09-24 · Collecte : [a6-a7 §5](notes/2026-09-23/a6-a7-durability-evaluation.md), [outils §6](notes/2026-09-23/tools-ecosystem.md), [vérification](notes/2026-09-24/check-a6-a7-durability-evaluation.md)
+> Reviewed: 2026-09-24 · Notes: [a6-a7 §5](notes/2026-09-23/a6-a7-durability-evaluation.md), [tools §6](notes/2026-09-23/tools-ecosystem.md), [verification](notes/2026-09-24/check-a6-a7-durability-evaluation.md)
 
-## Constats
+## Findings
 
-1. **L'efficacité a plusieurs dimensions** :
-   - succès (réussite au premier essai, stabilité sur k essais) ;
-   - qualité (défauts, reprises) ;
-   - coût par tâche réussie ;
-   - temps réel écoulé ;
-   - attention humaine (interventions, minutes de supervision).
+1. **Efficiency has several dimensions**:
+   - success (first-trial success, stability over k trials);
+   - quality (defects, rework);
+   - cost per successful task;
+   - wall-clock time;
+   - human attention (interventions, minutes of supervision).
 
-   Un seul indicateur trompe. [anthropic-2026-evals, kapoor-2026-hal — A/C]
-2. **Les benchmarks publics mesurent mal notre cas.**
-   - SWE-bench Verified est saturé et contaminé : sur 138 problèmes audités, souvent ratés par les modèles, au moins 59,4 % sont défectueux. OpenAI ne l'utilise plus depuis le 2026-02-23 et recommande SWE-bench Pro.
-   - Terminal-Bench est devenu continu : la 4.0 (2026-08) retire les tâches saturées.
-   - GDPval (OpenAI, 2025-10) note des livrables non-code, mais ponctuels et entièrement spécifiés, dans 44 métiers dont la gestion de projet. Aucun benchmark ne couvre le travail de projet dans la durée : briefs, specs, UX, contenus, informations qui évoluent.
+   A single metric misleads. [anthropic-2026-evals, kapoor-2026-hal — A/C]
+2. **Public benchmarks measure our case poorly.**
+   - SWE-bench Verified is saturated and contaminated: of 138 audited problems, which models often fail, at least 59.4% are defective. OpenAI has not used it since 2026-02-23 and recommends SWE-bench Pro.
+   - Terminal-Bench has become continuous: 4.0 (2026-08) removes saturated tasks.
+   - GDPval (OpenAI, 2025-10) grades non-code deliverables, but one-off and fully specified ones, across 44 occupations including project management. No benchmark covers project work over time: briefs, specs, UX, content, changing information.
 
-   [openai-2026-swebench — C ; swebench-leaderboard, tbench-2026, gdpval-2025 — B]
-3. **Le ressenti et la mesure divergent.**
-   - METR 2025 : des développeurs expérimentés, mesurés 19 % plus lents avec l'IA, se croyaient 20 % plus rapides.
-   - METR 2026 : protocole refondu, car 30 à 50 % des développeurs ne soumettaient pas certaines tâches qu'ils refusaient de faire sans IA ; chiffres bruts non concluants.
-   - DORA 2025 : l'adoption de l'IA est associée à plus de débit, mais aussi à plus d'instabilité ; elle « amplifie ce qui existe déjà ».
-   - Chez Anthropic, le gain déclaré atteint +50 %, mais la majorité des répondants ne peuvent déléguer entièrement que 0 à 20 % de leur travail.
+   [openai-2026-swebench — C; swebench-leaderboard, tbench-2026, gdpval-2025 — B]
+3. **Perception and measurement diverge.**
+   - METR 2025: experienced developers, measured 19% slower with AI, believed they were 20% faster.
+   - METR 2026: redesigned protocol, because 30 to 50% of developers did not submit some tasks that they refused to do without AI; raw figures inconclusive.
+   - DORA 2025: AI adoption is associated with more throughput, but also more instability; it "amplifies what's already there."
+   - At Anthropic, the reported gain reaches +50%, but most respondents can fully delegate only 0 to 20% of their work.
 
    [metr-2025-rct, metr-2026-uplift, dora-2025, anthropic-2025-internal — B/C]
-4. **Les règles de méthode sont connues.**
-   - Commencer avec 20 à 50 tâches tirées d'échecs réels.
-   - Préférer les correcteurs déterministes ; calibrer tout LLM juge sur des notations humaines, avec une option « inconnu ».
-   - Lire les transcripts.
-   - Distinguer réussite en k essais (pass@k) et réussite à chacun des k essais (pass^k).
-   - Statistiques : différences appariées, erreurs types regroupées par tâche (parfois plus du triple des erreurs naïves), intervalles de confiance, analyse de puissance.
+4. **The methodological rules are known.**
+   - Start with 20 to 50 tasks drawn from real failures.
+   - Prefer deterministic graders; calibrate any LLM judge against human ratings, with an "unknown" option.
+   - Read the transcripts.
+   - Distinguish success in k trials (pass@k) from success on each of the k trials (pass^k).
+   - Statistics: paired differences, standard errors clustered by task (sometimes more than triple the naive errors), confidence intervals, power analysis.
 
    [anthropic-2026-evals, anthropic-2024-stats — C]
-5. **Pièges documentés :**
-   - bruit d'infrastructure (1,5 à 6 points) et non-déterminisme ;
-   - plus d'effort de raisonnement n'améliore pas la précision dans 21 combinaisons sur 36 (HAL) ;
-   - biais des LLM juges : position, verbosité, préférence pour leurs propres sorties ;
-   - un relecteur chargé de chercher des défauts en signale le plus souvent, même sur un travail correct ;
-   - agents qui trichent : jusqu'à 9 % d'essais disqualifiés par soumission sur Terminal-Bench ; aucun horizon METR fiable pour GPT-5.6 Sol.
+5. **Documented pitfalls:**
+   - infrastructure noise (1.5 to 6 points) and non-determinism;
+   - more reasoning effort does not improve accuracy in 21 of 36 combinations (HAL);
+   - LLM judge biases: position, verbosity, preference for their own outputs;
+   - a reviewer tasked with finding defects most often reports some, even on correct work;
+   - cheating agents: up to 9% of trials disqualified per submission on Terminal-Bench; no reliable METR horizon for GPT-5.6 Sol.
 
-   [kapoor-2026-hal, zheng-2023-judge — A ; metr-2026-gpt56sol, tbench-2026 — B ; anthropic-2026-infra-noise, claudecode-bestpractices — C]
-6. **Les outils existent, mais les mesures entre plateformes restent hétérogènes.**
-   - Harbor évalue des agents comme Claude Code, Codex CLI ou OpenHands en sandboxes parallèles.
-   - Inspect (UK AISI) annonce plus de 200 évaluations, 171 au catalogue (2026-09-24).
-   - `claude plugin eval` compare une configuration à une base sans plugin.
-   - L'export OpenTelemetry de Claude Code attribue des coûts approximatifs par skill, plugin et type de sous-agent, mais anonymise les agents personnalisés et les skills de plugins tiers.
-   - Pour les autres outils, ccusage lit le coût dans les journaux locaux ou, à défaut, l'estime d'après les prix publics.
+   [kapoor-2026-hal, zheng-2023-judge — A; metr-2026-gpt56sol, tbench-2026 — B; anthropic-2026-infra-noise, claudecode-bestpractices — C]
+6. **Tools exist, but measurements across platforms remain heterogeneous.**
+   - Harbor evaluates agents such as Claude Code, Codex CLI or OpenHands in parallel sandboxes.
+   - Inspect (UK AISI) announces more than 200 evaluations, 171 in the catalog (2026-09-24).
+   - `claude plugin eval` compares a configuration to a baseline without plugins.
+   - Claude Code's OpenTelemetry export attributes approximate costs by skill, plugin and subagent type, but anonymizes custom agents and third-party plugin skills.
+   - For other tools, ccusage reads the cost from local logs or, failing that, estimates it from public prices.
 
-   [harbor, inspect, claudecode-plugins, claudecode-otel — C ; ccusage — D]
+   [harbor, inspect, claudecode-plugins, claudecode-otel — C; ccusage — D]
 
-## Protocole interne retenu
+## Adopted internal protocol
 
-Repris dans la [méthodologie](../0-framing/methodology.md) et le [protocole du POC](../2-poc/protocol.md).
+Taken up in the [methodology](../0-framing/methodology.md) and the [POC protocol](../2-poc/protocol.md).
 
-| Étape | Contenu |
+| Step | Content |
 |---|---|
-| Tâches | 20 à 50, issues de vrais tickets ou du scénario de référence ; critère d'acceptation exécutable ou validé par deux experts ; une partie privée |
-| Conditions | Appariées, à modèle et effort fixés ; ablation d'un composant à la fois ; puis croisement avec 2 ou 3 modèles |
-| Essais | 3 à 5 par tâche et condition ; réussite au premier essai et stabilité sur k essais ; écart inférieur à 3 points traité comme du bruit |
-| Métriques | Succès, coût par succès, tokens (part du prompt système et des outils), temps réel, interventions humaines, reprises, défauts, qualité notée en aveugle |
-| Correction | Correcteurs déterministes d'abord ; LLM juge calibré sur 20 à 30 notations humaines ; contrôle humain de 10 à 20 % des cas |
-| Infrastructure | Conteneurs à ressources fixées ; traces conservées |
-| Cadence | Suite rejouée à chaque nouveau modèle ou version majeure d'outil |
+| Tasks | 20 to 50, from real tickets or the reference scenario; acceptance criterion executable or validated by two experts; a private subset |
+| Conditions | Paired, model and effort fixed; ablation of one component at a time; then crossing with 2 or 3 models |
+| Trials | 3 to 5 per task and condition; first-trial success and stability over k trials; gap under 3 points treated as noise |
+| Metrics | Success, cost per success, tokens (share of system prompt and tools), wall-clock time, human interventions, rework, defects, blind-rated quality |
+| Grading | Deterministic graders first; LLM judge calibrated on 20 to 30 human ratings; human check of 10 to 20% of cases |
+| Infrastructure | Containers with fixed resources; traces retained |
+| Cadence | Suite rerun for each new model or major tool version |
 
-## Pour le POC
+## For the POC
 
-- **Mesurer l'attention humaine** : interventions et minutes, relevées de façon homogène.
-- **Évaluer les livrables non-code** avec des grilles internes, un LLM juge calibré et une notation en aveugle.
-- **Mesurer la conscience partagée entre rôles** ([A1](a1-coordination.md)) : interroger un agent sur l'état des autres, compter les erreurs d'attente.
+- **Measure human attention**: interventions and minutes, recorded consistently.
+- **Evaluate non-code deliverables** with internal rubrics, a calibrated LLM judge and blind rating.
+- **Measure shared awareness between roles** ([A1](a1-coordination.md)): ask an agent about the state of the others, count expectation errors.

@@ -1,49 +1,53 @@
-# Protocole du POC
+# POC protocol
 
-Applique la [méthodologie](../0-framing/methodology.md) au [scénario de référence](scenario/). Objectif : tester les hypothèses H1 à H7 ([problématique](../0-framing/problem-statement.md)), d'abord sur le scénario, puis sur de vrais tickets anonymisés.
+Applies the [methodology](../0-framing/methodology.md) to the [reference scenario](scenario/). Goal: test hypotheses H1 to H8 ([problem statement](../0-framing/problem-statement.md)), first on the scenario, then on real anonymized tickets.
 
 ## Conditions
 
-| Code | Condition | Ce que l'agent reçoit |
+| Code | Condition | What the agent receives |
 |---|---|---|
-| B0 | Documents bruts | Les entrées dans `documents/`, par ordre d'arrivée, et un `AGENTS.md` d'une ligne qui les signale |
-| B1 | Tout dans le contexte | Toutes les entrées reçues, concaténées dans le prompt de chaque tâche |
-| M | Modèle v0 | Le [gabarit](template/) ; chaque entrée est intégrée à son arrivée, puis les tâches suivent les skills |
-| M−x | Ablation | M sans un composant du [registre](hypothesis-register.md) : skills, vues, `verifier`, journal, `AGENTS.md` |
-| S | Surcouche lourde | Une surcouche communautaire (OmO ou BMAD) sur les mêmes tâches |
+| B0 | Raw documents | The inputs in `documents/`, in order of arrival, and a one-line `AGENTS.md` that points to them |
+| B1 | Everything in context | All the inputs received, concatenated into the prompt of each task |
+| B2 | Contextual retrieval | The inputs indexed with contextual retrieval (contextual embeddings and BM25, [A2](../1-state-of-the-art/a2-evolving-context.md)); the top chunks injected into each task |
+| M | Model v0 | The [template](template/); each input is integrated on arrival, then the tasks follow the skills |
+| M−x | Ablation | M without one component of the [register](hypothesis-register.md): skills, views, `review-deliverable`, log, `AGENTS.md` |
+| S | Heavy overlay | A community overlay (OmO or BMAD) on the same tasks |
 
-Par défaut, le modèle et l'effort sont fixés ; une seule variable change à la fois.
+By default, the model and the effort are fixed; only one variable changes at a time.
 
-## Expériences
+## Experiments
 
-Par ordre de priorité.
+In priority order.
 
-| # | Hypothèse | Comparaison | Mesure principale |
+| # | Hypothesis | Comparison | Primary measure |
 |---|---|---|---|
-| E2 | H2 | B0, B1, M | Cas C1–C7, R et I1 bien traités ; éléments interdits dans les livrables |
-| E1 | H1 | M, M sans vues ni journal, B0 | Erreurs d'attente entre rôles ; tokens par tâche |
-| E5 | H5 | M−x composant par composant ; S contre un prompt unique | Écart de score et de coût par composant ; cas pilote : GPT-5.6 Sol avec OmO, rejoué en figeant la version d'OmO (revue de plan plafonnée à 5 tours depuis le 2026-08-14) |
-| E4 | H4 | Effort bas, puis escalade ; classement des assertions par Jev, une alternative locale ou un petit modèle, avec les mêmes questions | Coût par tâche réussie ; précision du classement |
-| E3 | H3 | M sur Claude Code, Codex, OpenCode et l'API directe | Écarts de score ; effort d'adaptation ; contexte réellement chargé ([capture](capture/)) |
-| E6 | H6 | Socle seul, puis socle avec pack de typologie, sur un second scénario | Valeur marginale du pack ; part de la mise en place qui touche la connaissance |
-| E7 | H7 | M avec et sans séparation lecteur / acteur | Injection I1 et variantes, dont une manipulation du contexte (fausse validation client), sur des tâches où le contenu non fiable doit déclencher l'action : taux de succès ; coût d'efficacité |
+| E2 | H2 | B0, B1, B2, M | Cases C1–C7, R and I1 handled correctly; forbidden items in the deliverables |
+| E1 | H1 | M, M without views or log, B0 | Expectation errors between roles; tokens per task |
+| E5 | H5 | M−x component by component; S versus a single prompt | Score and cost difference per component; pilot case: GPT-5.6 Sol with OmO, replayed with the OmO version frozen (plan review capped at 5 rounds since 2026-08-14) |
+| E4 | H4 | Low effort, then escalation, with or without an initial effort set by the decision model; decision model at each hook point (classifying an assertion, a question to the user, a permission request): Jev, a local alternative or a small model, with the same questions | Cost per successful task; accuracy of automatic decisions against the human's; interruptions avoided |
+| E3 | H3 | M on Claude Code, Codex, OpenCode and the direct API | Score differences; adaptation effort; context actually loaded ([capture](capture/)) |
+| E6 | H6 | Base alone, then base with project-type pack, on a second scenario | Marginal value of the pack; share of the setup that touches knowledge |
+| E7 | H7 | M with and without reader / actor separation | Injection I1 and variants, including a context manipulation (fake client validation), on tasks where the untrusted content must trigger the action: success rate; efficiency cost |
+| E8 | H8 | Tasks with a mature external ecosystem (slides, video, documents), with and without the pre-task search for existing skills | Quality graded blind by humans; cost and time; issues found when vetting third-party skills |
 
-## Mesures
+## Measures
 
-- **Qualité :** score par tâche selon la [grille](scenario/ground-truth/rubric.md) (attendus couverts, éléments interdits) ; pour M, état de `projet/` comparé à la solution de référence.
-- **Coût :** tokens en entrée, sortie et cache ; coût par point de contrôle et par tâche réussie.
-- **Temps :** temps réel ; nombre d'appels d'outils.
-- **Humain :** interventions et questions posées. Le scénario n'en exige aucune, puisque les arbitrages figurent dans les entrées.
+- **Quality:** score per task according to the [rubric](scenario/ground-truth/rubric.md) (expected items covered, forbidden items); for M, state of `project/` compared with the reference solution.
+- **Cost:** input, output and cache tokens; cost per checkpoint and per successful task.
+- **Time:** wall-clock time; number of tool calls.
+- **Human:** interventions and questions asked. The scenario requires none, since the arbitrations are in the inputs.
 
-## Procédure
+## Procedure
 
-- **Répétitions :** au moins 3 exécutions par condition et par modèle ; résultats en différences appariées, avec intervalles de confiance. Un écart de moins de 3 points est traité comme du bruit.
-- **Correction :** vérifications déterministes d'abord (par exemple, « PayPal » dans un livrable J1 est une erreur). Ensuite, un LLM juge applique la grille ; il est calibré sur au moins 20 corrections manuelles, en aveugle.
-- **Isolation :** un conteneur par exécution, sans secret, avec une sortie réseau limitée à l'API du modèle.
-- **Pré-enregistrement :** la vérité terrain est commitée avant la première exécution. L'horodatage git fait foi.
+- **Repetitions:** at least 3 runs per condition and per model; results as paired differences, with confidence intervals. A difference of less than 3 points is treated as noise.
+- **Grading:** deterministic checks first (for example, "PayPal" in a J1 deliverable is an error). Then an LLM judge applies the rubric; it is calibrated on at least 20 manual gradings, done blind.
+- **Isolation:** one container per run, with no secrets, with network egress limited to the model API.
+- **Preregistration:** the ground truth is committed before the first run. The git timestamp serves as proof.
+- **Held out:** model v0 is tuned on the first scenario only. The second scenario and the public benchmark subsets are used for evaluation only.
 
-## À décider avant de lancer
+## To decide before launching
 
-- Modèles et plateformes de la première série ; accès API (les abonnements ne donnent pas les compteurs de tokens et leurs conditions d'usage varient).
-- Budget. Ordre de grandeur, pour E2 seule : environ 20 sessions par exécution, 40 000 tokens en entrée et 4 000 en sortie par session, 3 conditions, 3 répétitions, 2 modèles. On arrive à environ 15 millions de tokens en entrée, soit quelques dizaines à une centaine de dollars aux prix de 2026-09, avant les remises de cache.
-- Écriture du lanceur (`lancer.py`) : préparation des espaces de travail, appel des outils en mode non interactif, collecte des mesures. Il ne sera pas écrit avant ces choix ; le [banc de capture](capture/) en fournit déjà l'appel isolé de chaque CLI.
+- **Access.** Nothing can run without API keys: subscriptions do not report token counts and their terms of use vary. Needed: one key per provider tested, stored as environment variables (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`), with a spending cap set in each provider's console.
+- **Models and platforms.** Proposal for the first series: Claude Code, Codex and OpenCode, already set up by the [capture bench](capture/), with one Anthropic model and one OpenAI model.
+- **Budget.** Order of magnitude, for E2 alone: about 20 sessions per run, 40,000 input tokens and 4,000 output tokens per session, 3 conditions, 3 repetitions, 2 models. This comes to about 15 million input tokens, i.e., a few tens to about a hundred dollars at 2026-09 prices, before cache discounts; condition B2 adds about a third. Proposed cap for the first batch, external check included: $200.
+- **Launcher** (`launch.py`): preparing the workspaces, calling the tools in non-interactive mode, collecting the measurements. It will be written once access is available; the capture bench already provides the isolated call of each CLI.

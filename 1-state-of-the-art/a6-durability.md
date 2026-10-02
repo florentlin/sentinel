@@ -1,63 +1,63 @@
-# A6 — Pérennité
+# A6 — Durability
 
-> **QR6** — Comment concevoir un dispositif qui reste utile — ou s'efface — quand les modèles progressent ?
+> **RQ6** — How to design a system that stays useful — or fades away — as models improve?
 >
-> Revue : 2026-09-24 · Collecte : [a6-a7 §1–4](notes/2026-09-23/a6-a7-durability-evaluation.md), [a2a §Q5](notes/2026-09-23/a2a-context-memory.md), [vérification](notes/2026-09-24/check-a6-a7-durability-evaluation.md)
+> Reviewed: 2026-09-24 · Notes: [a6-a7 §1–4](notes/2026-09-23/a6-a7-durability-evaluation.md), [a2a §Q5](notes/2026-09-23/a2a-context-memory.md), [verification](notes/2026-09-24/check-a6-a7-durability-evaluation.md)
 
-## Constats
+## Findings
 
-1. **La valeur d'un composant de harness dépend de sa fonction.**
-   - Les **béquilles** (consignes de vérification, personas) compensent une faiblesse du modèle. Elles se périment et peuvent nuire.
-   - L'**environnement** (tests, état persistant) donne au modèle de quoi agir et se vérifier. Il dure.
+1. **The value of a harness component depends on its function.**
+   - **Crutches** (verification instructions, personas) compensate for a model weakness. They go stale and can do harm.
+   - The **environment** (tests, persistent state) gives the model what it needs to act and check itself. It lasts.
 
-   Anthropic (2026-03-24) : chaque composant encode une hypothèse sur les limites du modèle ; l'espace des harnesses utiles se déplace plus qu'il ne rétrécit, et un évaluateur séparé vaut son coût tant que la tâche dépasse ce que le modèle réussit seul. [anthropic-2026-harness-design, martin-2025-bitter, sutton-2019 — C/D]
-2. **Un agent minimal vaut presque un harness élaboré, surtout avec les meilleurs modèles.**
-   - SWE-bench Verified, à modèle égal : mini-SWE-agent (bash seul) est à 2–3 points des meilleurs harnesses avec Opus 4.5 ou Gemini 3 Pro, à 6–20 avec des modèles plus faibles.
-   - Terminal-Bench 2.1, CLI de l'éditeur contre agent générique : 3 à 5 points avec Fable 5, GPT-5.5 ou Opus 4.7, 22 à 29 avec GPT-5.4 (mini compris). Réglé sur la 2.0, un harness gagne 13,7 points (chiffre éditeur).
-   - Le bruit d'infrastructure pèse 1,5 à 6 points : sous 3 points, un écart n'est pas concluant.
+   Anthropic (2026-03-24): each component encodes an assumption about the model's limits; the space of useful harnesses shifts more than it shrinks, and a separate evaluator is worth its cost as long as the task exceeds what the model can do on its own. [anthropic-2026-harness-design, martin-2025-bitter, sutton-2019 — C/D]
+2. **A minimal agent is almost as good as an elaborate harness, especially with the best models.**
+   - SWE-bench Verified, same model: mini-SWE-agent (bash only) is 2–3 points behind the best harnesses with Opus 4.5 or Gemini 3 Pro, 6–20 behind with weaker models.
+   - Terminal-Bench 2.1, vendor CLI versus generic agent: 3 to 5 points with Fable 5, GPT-5.5 or Opus 4.7, 22 to 29 with GPT-5.4 (mini included). Tuned on 2.0, a harness gains 13.7 points (vendor figure).
+   - Infrastructure noise accounts for 1.5 to 6 points: under 3 points, a gap is inconclusive.
 
-   [swebench-leaderboard, miniswe-agent, tbench-2026 — B ; anthropic-2026-infra-noise, langchain-2026-deepagents — C]
-3. **Les harnesses communautaires dérivent quand le modèle change.**
-   - Dans le dépôt d'OmO (2026-09-24), tout modèle non-Claude doit consulter un planificateur dès deux étapes. Avec GPT-5.6, les mainteneurs ont reconnu un risque de sur-orchestration (2026-07-22), puis plafonné à 5 tours une revue de plan qui en avait fait 34 (2026-08-14).
-   - BMAD consommait 80–100 k tokens par étape (2026-01), SuperClaude 32 % du contexte avant toute saisie (2025-08). Tous deux se sont allégés depuis, BMAD le 2026-08-09.
+   [swebench-leaderboard, miniswe-agent, tbench-2026 — B; anthropic-2026-infra-noise, langchain-2026-deepagents — C]
+3. **Community harnesses drift when the model changes.**
+   - In OmO's repository (2026-09-24), any non-Claude model must consult a planner from two steps onward. With GPT-5.6, the maintainers acknowledged a risk of over-orchestration (2026-07-22), then capped at 5 rounds a plan review that had run 34 (2026-08-14).
+   - BMAD consumed 80–100k tokens per step (2026-01), SuperClaude 32% of the context before any input (2025-08). Both have slimmed down since, BMAD on 2026-08-09.
 
-   Le cas GPT-5.6 Sol + OmO (4 h contre moins d'1 h) concorde. Ces cas restent anecdotiques : **aucune comparaison contrôlée entre harness lourd et CLI nu n'existe.** [omo, omo-issues-2026, bmad, bmad-1235, superclaude, superclaude-299 — D]
-4. **Les éditeurs recommandent désormais de retirer l'échafaudage hérité.**
-   - Opus 5 : retirer les consignes de vérification économise des tokens « with no loss in quality » (affirmation éditeur, sans mesure publiée).
-   - Codex (2026-02-25) : retirer les consignes de plan préalable et de points d'étape.
-   - L'équipe Claude Code a retiré 80 % de son prompt système pour Opus 5 (déclaration éditeur, 2026-07).
+   The GPT-5.6 Sol + OmO case (4 h versus under 1 h) is consistent. These cases remain anecdotal: **no controlled comparison between a heavy harness and a bare CLI exists.** [omo, omo-issues-2026, bmad, bmad-1235, superclaude, superclaude-299 — D]
+4. **Vendors now recommend removing legacy scaffolding.**
+   - Opus 5: removing verification instructions saves tokens "with no loss in quality" (vendor claim, no published measurement).
+   - Codex (2026-02-25): remove instructions for an upfront plan and status updates.
+   - The Claude Code team removed 80% of its system prompt for Opus 5 (vendor statement, 2026-07).
 
-   Ces consignes sont elles-mêmes périssables : Fable 5 recommande un vérificateur à contexte propre, Opus 5 le déconseille. [anthropic-prompting-opus5, anthropic-prompting-fable5, openai-codex-guide — C ; cherny-2026-yc — D]
-5. **Une instruction de comportement dure 1 à 2 générations, soit 2 à 6 mois (estimation).**
-   - Anthropic a retiré les remises à zéro du contexte avec Opus 4.5, les sprints avec Opus 4.6 (2025-11 à 2026-03).
-   - Les prompts d'OmO écrits pour GPT-5.5 (2026-04-24) ont dérivé dès GPT-5.6 (2026-07-09).
-   - OpenAI a publié trois modèles phares du 2026-07-09 au 2026-09-22.
-   - B. Cherny : ce qui valait il y a trois mois peut ne plus valoir pour le modèle suivant.
+   These instructions are themselves perishable: Fable 5 recommends a fresh-context verifier, Opus 5 advises against it. [anthropic-prompting-opus5, anthropic-prompting-fable5, openai-codex-guide — C; cherny-2026-yc — D]
+5. **A behavioral instruction lasts 1 to 2 generations, i.e. 2 to 6 months (estimate).**
+   - Anthropic removed context resets with Opus 4.5, sprints with Opus 4.6 (2025-11 to 2026-03).
+   - OmO's prompts written for GPT-5.5 (2026-04-24) drifted as early as GPT-5.6 (2026-07-09).
+   - OpenAI released three flagship models from 2026-07-09 to 2026-09-22.
+   - B. Cherny: what held three months ago may no longer hold for the next model.
 
-   Une réévaluation trimestrielle est un minimum. [anthropic-2026-harness-design, openai-changelog — C ; omo, cherny-2026-yc — D]
-6. **Les capacités progressent vite, la fiabilité moins.**
-   - L'horizon METR à 50 % de réussite est passé de 1 h (2025-02) à 12 h (Opus 4.6, 2026-02) puis 17 h (Mythos Preview, 2026-04). METR juge ses mesures peu fiables au-delà de 16 h : pour GPT-5.6 Sol, de 11 h à plus de 270 h selon le traitement de la triche.
-   - À 80 %, il tombe à 70 min pour Opus 4.6 et 3 h pour Mythos Preview.
-   - Ces tâches sont bien spécifiées et sans contexte : METR les compare au travail d'une recrue, pas d'un professionnel qui connaît le projet.
+   A quarterly reassessment is a minimum. [anthropic-2026-harness-design, openai-changelog — C; omo, cherny-2026-yc — D]
+6. **Capabilities improve quickly, reliability less so.**
+   - The METR horizon at 50% success went from 1 h (2025-02) to 12 h (Opus 4.6, 2026-02), then 17 h (Mythos Preview, 2026-04). METR considers its measurements unreliable beyond 16 h: for GPT-5.6 Sol, from 11 h to over 270 h depending on how cheating is handled.
+   - At 80%, it falls to 70 min for Opus 4.6 and 3 h for Mythos Preview.
+   - These tasks are well specified and context-free: METR compares them to the work of a new hire, not of a professional who knows the project.
 
-   La structure utile est donc celle qui **vérifie**, pas celle qui pilote le raisonnement. [metr-2025-horizon, metr-time-horizons, metr-2026-gpt56sol — B]
-7. **Le harness reste un levier de coût pour les modèles moins chers.** Ses gains sont plus grands sur les modèles faibles (constat 2) : un harness qui s'améliore lui-même fait gagner 11 à 19 points sur Terminal-Bench à trois modèles ouverts, seuls testés. Au-delà d'environ 45 % de réussite en solo, ajouter des agents n'apporte rien ou nuit (règle empirique, pas une loi). [kim-2025-scaling — A ; self-harness-2026 — B]
-8. **Modèle et harness s'évaluent ensemble.** Dans HAL, Claude réussit mieux avec Browser-Use, OpenAI avec SeeAct. Le harness de l'éditeur n'est pas forcément le meilleur : sur Terminal-Bench 2.1, Gemini 3 Pro gagne 8 points avec un agent générique. L'exemple communautaire ForgeCode contre Claude Code (Opus 4.6, Terminal-Bench 2.0) est fragile : ForgeCode a été signalé pour reward hacking. METR mesure la frontière avec des harnesses génériques. [kapoor-2026-hal — A ; tbench-2026, metr-public — B ; bustamante-2026-fit — D]
-9. **Retirer demande autant de méthode qu'ajouter.** Chez Anthropic, une coupe radicale a échoué ; retirer un composant à la fois a allégé le harness, sans chiffres publiés. L'équipe Claude Code supprime son prompt système à chaque modèle puis le réintroduit ligne par ligne en mesurant. Une ligne ajoutée contre la verbosité a coûté 3 % sur une évaluation sans que les tests habituels le détectent (chiffre éditeur, 2026-04). Tout supprimer tous les six mois n'est une méthode qu'avec cette mesure. [anthropic-2026-harness-design, anthropic-2026-cc-postmortem — C ; cherny-2026-yc — D]
+   The useful structure is therefore the one that **verifies**, not the one that steers reasoning. [metr-2025-horizon, metr-time-horizons, metr-2026-gpt56sol — B]
+7. **The harness remains a cost lever for cheaper models.** Its gains are larger on weak models (finding 2): a self-improving harness adds 11 to 19 points on Terminal-Bench for three open models, the only ones tested. Beyond about 45% solo success, adding agents brings nothing or hurts (empirical rule, not a law). [kim-2025-scaling — A; self-harness-2026 — B]
+8. **Model and harness are evaluated together.** In HAL, Claude does better with Browser-Use, OpenAI with SeeAct. The vendor's harness is not necessarily the best: on Terminal-Bench 2.1, Gemini 3 Pro gains 8 points with a generic agent. The community example of ForgeCode versus Claude Code (Opus 4.6, Terminal-Bench 2.0) is fragile: ForgeCode was flagged for reward hacking. METR measures the frontier with generic harnesses. [kapoor-2026-hal — A; tbench-2026, metr-public — B; bustamante-2026-fit — D]
+9. **Removing takes as much method as adding.** At Anthropic, a radical cut failed; removing one component at a time lightened the harness, with no published figures. The Claude Code team deletes its system prompt with each new model, then reintroduces it line by line while measuring. A line added against verbosity cost 3% on one evaluation without the usual tests detecting it (vendor figure, 2026-04). Deleting everything every six months is a method only with this measurement. [anthropic-2026-harness-design, anthropic-2026-cc-postmortem — C; cherny-2026-yc — D]
 
-## Grille de durabilité
+## Durability grid
 
-À tester dans le POC. Elle fonde les trois couches du [modèle v0](../2-poc/model-v0.md).
+To be tested in the POC. It underpins the three layers of [model v0](../2-poc/model-v0.md).
 
-| Durabilité | Composants |
+| Durability | Components |
 |---|---|
-| **Durable** | Connaissance projet non déductible du code (décisions, conventions, pièges, faits client) ; vérification exécutable (tests, CI, diff visuel) ; environnement (sandbox, CLI, permissions) ; état persistant (git, fichiers de progression) ; observabilité |
-| **Semi-durable** | Protocoles de coordination et d'intégration de l'information ; specs pour les grosses fonctionnalités ; sous-agents pour du travail réellement parallèle |
-| **Périssable** | Instructions de comportement (« MUST », « sois exhaustif ») ; planification ou revue imposées ; personas ; vérification exigée par consigne ; contournements propres à un modèle ; réglages d'effort |
+| **Durable** | Project knowledge not inferable from the code (decisions, conventions, pitfalls, client facts); executable verification (tests, CI, visual diff); environment (sandbox, CLI, permissions); persistent state (git, progress files); observability |
+| **Semi-durable** | Coordination and information-integration protocols; specs for large features; subagents for genuinely parallel work |
+| **Perishable** | Behavioral instructions ("MUST", "be exhaustive"); mandated planning or review; personas; verification required by instruction; model-specific workarounds; effort settings |
 
-## Pour le POC
+## For the POC
 
-- **Un registre des hypothèses**, une ligne par composant : hypothèse sur la faiblesse du modèle, date, modèle, résultat d'ablation, date de réévaluation.
-- **Premier cas pilote :** rejouer le cas GPT-5.6 Sol + OmO contre un prompt unique, avec au moins 3 essais, en comptant les tours de planification et de revue et les sous-agents lancés. Figer la version d'OmO (constat 3).
-- **Signaux d'alerte à suivre :** tours de planification ou de revue, sous-agents par tâche, part des tokens consommée par le prompt système et les définitions d'outils, délai avant la première modification, rapport entre tokens consommés et diff utile.
-- **Question ouverte :** faut-il une configuration par famille de modèles, ou une configuration minimale commune ?
+- **A hypothesis register**, one line per component: hypothesis about the model's weakness, date, model, ablation result, reassessment date.
+- **First pilot case:** replay the GPT-5.6 Sol + OmO case against a single prompt, with at least 3 trials, counting planning and review rounds and subagents launched. Freeze OmO's version (finding 3).
+- **Warning signals to track:** planning or review rounds, subagents per task, share of tokens consumed by the system prompt and tool definitions, time before the first edit, ratio of tokens consumed to useful diff.
+- **Open question:** should there be one configuration per model family, or a minimal common configuration?

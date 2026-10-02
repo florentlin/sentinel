@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Views and deterministic checks for the projet/ knowledge base (Sentinel model v0).
+"""Views and deterministic checks for the project/ knowledge base (Sentinel model v0).
 
 Usage:
-  projet.py vue [--role R] [--sujet S] [--date YYYY-MM-DD]
-  projet.py journal --depuis YYYY-MM-DD
-  projet.py verifier
-  projet.py a-revoir
+  project.py view [--role R] [--topic T] [--date YYYY-MM-DD]
+  project.py log --since YYYY-MM-DD
+  project.py check
+  project.py to-review
 
-Requires PyYAML (`pip install pyyaml`, or `uv run --with pyyaml outils/projet.py ...`).
+Requires PyYAML (`pip install pyyaml`, or `uv run --with pyyaml tools/project.py ...`).
 """
 
 import argparse
@@ -20,183 +20,183 @@ from pathlib import Path
 try:
     import yaml
 except ImportError:
-    sys.exit("PyYAML manquant : pip install pyyaml (ou uv run --with pyyaml outils/projet.py ...)")
+    sys.exit("PyYAML missing: pip install pyyaml (or uv run --with pyyaml tools/project.py ...)")
 
 ROOT = Path(__file__).resolve().parent.parent
-PROJET = ROOT / "projet"
-STATUTS = {"proposee", "validee", "contestee", "remplacee", "abandonnee"}
-ACTIFS = {"proposee", "validee", "contestee"}
-CHAMPS = ("id", "enonce", "sujet", "statut", "valide_depuis", "source", "auteur", "autorite")
-COUVRE = re.compile(r"Couvre\s*:\s*((?:A-\d+[\s,]*)+)")
-LIGNE_JOURNAL = re.compile(r"^- (\d{4}-\d{2}-\d{2})\b")
+PROJECT = ROOT / "project"
+STATUSES = {"proposed", "validated", "contested", "superseded", "abandoned"}
+ACTIVE = {"proposed", "validated", "contested"}
+FIELDS = ("id", "statement", "topic", "status", "valid_from", "source", "author", "authority")
+COVERS = re.compile(r"Covers\s*:\s*((?:A-\d+[\s,]*)+)")
+LOG_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2})\b")
 
 
-def charger(nom):
-    chemin = PROJET / nom
-    if not chemin.exists():
+def load(name):
+    path = PROJECT / name
+    if not path.exists():
         return []
-    return yaml.safe_load(chemin.read_text(encoding="utf-8")) or []
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or []
 
 
-def date(valeur):
-    if isinstance(valeur, dt.date):
-        return valeur
-    return dt.date.fromisoformat(str(valeur))
+def date(value):
+    if isinstance(value, dt.date):
+        return value
+    return dt.date.fromisoformat(str(value))
 
 
-def actives_au(assertions, jour=None):
+def active_at(assertions, day=None):
     """Active assertions; with a date, the state valid in the world at that date."""
-    if jour is None:
-        return [a for a in assertions if a.get("statut") in ACTIFS]
-    connues = [a for a in assertions if date(a["valide_depuis"]) <= jour]
-    remplacees = {r for a in connues for r in a.get("remplace") or []}
-    return [a for a in connues if a["id"] not in remplacees and a.get("statut") != "abandonnee"]
+    if day is None:
+        return [a for a in assertions if a.get("status") in ACTIVE]
+    known = [a for a in assertions if date(a["valid_from"]) <= day]
+    superseded = {r for a in known for r in a.get("supersedes") or []}
+    return [a for a in known if a["id"] not in superseded and a.get("status") != "abandoned"]
 
 
-def ouverte_au(question, jour=None):
-    if jour is None:
-        return question.get("statut") == "ouverte"
-    if not question.get("ouverte_le") or date(question["ouverte_le"]) > jour:
+def open_at(question, day=None):
+    if day is None:
+        return question.get("status") == "open"
+    if not question.get("opened_on") or date(question["opened_on"]) > day:
         return False
-    return not question.get("fermee_le") or date(question["fermee_le"]) > jour
+    return not question.get("closed_on") or date(question["closed_on"]) > day
 
 
-def vue(args):
-    assertions = charger("assertions.yaml")
-    jour = date(args.date) if args.date else None
-    choix = [
-        a for a in actives_au(assertions, jour)
+def view(args):
+    assertions = load("assertions.yaml")
+    day = date(args.date) if args.date else None
+    chosen = [
+        a for a in active_at(assertions, day)
         if (not args.role or not a.get("roles") or args.role in a["roles"])
-        and (not args.sujet or a.get("sujet") == args.sujet)
+        and (not args.topic or a.get("topic") == args.topic)
     ]
-    titre = f"Vue {args.role or 'tous rôles'}" + (f" au {jour}" if jour else "")
-    print(f"# {titre}\n")
-    for sujet in sorted({a["sujet"] for a in choix}):
-        print(f"## {sujet}")
-        for a in sorted((a for a in choix if a["sujet"] == sujet), key=lambda a: a["id"]):
-            marque = {"proposee": " (proposée)", "contestee": " (CONTESTÉE)"}.get(a["statut"], "")
-            print(f"- [{a['id']}] {a['enonce']}{marque} — autorité {a['autorite']}, depuis {a['valide_depuis']}")
+    title = f"View {args.role or 'all roles'}" + (f" on {day}" if day else "")
+    print(f"# {title}\n")
+    for topic in sorted({a["topic"] for a in chosen}):
+        print(f"## {topic}")
+        for a in sorted((a for a in chosen if a["topic"] == topic), key=lambda a: a["id"]):
+            mark = {"proposed": " (proposed)", "contested": " (CONTESTED)"}.get(a["status"], "")
+            print(f"- [{a['id']}] {a['statement']}{mark} — authority {a['authority']}, since {a['valid_from']}")
         print()
-    ouvertes = [
-        q for q in charger("questions.yaml")
-        if ouverte_au(q, jour)
+    questions = [
+        q for q in load("questions.yaml")
+        if open_at(q, day)
         and (not args.role or not q.get("roles") or args.role in q["roles"])
-        and (not args.sujet or q.get("sujet") == args.sujet)
+        and (not args.topic or q.get("topic") == args.topic)
     ]
-    if ouvertes:
-        print("## Questions ouvertes")
-        for q in ouvertes:
-            print(f"- [{q['id']}] {q['titre']} ({', '.join(q.get('assertions') or [])})")
+    if questions:
+        print("## Open questions")
+        for q in questions:
+            print(f"- [{q['id']}] {q['title']} ({', '.join(q.get('assertions') or [])})")
 
 
-def journal(args):
-    depuis = date(args.depuis)
-    chemin = PROJET / "journal.md"
-    for ligne in chemin.read_text(encoding="utf-8").splitlines() if chemin.exists() else []:
-        m = LIGNE_JOURNAL.match(ligne)
-        if m and date(m.group(1)) >= depuis:
-            print(ligne)
+def log(args):
+    since = date(args.since)
+    path = PROJECT / "log.md"
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+        m = LOG_LINE.match(line)
+        if m and date(m.group(1)) >= since:
+            print(line)
 
 
-def verifier(_args):
-    erreurs, alertes = [], []
-    assertions = charger("assertions.yaml")
-    par_id = {}
+def check(_args):
+    errors, warnings = [], []
+    assertions = load("assertions.yaml")
+    by_id = {}
     for a in assertions:
-        manquants = [c for c in CHAMPS if a.get(c) in (None, "")]
-        if manquants:
-            erreurs.append(f"{a.get('id', '?')} : champs manquants {manquants}")
+        missing = [f for f in FIELDS if a.get(f) in (None, "")]
+        if missing:
+            errors.append(f"{a.get('id', '?')}: missing fields {missing}")
             continue
-        if a["id"] in par_id:
-            erreurs.append(f"{a['id']} : identifiant en double")
-        par_id[a["id"]] = a
-        if a["statut"] not in STATUTS:
-            erreurs.append(f"{a['id']} : statut inconnu « {a['statut']} »")
-        if not isinstance(a["autorite"], int) or not 1 <= a["autorite"] <= 7:
-            erreurs.append(f"{a['id']} : autorité hors 1–7")
+        if a["id"] in by_id:
+            errors.append(f"{a['id']}: duplicate id")
+        by_id[a["id"]] = a
+        if a["status"] not in STATUSES:
+            errors.append(f"{a['id']}: unknown status \"{a['status']}\"")
+        if not isinstance(a["authority"], int) or not 1 <= a["authority"] <= 7:
+            errors.append(f"{a['id']}: authority outside 1–7")
         try:
-            date(a["valide_depuis"])
+            date(a["valid_from"])
         except ValueError:
-            erreurs.append(f"{a['id']} : date invalide")
-        fichier = str(a["source"]).split("#")[0]
-        if not (PROJET / fichier).exists():
-            alertes.append(f"{a['id']} : source introuvable ({fichier})")
+            errors.append(f"{a['id']}: invalid date")
+        file = str(a["source"]).split("#")[0]
+        if not (PROJECT / file).exists():
+            warnings.append(f"{a['id']}: source not found ({file})")
 
-    successeurs = {}
-    for a in par_id.values():
-        for r in a.get("remplace") or []:
-            ancien = par_id.get(r)
-            if ancien is None:
-                erreurs.append(f"{a['id']} remplace {r}, inexistante")
+    successors = {}
+    for a in by_id.values():
+        for r in a.get("supersedes") or []:
+            old = by_id.get(r)
+            if old is None:
+                errors.append(f"{a['id']} supersedes {r}, which does not exist")
                 continue
-            successeurs[r] = a["id"]
-            if ancien["statut"] not in {"remplacee", "abandonnee"}:
-                erreurs.append(f"{r} est remplacée par {a['id']} mais a le statut « {ancien['statut']} »")
-            if date(a["valide_depuis"]) < date(ancien["valide_depuis"]) or a["autorite"] > ancien["autorite"]:
-                erreurs.append(
-                    f"{a['id']} remplace {r} sans être plus récente et d'autorité au moins égale "
-                    f"({a['valide_depuis']}/{a['autorite']} contre {ancien['valide_depuis']}/{ancien['autorite']})"
+            successors[r] = a["id"]
+            if old["status"] not in {"superseded", "abandoned"}:
+                errors.append(f"{r} is superseded by {a['id']} but has status \"{old['status']}\"")
+            if date(a["valid_from"]) < date(old["valid_from"]) or a["authority"] > old["authority"]:
+                errors.append(
+                    f"{a['id']} supersedes {r} without being more recent and of at least equal authority "
+                    f"({a['valid_from']}/{a['authority']} vs {old['valid_from']}/{old['authority']})"
                 )
-    for a in par_id.values():
-        if a["statut"] == "remplacee" and a["id"] not in successeurs:
-            alertes.append(f"{a['id']} est remplacée sans successeur")
+    for a in by_id.values():
+        if a["status"] == "superseded" and a["id"] not in successors:
+            warnings.append(f"{a['id']} is superseded without a successor")
 
-    ids_q = set()
-    for q in charger("questions.yaml"):
-        if q.get("id") in ids_q:
-            erreurs.append(f"{q.get('id')} : question en double")
-        ids_q.add(q.get("id"))
+    question_ids = set()
+    for q in load("questions.yaml"):
+        if q.get("id") in question_ids:
+            errors.append(f"{q.get('id')}: duplicate question")
+        question_ids.add(q.get("id"))
         for r in q.get("assertions") or []:
-            if r not in par_id:
-                erreurs.append(f"{q.get('id')} cite {r}, inexistante")
-        if q.get("statut") == "fermee" and not q.get("decision"):
-            alertes.append(f"{q.get('id')} fermée sans décision liée")
+            if r not in by_id:
+                errors.append(f"{q.get('id')} cites {r}, which does not exist")
+        if q.get("status") == "closed" and not q.get("decision"):
+            warnings.append(f"{q.get('id')} closed without a linked decision")
 
-    for ligne in erreurs:
-        print(f"ERREUR  {ligne}")
-    for ligne in alertes:
-        print(f"ALERTE  {ligne}")
-    print(f"{len(par_id)} assertions, {len(ids_q)} questions : {len(erreurs)} erreur(s), {len(alertes)} alerte(s)")
-    return 1 if erreurs else 0
+    for line in errors:
+        print(f"ERROR    {line}")
+    for line in warnings:
+        print(f"WARNING  {line}")
+    print(f"{len(by_id)} assertions, {len(question_ids)} questions: {len(errors)} error(s), {len(warnings)} warning(s)")
+    return 1 if errors else 0
 
 
-def a_revoir(_args):
-    par_id = {a["id"]: a for a in charger("assertions.yaml")}
-    successeurs = {r: a["id"] for a in par_id.values() for r in a.get("remplace") or []}
-    trouves = 0
-    for chemin in sorted(ROOT.rglob("*")):
-        if not chemin.is_file() or chemin.suffix not in {".md", ".txt", ".feature", ".py", ".ts", ".js"}:
+def to_review(_args):
+    by_id = {a["id"]: a for a in load("assertions.yaml")}
+    successors = {r: a["id"] for a in by_id.values() for r in a.get("supersedes") or []}
+    found = 0
+    for path in sorted(ROOT.rglob("*")):
+        if not path.is_file() or path.suffix not in {".md", ".txt", ".feature", ".py", ".ts", ".js"}:
             continue
-        parties = chemin.relative_to(ROOT).parts
-        if parties[0] in {"projet", "node_modules", "AGENTS.md", "CLAUDE.md"} or any(p.startswith(".") for p in parties):
+        parts = path.relative_to(ROOT).parts
+        if parts[0] in {"project", "node_modules", "AGENTS.md", "CLAUDE.md"} or any(p.startswith(".") for p in parts):
             continue
-        for num, ligne in enumerate(chemin.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
-            for bloc in COUVRE.findall(ligne):
-                for ident in re.findall(r"A-\d+", bloc):
-                    a = par_id.get(ident)
-                    if a and a["statut"] in {"remplacee", "abandonnee"}:
-                        trouves += 1
-                        suite = successeurs.get(ident, "aucune")
-                        print(f"{chemin.relative_to(ROOT)}:{num} cite {ident} ({a['statut']}, remplacée par {suite})")
-    if not trouves:
-        print("Aucun livrable à revoir.")
+        for num, line in enumerate(path.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+            for block in COVERS.findall(line):
+                for ident in re.findall(r"A-\d+", block):
+                    a = by_id.get(ident)
+                    if a and a["status"] in {"superseded", "abandoned"}:
+                        found += 1
+                        successor = successors.get(ident, "none")
+                        print(f"{path.relative_to(ROOT)}:{num} cites {ident} ({a['status']}, superseded by {successor})")
+    if not found:
+        print("No deliverable to review.")
 
 
 def main():
     if hasattr(signal, "SIGPIPE"):
         signal.signal(signal.SIGPIPE, signal.SIG_DFL)
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    sous = parser.add_subparsers(dest="commande", required=True)
-    p = sous.add_parser("vue")
+    commands = parser.add_subparsers(dest="command", required=True)
+    p = commands.add_parser("view")
     p.add_argument("--role")
-    p.add_argument("--sujet")
+    p.add_argument("--topic")
     p.add_argument("--date")
-    p.set_defaults(func=vue)
-    p = sous.add_parser("journal")
-    p.add_argument("--depuis", required=True)
-    p.set_defaults(func=journal)
-    sous.add_parser("verifier").set_defaults(func=verifier)
-    sous.add_parser("a-revoir").set_defaults(func=a_revoir)
+    p.set_defaults(func=view)
+    p = commands.add_parser("log")
+    p.add_argument("--since", required=True)
+    p.set_defaults(func=log)
+    commands.add_parser("check").set_defaults(func=check)
+    commands.add_parser("to-review").set_defaults(func=to_review)
     args = parser.parse_args()
     sys.exit(args.func(args) or 0)
 

@@ -1,10 +1,10 @@
-# Rôles
+# Roles
 
-Annuaire « qui sait quoi ». Chaque rôle n'écrit que dans son périmètre.
+"Who knows what" directory. Each role writes only within its scope.
 
-| Rôle | Titulaire | Écrit | Lit (vue) | Consulter pour |
+| Role | Holder | Writes | Reads (view) | Ask about |
 |---|---|---|---|---|
-| pm | | `etat.md` (section PM), `decisions/`, `questions.yaml` | `vue --role pm` | Arbitrages, planning, relation client |
-| ux | | Maquettes, section UX | `vue --role ux` | Parcours, accessibilité |
-| dev | | Code, section Dev | `vue --role dev` | Architecture, faisabilité |
-| qa | | Tests d'acceptation, section QA | `vue --role qa` | Critères d'acceptation, recette |
+| pm | | `state.md` (PM section), `decisions/`, `questions.yaml` | `view --role pm` | Arbitrations, schedule, client relationship |
+| ux | | Mockups, UX section | `view --role ux` | User journeys, accessibility |
+| dev | | Code, Dev section | `view --role dev` | Architecture, feasibility |
+| qa | | Acceptance tests, QA section | `view --role qa` | Acceptance criteria, acceptance testing |

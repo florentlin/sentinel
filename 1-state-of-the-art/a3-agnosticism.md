@@ -1,51 +1,51 @@
-# A3 — Agnosticité
+# A3 — Agnosticism
 
-> **QR3** — Quel socle reste portable entre Claude Code, Codex, OpenCode et l'API directe ?
+> **RQ3** — What base stays portable across Claude Code, Codex, OpenCode and the direct API?
 >
-> Revue : 2026-09-24 · Collecte : [a3](notes/2026-09-23/a3-agnosticism.md), [outils §1](notes/2026-09-23/tools-ecosystem.md), [vérification](notes/2026-09-24/check-a3-agnosticism.md)
+> Reviewed: 2026-10-02 · Notes: [a3](notes/2026-09-23/a3-agnosticism.md), [tools §1](notes/2026-09-23/tools-ecosystem.md), [verification](notes/2026-09-24/check-a3-agnosticism.md)
 
-## Constats
+## Findings
 
-1. **Trois couches sont standardisées de fait.**
-   - `AGENTS.md` (instructions), à l'Agentic AI Foundation depuis sa création (2025-12-09).
-   - Agent Skills (`SKILL.md`, capacités à la demande) : spec ouverte d'origine Anthropic, sans fondation, 46 clients au 2026-09-24.
-   - MCP (outils), lui aussi à l'AAIF ; sa révision courante (2026-07-28) rend le protocole sans état, pas les applications.
+1. **Three layers are standardized de facto.**
+   - `AGENTS.md` (instructions), at the Agentic AI Foundation since its creation (2025-12-09).
+   - Agent Skills (`SKILL.md`, on-demand capabilities): open spec originally from Anthropic, no foundation, 46 clients as of 2026-09-24.
+   - MCP (tools), also at the AAIF; its current revision (2026-07-28) makes the protocol stateless, not the applications.
 
-   Autres protocoles : ACP (éditeurs–agents), A2A (Gemini CLI seul parmi les agents étudiés), AG-UI (interfaces d'applications). [aaif-2025, agentskills-spec, mcp-2026-spec, acp, gemini-cli-docs, ag-ui — C]
-2. **Claude Code ne lit `AGENTS.md` qu'en repli.** Depuis la v2.1.277 (2026-09-18), il lit les `AGENTS.md`, imbriqués compris, faute de `CLAUDE.md` de projet ([capture](../2-poc/capture/README.md)) ; lire les deux se règle hors du dépôt. Chez les fournisseurs tiers comme Bedrock, et sans télémétrie, ce repli n'existe que depuis la v2.1.281 (2026-09-23, selon la doc). `CLAUDE.md` = `@AGENTS.md` reste la voie robuste, sans double lecture. [claudecode-memory, claudecode-changelog — C]
-3. **Les standards fixent des formats, pas des sémantiques.** Claude Code, Codex, Gemini CLI et OpenCode concatènent les `AGENTS.md` imbriqués. Codex s'arrête au dossier de lancement (32 Kio cumulés par défaut) ; les autres ajoutent ceux des sous-dossiers consultés, le plus proche en premier chez OpenCode. Copilot privilégie le plus proche. Une même arborescence donne donc des contextes différents. [claudecode-memory, codex-docs, gemini-cli-docs, opencode-docs, copilot-docs — C]
-4. **`.agents/skills/` est l'emplacement le plus partagé** (Codex, OpenCode, Gemini CLI, Copilot). Claude Code ne lit que `.claude/skills/` ([capture](../2-poc/capture/README.md)), qu'OpenCode et Copilot lisent aussi. L'upload sur claude.ai et la Skills API rejettent tout champ hors des 6 de la spec ; Codex et OpenCode l'ignorent. Les skills communs doivent donc s'en tenir à ces 6 champs. [agentskills-spec, claudecode-skills, codex-docs, opencode-docs, gemini-cli-docs, copilot-docs — C]
-5. **Hooks, sous-agents et commandes divergent.**
-   - Hooks : 33 événements chez Claude Code ; 12 chez Codex, dont 11 aux noms de Claude Code ; 11 chez Gemini CLI, dont 8 propres ; plugins JavaScript chez OpenCode.
-   - Sous-agents : TOML chez Codex, Markdown ailleurs.
-   - Commandes : absorbées par les skills chez Claude Code et Codex seulement.
+   Other protocols: ACP (editors–agents), A2A (Gemini CLI alone among the agents studied), AG-UI (application interfaces). [aaif-2025, agentskills-spec, mcp-2026-spec, acp, gemini-cli-docs, ag-ui — C]
+2. **Claude Code reads `AGENTS.md` only as a fallback.** Since v2.1.277 (2026-09-18), it reads the `AGENTS.md` files, nested ones included, when there is no project `CLAUDE.md` ([capture](../2-poc/capture/README.md)); reading both is set outside the repo. With third-party providers such as Bedrock, and without telemetry, this fallback exists only from v2.1.281 (2026-09-23, according to the docs). `CLAUDE.md` = `@AGENTS.md` remains the robust route, with no double reading. [claudecode-memory, claudecode-changelog — C]
+3. **The standards fix formats, not semantics.** Claude Code, Codex, Gemini CLI and OpenCode concatenate nested `AGENTS.md` files. Codex stops at the launch folder (32 KiB combined by default); the others add those of the subfolders consulted, nearest first in OpenCode. Copilot favors the nearest. The same directory tree therefore yields different contexts. [claudecode-memory, codex-docs, gemini-cli-docs, opencode-docs, copilot-docs — C]
+4. **`.agents/skills/` is the most widely shared location** (Codex, OpenCode, Gemini CLI, Copilot). Claude Code reads only `.claude/skills/` ([capture](../2-poc/capture/README.md)), which OpenCode and Copilot also read. The same holds at workstation level: `~/.agents/skills/` plus a `~/.claude/skills` link serves Claude Code, Codex and OpenCode (capture, 2026-10-02). claude.ai upload and the Skills API reject any field outside the spec's 6; Codex and OpenCode ignore such fields. Shared skills must therefore stick to these 6 fields. [agentskills-spec, claudecode-skills, codex-docs, opencode-docs, gemini-cli-docs, copilot-docs — C]
+5. **Hooks, subagents and commands diverge.**
+   - Hooks: 33 events in Claude Code; 12 in Codex, 11 of them with Claude Code's names; 11 in Gemini CLI, 8 of them its own; JavaScript plugins in OpenCode.
+   - Subagents: TOML in Codex, Markdown elsewhere.
+   - Commands: absorbed by skills in Claude Code and Codex only.
 
-   Les hooks ne peuvent donc pas porter une règle de sécurité commune. [claudecode-hooks, claudecode-skills, claudecode-subagents, codex-docs, gemini-cli-docs, opencode-agents, opencode-docs — C]
-6. **Les modèles ne sont pas interchangeables.** Claude Code ne prend officiellement en charge que Claude. Codex n'accepte que le protocole Responses, d'OpenAI ou d'un fournisseur compatible. OpenCode revendique plus de 75 fournisseurs. Anthropic interdit aux outils tiers d'utiliser l'abonnement Claude ; il a bloqué OpenCode (presse, 2026-01-09), qui n'embarque plus ses plugins d'accès depuis la v1.3.0 (2026-03-22). [claudecode-gateway, claudecode-legal, codex-config, opencode-providers — C ; venturebeat-2026-oauth — D]
-7. **La couche API converge sans devenir compatible.** Convergences : niveaux d'effort, sorties structurées strictes et, chez OpenAI depuis GPT-5.6, points de cache explicites (4 au plus) et prix de cache alignés sur ceux du cache de 5 min d'Anthropic. Écarts : état (raisonnement chiffré chez OpenAI), appels d'outils, durée du cache (Anthropic 5 min ou 1 h, OpenAI 30 min au moins), rétention de 24 h par défaut chez OpenAI avant GPT-5.6. Les couches d'abstraction perdent les fonctions avancées : Anthropic ne juge sa compatibilité OpenAI ni durable ni prête pour la production ; OpenAI dit ses adaptateurs multi-fournisseurs « best-effort, beta ». [anthropic-effort-doc, anthropic-caching-doc, anthropic-openai-compat, openai-api-guides, openai-agents-sdk — C]
-8. **L'outillage de synchronisation n'est plus nécessaire pour les instructions**, grâce aux replis de lecture et aux `/import` de Claude Code (indisponible chez les fournisseurs tiers et sans télémétrie) et de Codex. Ces imports sont ponctuels : MCP, hooks et permissions demandent encore un générateur. rulesync couvre environ 50 cibles, mais a publié 18 versions majeures du 2025-09-16 au 2026-09-24. [claudecode-memory, claudecode-features, codex-docs — C ; rulesync, ruler — D]
-9. **L'écosystème change vite.** Roo Code a fermé (2026-05-15) ; Gemini CLI n'est plus servi aux comptes grand public (2026-06-18), remplacé par Antigravity CLI, propriétaire ; Windsurf est devenu Devin Desktop (2026-06-02) ; Continue a rejoint Cursor (2026-06) ; SpaceX a racheté Cursor (2026-08-14). Investir dans un outil est risqué ; dans des fichiers standard, peu. [roocode-shutdown, google-2026-antigravity-cli, cognition-2026-devindesktop, continue-cursor, cursor-2026-spacex — C]
+   Hooks therefore cannot carry a common security rule. [claudecode-hooks, claudecode-skills, claudecode-subagents, codex-docs, gemini-cli-docs, opencode-agents, opencode-docs — C]
+6. **Models are not interchangeable.** Claude Code officially supports only Claude. Codex accepts only the Responses protocol, from OpenAI or a compatible provider. OpenCode claims more than 75 providers. Anthropic prohibits third-party tools from using the Claude subscription; it blocked OpenCode (press, 2026-01-09), which has not bundled its access plugins since v1.3.0 (2026-03-22). [claudecode-gateway, claudecode-legal, codex-config, opencode-providers — C; venturebeat-2026-oauth — D]
+7. **The API layer converges without becoming compatible.** Convergences: effort levels, strict structured outputs and, at OpenAI since GPT-5.6, explicit cache breakpoints (4 at most) and cache prices aligned with those of Anthropic's 5-min cache. Divergences: state (encrypted reasoning at OpenAI), tool calls, cache duration (Anthropic 5 min or 1 h, OpenAI at least 30 min), default 24 h retention at OpenAI before GPT-5.6. Abstraction layers lose advanced features: Anthropic considers its OpenAI compatibility neither long-term nor production-ready; OpenAI calls its multi-provider adapters "best-effort, beta". [anthropic-effort-doc, anthropic-caching-doc, anthropic-openai-compat, openai-api-guides, openai-agents-sdk — C]
+8. **Synchronization tooling is no longer needed for instructions**, thanks to read fallbacks and to `/import` in Claude Code (unavailable with third-party providers and without telemetry) and in Codex. These imports are one-off: MCP, hooks and permissions still need a generator. rulesync covers about 50 targets, but published 18 major versions from 2025-09-16 to 2026-09-24. [claudecode-memory, claudecode-features, codex-docs — C; rulesync, ruler — D]
+9. **The ecosystem changes fast.** Roo Code shut down (2026-05-15); Gemini CLI is no longer served to consumer accounts (2026-06-18), replaced by Antigravity CLI, which is proprietary; Windsurf became Devin Desktop (2026-06-02); Continue joined Cursor (2026-06); SpaceX acquired Cursor (2026-08-14). Investing in a tool is risky; in standard files, not much. [roocode-shutdown, google-2026-antigravity-cli, cognition-2026-devindesktop, continue-cursor, cursor-2026-spacex — C]
 
-## Architecture portable proposée
+## Proposed portable architecture
 
-Un socle autosuffisant, plus des adaptateurs minces, générés et testés, qui n'améliorent que l'ergonomie.
+A self-sufficient base, plus thin adapters, generated and tested, that only improve ergonomics.
 
-| Élément | Socle | Adaptateurs |
+| Element | Base | Adapters |
 |---|---|---|
-| Instructions | `AGENTS.md` racine (imbriqués si besoin), sans syntaxe d'import, moins de 32 Kio au total | `CLAUDE.md` = `@AGENTS.md` à côté de chaque `AGENTS.md` ; Gemini : `context.fileName` |
-| Skills | `.agents/skills/`, spec stricte (6 champs) | Lien ou copie vers `.claude/skills/` ; variantes Claude Code |
-| MCP | Liste canonique ; serveurs HTTP distants, OAuth, versions épinglées | Générée vers `.mcp.json`, `.codex/config.toml`, `opencode.json` |
-| Hooks | Quelques événements communs ; scripts autonomes | Un adaptateur par outil ; jamais porteurs de sécurité |
-| Sous-agents | Markdown | TOML pour Codex |
-| Modèle et effort | Table tâche → modèle × effort ([A5](a5-model-adaptation.md)) | Configuration de chaque outil |
-| API directe | Abstraction multi-fournisseurs (Pydantic AI, AI SDK) | SDK natifs pour cache, effort et sorties strictes |
-| Sécurité | Conteneur, proxy de sortie, politique centrale ([A9](a9-security.md)) | Réglages natifs en seconde couche |
+| Instructions | Root `AGENTS.md` (nested if needed), no import syntax, under 32 KiB in total | `CLAUDE.md` = `@AGENTS.md` next to each `AGENTS.md`; Gemini: `context.fileName` |
+| Skills | `.agents/skills/`, strict spec (6 fields) | Link or copy to `.claude/skills/`; Claude Code variants |
+| MCP | Canonical list; remote HTTP servers, OAuth, pinned versions | Generated into `.mcp.json`, `.codex/config.toml`, `opencode.json` |
+| Hooks | A few common events; standalone scripts | One adapter per tool; never carry security |
+| Subagents | Markdown | TOML for Codex |
+| Model and effort | Task → model × effort table ([A5](a5-model-adaptation.md)) | Each tool's configuration |
+| Direct API | Multi-provider abstraction (Pydantic AI, AI SDK) | Native SDKs for cache, effort and strict outputs |
+| Security | Container, egress proxy, central policy ([A9](a9-security.md)) | Native settings as a second layer |
 
-## Pour le POC
+## For the POC
 
-- **Mesures :** parité du contexte réellement chargé, taux de déclenchement des skills, coût et taux de cache, parité des garde-fous face à une commande interdite, temps de mise en place d'un projet.
-- **Questions ouvertes :**
-  - Quel est l'effet réel des sémantiques de hiérarchie ?
-  - Le lien du dossier `.claude/skills` entier, non documenté mais fonctionnel en v2.1.281 ([capture](../2-poc/capture/README.md)), tiendra-t-il ?
-  - Combien coûte la maintenance des adaptateurs au rythme actuel de l'écosystème ?
-  - Que perd-on à simuler par une instruction textuelle une fonction absente d'un outil ?
+- **Measures:** parity of the context actually loaded, skill trigger rate, cost and cache hit rate, guardrail parity against a forbidden command, project setup time.
+- **Open questions:**
+  - What is the real effect of hierarchy semantics?
+  - Will the link to the whole `.claude/skills` folder, undocumented but working in v2.1.281 and v2.1.287 ([capture](../2-poc/capture/README.md)), hold?
+  - How much does adapter maintenance cost at the ecosystem's current pace?
+  - What is lost by simulating, with a text instruction, a feature missing from a tool?

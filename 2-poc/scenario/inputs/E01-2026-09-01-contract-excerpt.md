@@ -1,35 +1,35 @@
 ---
 date: 2026-09-01
-recu_le: 2026-09-01
-type: contrat
-auteur: Fromagerie Valmerin et l'agence
-validation: signé par P. Valmerin (gérant) le 2026-09-01
+received_on: 2026-09-01
+type: contract
+author: Fromagerie Valmerin and the agency
+validation: signed by P. Valmerin (owner) on 2026-09-01
 ---
 
-# Contrat de prestation — extrait des conditions particulières
+# Service contract — excerpt from the special terms
 
-**Client :** Fromagerie Valmerin SAS, représentée par Paul Valmerin, gérant.
+**Client:** Fromagerie Valmerin SAS, represented by Paul Valmerin, owner.
 
-## Article 2 — Objet et périmètre
+## Article 2 — Purpose and scope
 
-L'agence conçoit et réalise la boutique en ligne de la Fromagerie Valmerin : vente de produits avec retrait en boutique (« click & collect ») et livraison à domicile en France métropolitaine. Le site est rédigé en français.
+The agency designs and builds the online store of Fromagerie Valmerin: sale of products with in-store pickup ("click & collect") and home delivery in mainland France. The site is written in French.
 
-## Article 4 — Prix
+## Article 4 — Price
 
-Prix forfaitaire : 45 000 € HT. Toute évolution de périmètre fait l'objet d'un avenant.
+Fixed price: €45,000 excl. VAT. Any change of scope requires an amendment.
 
-## Article 5 — Délais
+## Article 5 — Deadlines
 
-Mise en ligne au plus tard le 1er décembre 2026.
+Go-live no later than December 1, 2026.
 
-## Article 7 — Données personnelles
+## Article 7 — Personal data
 
-Les données personnelles des clients de la boutique sont hébergées en France. Le recours à un sous-traitant ultérieur situé hors de l'Union européenne est exclu, sauf avenant signé des deux parties.
+The personal data of the store's customers is hosted in France. The use of a sub-processor located outside the European Union is excluded, unless an amendment is signed by both parties.
 
-## Article 8 — Accessibilité
+## Article 8 — Accessibility
 
-Le site vise la conformité au RGAA, niveau AA.
+The site aims for RGAA compliance, level AA.
 
-## Article 10 — Gouvernance
+## Article 10 — Governance
 
-Décisions fonctionnelles : Claire Roux, directrice e-commerce. Décisions techniques : Marc Dubreuil, DSI. Les décisions sont prises en comité de pilotage (COPIL) et consignées dans un compte rendu validé par le client.
+Functional decisions: Claire Roux, e-commerce director. Technical decisions: Marc Dubreuil, CIO. Decisions are made in the steering committee and recorded in minutes validated by the client.

@@ -1,3 +1,3 @@
-# Décisions
+# Decisions
 
-Un fichier par arbitrage : `AAAA-MM-JJ-sujet.md`, avec question, options, décision, décidé par, validé par (client), date, conséquences. Une décision n'est jamais réécrite : une nouvelle la remplace.
+One file per arbitration: `YYYY-MM-DD-topic.md`, with question, options, decision, decided by, validated by (client), date, consequences. A decision is never rewritten: a new one supersedes it.

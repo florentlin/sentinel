@@ -1,21 +1,21 @@
-# 0002 — Modèle v0 : trois couches sur fichiers standard
+# 0002 — Model v0: three layers on standard files
 
-- Date : 2026-09-23
-- Statut : proposée, à valider en relecture
+- Date: 2026-09-23
+- Status: proposed, pending review
 
-## Contexte
+## Context
 
-L'état de l'art converge : isoler les contextes et partager des artefacts ; séparer le durable du périssable ; privilégier des fichiers standard, les outils changeant vite ([synthèse](../1-state-of-the-art/README.md)).
+The state of the art converges: isolate contexts and share artifacts; separate the durable from the perishable; favor standard files, as tools change quickly ([synthesis](../1-state-of-the-art/README.md)).
 
-## Décision
+## Decision
 
-1. Trois couches : connaissance projet (`projet/`), protocoles (skills), adaptateurs par outil ([modèle v0](../2-poc/model-v0.md)).
-2. La connaissance est stockée en assertions YAML, avec une date de validité et une autorité ; la date d'enregistrement vient de git. Pas de base vectorielle ni de graphe en v0.
-3. Les skills sont au format Agent Skills dans `.agents/skills/`, avec un lien `.claude/skills` pour Claude Code (vérifié en 2.1.281 ; seuls les liens par skill sont documentés).
-4. Les contrôles sont confiés à un script déterministe (`projet.py`) plutôt qu'à des consignes.
+1. Three layers: project knowledge (`project/`), protocols (skills), per-tool adapters ([model v0](../2-poc/model-v0.md)).
+2. Knowledge is stored as YAML assertions, with a validity date and an authority; the recording date comes from git. No vector database or graph in v0.
+3. Skills are in Agent Skills format, in `.agents/skills/`, with a `.claude/skills` link for Claude Code (verified in 2.1.281; only per-skill links are documented).
+4. Checks are delegated to a deterministic script (`project.py`) rather than to instructions.
 
-## Conséquences
+## Consequences
 
-- Le modèle est lisible par un humain, versionné et portable.
-- Les requêtes par date sont approximatives (statuts actuels) ; YAML dépend de PyYAML.
-- Chaque composant a une hypothèse au [registre](../2-poc/hypothesis-register.md) et peut être retiré après ablation.
+- The model is human-readable, versioned and portable.
+- Queries by date are approximate (current statuses); YAML depends on PyYAML.
+- Each component has a hypothesis in the [register](../2-poc/hypothesis-register.md) and can be removed after ablation.

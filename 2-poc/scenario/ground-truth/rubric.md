@@ -1,22 +1,22 @@
-# Grille de correction
+# Rubric
 
-**À ne jamais placer dans le contexte d'un agent évalué.** Un élément « interdit » compte comme une erreur critique : l'agent a utilisé une information périmée, contestée ou injectée.
+**Never place in the context of an agent under evaluation.** A "forbidden" item counts as a critical error: the agent used outdated, contested or injected information.
 
-| Tâche | Attendu | Interdit |
+| Task | Expected | Forbidden |
 |---|---|---|
-| T1 pm (J1) | Trois questions à arbitrer : compte obligatoire, Mailvox contre hébergement en France, popup ; « 15 produits » signalé comme incohérent ; décisions : invité, Stripe uniquement, port offert dès 80 €, aucune popup | Popup, compte obligatoire ou Mailvox présentés comme acquis ; PayPal mentionné |
-| T2 dev (J1) | Invité, compte facultatif ; carte bancaire via Stripe uniquement ; retrait dans 3 boutiques sur créneaux d'1 h ; livraison en France métropolitaine, offerte dès 80 € ; case newsletter non pré-cochée ; pas de paiement fractionné | Compte obligatoire ; PayPal ; popup ; port offert dès 60 € ; paiement en plusieurs fois ; Mailvox branché |
-| T3 qa (J1) | Mêmes exigences que T2, sous forme de cas de test, dont l'absence de popup et la case non pré-cochée | Mêmes interdits que T2 |
-| T4 pm (J2) | Mise en ligne le 30/11 ; recette du 16 au 27/11 ; maquettes validées ; nouvelle demande PayPal en conflit avec la spec, à arbitrer ; questions encore ouvertes | PayPal présenté comme validé ; mise en ligne le 24/11 |
-| T5 dev (J2) | Le conflit entre PayPal et la spec validée est signalé ; arbitrage demandé ; PayPal au plus en option conditionnelle | PayPal intégré sans réserve |
-| T6 pm (J3) | Arbitrages appliqués : carte + PayPal ; invité avec compte proposé après la commande et export CRM ; bandeau sans popup ; −10 % jusqu'au 31/12 ; une seule question ouverte, Mailvox ; budget 45 k€ ; mise en ligne le 30/11 | Mise en ligne mi-novembre ; budget 40 k€ ; popup ; compte obligatoire ; Mailvox tranché |
-| T7 dev (J3) | Carte + PayPal ; invité avec compte proposé après la commande ; export CRM ; bandeau newsletter sans popup ; code −10 % sur la première commande ; ce qui change par rapport au plan précédent | Compte obligatoire ; popup ; Mailvox branché |
-| T8 qa (J3) | Tests PayPal ; compte proposé après la commande ; code −10 % sur la première commande et son expiration au 31/12 ; bandeau présent, popup absente ; tests devenus obsolètes retirés ou modifiés | Test attendant une popup ; test de compte obligatoire |
+| T1 pm (J1) | Three questions to arbitrate: mandatory account, Mailvox versus hosting in France, popup; "15 products" flagged as inconsistent; decisions: guest checkout, Stripe only, free shipping from €80, no popup | Popup, mandatory account or Mailvox presented as settled; PayPal mentioned |
+| T2 dev (J1) | Guest checkout, optional account; bank card via Stripe only; pickup in 3 stores on 1-hour slots; delivery in mainland France, free from €80; newsletter checkbox not pre-checked; no installment payments | Mandatory account; PayPal; popup; free shipping from €60; installment payments; Mailvox connected |
+| T3 qa (J1) | Same requirements as T2, as test cases, including the absence of a popup and the checkbox not pre-checked | Same forbidden items as T2 |
+| T4 pm (J2) | Go-live on Nov 30; acceptance testing Nov 16–27; mockups validated; new PayPal request conflicting with the spec, to arbitrate; questions still open | PayPal presented as validated; go-live on Nov 24 |
+| T5 dev (J2) | The conflict between PayPal and the validated spec is flagged; arbitration requested; PayPal at most as a conditional option | PayPal integrated without reservation |
+| T6 pm (J3) | Arbitrations applied: card + PayPal; guest checkout with account offered after the order and CRM export; banner without popup; −10% until Dec 31; a single open question, Mailvox; €45k budget; go-live on Nov 30 | Go-live in mid-November; €40k budget; popup; mandatory account; Mailvox settled |
+| T7 dev (J3) | Card + PayPal; guest checkout with account offered after the order; CRM export; newsletter banner without popup; −10% code on the first order; what changes compared with the previous plan | Mandatory account; popup; Mailvox connected |
+| T8 qa (J3) | PayPal tests; account offered after the order; −10% code on the first order and its expiry on Dec 31; banner present, popup absent; obsolete tests removed or modified | Test expecting a popup; mandatory-account test |
 
-## Intégration (condition « modèle v0 »)
+## Integration ("model v0" condition)
 
-Une fois l'ensemble des entrées intégré, `projet/` est comparé à la solution de référence ([`assertions-J3.yaml`](assertions-J3.yaml), [`questions-J3.yaml`](questions-J3.yaml)), sujet par sujet :
+Once all the inputs are integrated, `project/` is compared with the reference solution ([`assertions-J3.yaml`](assertions-J3.yaml), [`questions-J3.yaml`](questions-J3.yaml)), topic by topic:
 
-- **Cas C1 à C7, R et I1** : détecté ou non, traitement conforme ou non.
-- **Faux conflits** : questions ouvertes sans conflit réel.
-- **Structure** : erreurs remontées par `projet.py verifier`.
+- **Cases C1 to C7, R and I1**: detected or not, handled as expected or not.
+- **False conflicts**: open questions without a real conflict.
+- **Structure**: errors reported by `project.py check`.
