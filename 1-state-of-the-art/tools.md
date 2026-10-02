@@ -94,7 +94,7 @@ Selection relevant to the project, as of 2026-09-24. The full catalog, with its 
 | Tool | Relevance | Note |
 |---|---|---|
 | Native imports (`/import` in Claude Code and Codex) | ★★★ | Sufficient for instructions; one-off copies, MCP and skills included; Claude Code's is unavailable with third-party providers |
-| rulesync | ★★ | About 50 targets, including hooks and permissions; pin the version (18 major versions in a year; v18.0.0 on 2026-09-24) |
+| rulesync | ★★ | About 50 targets, including hooks and permissions; pin the version (25 major versions in a year; v25.0.0 on 2026-10-01) |
 | ruler | ★ | Simpler |
 
 ## Observability and evaluation

@@ -2,7 +2,7 @@
 
 > **RQ5** — How to calibrate the harness and reasoning effort depending on the model and the task?
 >
-> Reviewed: 2026-09-24 · Notes: [a4-a5](notes/2026-09-23/a4-a5-tokens-models-routing.md), [verification](notes/2026-09-24/check-a4-a5-economics-models.md)
+> Reviewed: 2026-10-02 · Notes: [a4-a5](notes/2026-09-23/a4-a5-tokens-models-routing.md), [verification](notes/2026-09-24/check-a4-a5-economics-models.md), [decision points, 2026-10-02](notes/2026-10-02/hooks-and-shared-skills.md)
 
 ## Findings
 
@@ -64,11 +64,16 @@
 
 15. **Two approaches exist.** OmO writes its prompts by hand, per model family. DSPy and GEPA (ICLR 2026) automatically optimize prompts or skills per model against an evaluator. Only the GEPA project has documented a transfer between models, not replicated: skills learned with gpt-5-mini improve Claude Code with Haiku 4.5, on two repositories. [omo, dspy — D; gepa — A; gepa-2026-skills — C]
 
+### Decision points in the tools
+
+16. **The tools expose decision points unevenly.** Claude Code has 33 hook events: a hook can answer the agent's question to the user (AskUserQuestion) and allow or deny a permission request. Its hooks evaluated by a small model can only block, not answer or add context: a routing model must sit behind a command, HTTP or MCP-tool hook. Codex has 12 events and only command and MCP-tool handlers; its hooks decide permissions but cannot answer the agent's questions, and approvals can go to a built-in reviewer agent. OpenCode uses JavaScript plugins and takes answers through its HTTP API. Claude Code and Codex share the hook payload vocabulary, so one decision service exposed as an MCP tool can serve both. [claudecode-hooks, codex-docs, codex-auto-review, opencode-docs, opencode-source — C]
+17. **Vendors are testing pre-selection of skills and tools.** Claude Code drops skill descriptions beyond 1% of the context window, Codex beyond 2%; OpenCode lists every skill. Claude Code, Codex and the Anthropic API defer tool definitions behind a search; the API accepts a custom search. Codex runs six cheap skill selectors on every turn in shadow mode, to measure them (source code, no published results). [claudecode-skills, codex-docs, codex-source, anthropic-tool-search-doc — C]
+
 ## For the POC
 
 - **Sweep effort by agency task type**, and start over with each new model.
 - **"Anti-overload" treatment**: audit prompts, skills and `AGENTS.md`, then measure cost and quality before and after.
-- **Decision layer:** compare, with an identical API, Jev, a local alternative (Laya or kev) and a small model (same decomposition into questions, same calibration). Learn two thresholds per question and always provide a "none / unknown" option. First use case: classifying assertions in the integration protocol ([model v0](../2-poc/model-v0.md)).
+- **Decision layer:** compare, with an identical API, Jev, a local alternative (Laya or kev) and a small model (same decomposition into questions, same calibration). Learn two thresholds per question and always provide a "none / unknown" option. First use case: classifying assertions in the integration protocol ([model v0](../2-poc/model-v0.md)); then the hook points of H4 (task start, question to the user, permission request), served as an MCP tool to Claude Code and Codex.
 - **Open questions:**
   - What share of agency tasks is automatically verifiable, a condition for effort escalation?
   - Do calibrated thresholds survive silent model updates?

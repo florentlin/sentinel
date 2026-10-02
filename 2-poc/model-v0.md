@@ -101,6 +101,7 @@ Thin and disposable: each one is justified by a measurement.
 | Protocols | `.agents/skills/`; skills shared across projects in `~/.agents/skills/` | `.claude/skills` link → `../.agents/skills`, which works without being documented; same at user level ([capture](capture/README.md)) | Native | Native (also reads `.claude/skills/`) | Loaded by the client application |
 | Views, checks | `tools/project.py` | Shell | Shell | Shell | Direct call |
 | Model and effort | Table below | Settings, subagents | `.codex/config.toml` (trusted project), `.codex/agents/*.toml` | Per-agent configuration | API parameters |
+| Decision points (H4) | A decision service exposed as an MCP tool ([A5](../1-state-of-the-art/a5-model-adaptation.md)) | `mcp_tool` hooks: UserPromptSubmit (task start), PreToolUse on AskUserQuestion (answer), PermissionRequest | `mcp_tool` hooks: UserPromptSubmit, PermissionRequest; the agent's questions cannot be answered by a hook | Plugin: `chat.message`; `permission.asked` and `question.asked` answered through the HTTP API | In the client's loop |
 | Security | Container, egress proxy, central policy | Managed settings; sandbox to enable (disabled by default) | `requirements.toml`, sandbox | Permissions; container required (no sandbox) | Gateway |
 
 ### Initial routing

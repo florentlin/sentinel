@@ -12,7 +12,7 @@ Source registry: sources cited in the syntheses. Evidence levels: see the [metho
 | acp | Zed et al. — [Agent Client Protocol](https://agentclientprotocol.com/get-started/introduction) | 2026-09 | Doc | C |
 | ag-ui | CopilotKit et al. — [AG-UI Overview](https://docs.ag-ui.com/introduction) | 2026-09 | Doc | C |
 | agent-os | Builder Methods — [Agent OS](https://github.com/buildermethods/agent-os); [doc: Profiles](https://buildermethods.com/agent-os/profiles) | 2026-01 (v3.0) | Repository, doc | D |
-| agentskills-spec | Agent Skills — [Specification](https://agentskills.io/specification); [Client Showcase](https://agentskills.io/clients) | 2026-09 | Spec | C |
+| agentskills-spec | Agent Skills — [Specification](https://agentskills.io/specification); [Client Showcase](https://agentskills.io/clients); [Adding skills support](https://agentskills.io/client-implementation/adding-skills-support) | 2026-09 and 2026-10 | Spec | C |
 | aiact-omnibus-2026 | [Regulation (EU) 2026/1744, Digital Omnibus on AI](https://eur-lex.europa.eu/eli/reg/2026/1744/oj); Commission — [AI Omnibus enters into force](https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force), [FAQ Article 50](https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act); secondary analysis: Gibson Dunn, [provisional agreement](https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/) (2026-05-27) | 2026-07-24 (OJ) | Official text | C |
 | anssi-bsi-2024 | ANSSI, BSI — [AI Coding Assistants](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/KI/ANSSI_BSI_AI_Coding_Assistants.html) | 2024-09 | Regulator | C |
 | anthropic-2024-contextual-retrieval | D. Ford (Anthropic) — [Introducing Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval) | 2024-09-19 | Vendor blog | C |
@@ -52,6 +52,7 @@ Source registry: sources cited in the syntheses. Evidence levels: see the [metho
 | anthropic-ptc-doc | Anthropic — [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) | 2026-09 | Doc | C |
 | anthropic-residency-doc | Anthropic — [Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency) | 2026 | Doc | C |
 | anthropic-retention-doc | Anthropic — [API and data retention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention) | 2026 | Doc | C |
+| anthropic-tool-search-doc | Anthropic — [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) | 2026-10 | Doc | C |
 | archon | coleam00 — [Archon](https://github.com/coleam00/Archon) | 2026-09 (0.10.1) | Repository | D |
 | artificialanalysis | Artificial Analysis — [Intelligence Index v4.3.2](https://artificialanalysis.ai/leaderboards/models) (commercial third-party evaluator) | 2026-09-24 | Benchmark | B |
 | awesome-jev-robustness | Community — [awesome-jev-robustness](https://github.com/Yifan-Lan/awesome-jev-robustness) | 2026-09 | Community evaluations | D |
@@ -85,22 +86,24 @@ Source registry: sources cited in the syntheses. Evidence levels: see the [metho
 | claudecode-datausage | Anthropic — [Claude Code: data usage](https://code.claude.com/docs/en/data-usage) | 2026-09 | Doc | C |
 | claudecode-features | Anthropic — [Claude Code: feature availability](https://code.claude.com/docs/en/feature-availability) | 2026-09 | Doc | C |
 | claudecode-gateway | Anthropic — [Claude Code: LLM gateway](https://code.claude.com/docs/en/llm-gateway) | 2026-09 | Doc | C |
-| claudecode-hooks | Anthropic — [Claude Code: hooks reference](https://code.claude.com/docs/en/hooks) | 2026-09 | Doc | C |
+| claudecode-hooks | Anthropic — [Claude Code: hooks reference](https://code.claude.com/docs/en/hooks); [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) | 2026-09 and 2026-10 (v2.1.287) | Doc | C |
 | claudecode-legal | Anthropic — [Claude Code: legal and compliance](https://code.claude.com/docs/en/legal-and-compliance) | 2026-09 | Doc | C |
 | claudecode-memory | Anthropic — [Claude Code: how Claude remembers your project](https://code.claude.com/docs/en/memory) | 2026-09 | Doc | C |
 | claudecode-otel | Anthropic — [Claude Code: monitoring usage](https://code.claude.com/docs/en/monitoring-usage) | 2026-09 | Doc | C |
 | claudecode-permissions | Anthropic — [Claude Code: permission modes](https://code.claude.com/docs/en/permission-modes) | 2026-09 | Doc | C |
 | claudecode-plugins | Anthropic — [Claude Code: plugins](https://code.claude.com/docs/en/plugins); [plugin evals](https://code.claude.com/docs/en/plugin-evals) | 2026-09 | Doc | C |
 | claudecode-sandbox | Anthropic — [Claude Code: sandboxing](https://code.claude.com/docs/en/sandboxing) | 2026-09 | Doc | C |
-| claudecode-skills | Anthropic — [Claude Code: skills](https://code.claude.com/docs/en/skills) | 2026-09 | Doc | C |
+| claudecode-skills | Anthropic — [Claude Code: skills](https://code.claude.com/docs/en/skills) | 2026-09 and 2026-10 (v2.1.287) | Doc | C |
 | claudecode-subagents | Anthropic — [Claude Code: subagents](https://code.claude.com/docs/en/sub-agents) | 2026-09 | Doc | C |
 | cloudflare-codemode | Cloudflare — [MCP and Code Mode](https://github.com/cloudflare/mcp) | 2026 | Doc | C |
 | cnil-2024-iagen | CNIL — [Questions-réponses sur l'utilisation d'un système d'IA générative](https://www.cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative) | 2024-07-18 | Regulator | C |
 | cnil-2026-agentique | CNIL, CIANum — [IA agentique et données personnelles : note exploratoire](https://www.cnil.fr/fr/ia-agentique-cnil-cianum-note) ([PDF](https://www.cnil.fr/sites/default/files/2026-07/ia-cianum-cnil.pdf)) | 2026-07-20 | Regulator | C |
+| codex-auto-review | OpenAI — [Codex: Auto-review](https://learn.chatgpt.com/docs/sandboxing/auto-review) | 2026-10 | Doc | C |
 | codex-config | OpenAI — [Codex: configuration schema](https://github.com/openai/codex/blob/main/codex-rs/core/config.schema.json); [Configuration Reference](https://learn.chatgpt.com/docs/config-file/config-reference) | 2026-09 | Source code, doc | C |
-| codex-docs | OpenAI — Codex: [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Build skills](https://learn.chatgpt.com/docs/build-skills), [Hooks](https://learn.chatgpt.com/docs/hooks), [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [Import](https://learn.chatgpt.com/docs/import), [Custom prompts](https://learn.chatgpt.com/docs/custom-prompts) | 2026-09 | Doc | C |
+| codex-docs | OpenAI — Codex: [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Build skills](https://learn.chatgpt.com/docs/build-skills), [Hooks](https://learn.chatgpt.com/docs/hooks), [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [Import](https://learn.chatgpt.com/docs/import), [Custom prompts](https://learn.chatgpt.com/docs/custom-prompts) | 2026-09 and 2026-10 | Doc | C |
 | codex-network-proxy | OpenAI — [Codex: network proxy, README](https://github.com/openai/codex/blob/main/codex-rs/network-proxy/README.md) (read in local clone `4021746`) | 2026-09 | Source code | C |
 | codex-security | OpenAI — [Codex: agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security) (redirected from developers.openai.com) | 2026-09 | Doc | C |
+| codex-source | OpenAI — [openai/codex](https://github.com/openai/codex), tag `rust-v0.160.0` (`a956835d`): hooks, `request_user_input`, skill selectors | 2026-10-01 (0.160.0) | Source code | C |
 | codex-subagents | OpenAI — [Codex: Subagents](https://developers.openai.com/codex/subagents); [Config reference](https://learn.chatgpt.com/docs/config-file/config-reference); [@OpenAIDevs announcement](https://x.com/OpenAIDevs/status/2033636701848174967); [openai/codex code](https://github.com/openai/codex) (`codex-rs/config/src/config_toml.rs`) | 2026-03-16 (GA); as of 2026-09-24 | Doc | C |
 | cognition-2025-dont | W. Yan (Cognition) — [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) | 2025-06-12 | Vendor blog | C |
 | cognition-2026-devindesktop | Cognition — [Windsurf is now Devin Desktop](https://devin.ai/blog/windsurf-is-now-devin-desktop) | 2026-06-02 | Vendor blog | C |
@@ -130,6 +133,7 @@ Source registry: sources cited in the syntheses. Evidence levels: see the [metho
 | gemini-thinking-doc | Google — [Gemini API: Thinking](https://ai.google.dev/gemini-api/docs/thinking) | 2026-09 | Doc | C |
 | gepa | Agrawal et al. — [GEPA](https://github.com/gepa-ai/gepa) ([paper](https://arxiv.org/abs/2507.19457)) | 2026 (ICLR, oral) | Paper, repository | A |
 | gepa-2026-skills | GEPA — [Automatically Learning Skills for Coding Agents](https://gepa-ai.github.io/gepa/blog/2026/02/18/automatically-learning-skills-for-coding-agents/) | 2026-02-18 | Project blog | C |
+| gh-skill | GitHub — [gh skill](https://cli.github.com/manual/gh_skill) (preview); [cli/cli](https://github.com/cli/cli) `internal/skills` | 2026-09-29 (v2.102.0) | Doc, source code | C |
 | gliclass | Knowledgator — [GLiClass](https://pypi.org/project/gliclass/) | 2026-07 | Repository | D |
 | gloaguen-2026-agentsmd | Gloaguen et al. (ETH Zürich, LogicStar.ai) — [Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?](https://arxiv.org/abs/2602.11988) (v2, revised figures) | 2026-06-23 (v2; v1 2026-02-12) | Preprint | B |
 | gokul-2025-validators | Gokul, Tenneti, Nakkiran — [LLMs as context validators](https://arxiv.org/abs/2504.00180) | 2025-03 | Preprint | B |
@@ -209,9 +213,10 @@ Source registry: sources cited in the syntheses. Evidence levels: see the [metho
 | openai-reasoning-doc | OpenAI — [Reasoning models](https://developers.openai.com/api/docs/guides/reasoning) | 2026-09 | Doc | C |
 | openai-responses-multiagent | OpenAI — [Multi-agent (Responses API)](https://developers.openai.com/api/docs/guides/responses-multi-agent) | 2026-09 | Doc | C |
 | opencode-agents | OpenCode — [Agents](https://opencode.ai/docs/agents/); [Config: subagent_depth](https://opencode.ai/docs/config/) | 2026-09 | Doc | C |
-| opencode-docs | OpenCode — [Rules](https://opencode.ai/docs/rules/), [Agent Skills](https://opencode.ai/docs/skills/), [Plugins](https://opencode.ai/docs/plugins/), [Commands](https://opencode.ai/docs/commands/); [`instruction.ts`](https://github.com/sst/opencode/blob/dev/packages/opencode/src/session/instruction.ts) | 2026-09 (v1.18.32) | Doc, source code | C |
+| opencode-docs | OpenCode — [Rules](https://opencode.ai/docs/rules/), [Agent Skills](https://opencode.ai/docs/skills/), [Plugins](https://opencode.ai/docs/plugins/), [Commands](https://opencode.ai/docs/commands/); [`instruction.ts`](https://github.com/sst/opencode/blob/dev/packages/opencode/src/session/instruction.ts) | 2026-09 (v1.18.32) and 2026-10 (v1.18.34) | Doc, source code | C |
 | opencode-permissions | OpenCode — [Permissions](https://opencode.ai/docs/permissions) | 2026-09 | Doc | C |
 | opencode-providers | OpenCode — [Providers](https://opencode.ai/docs/providers/) | 2026-09 | Doc | C |
+| opencode-source | Anomaly — [sst/opencode](https://github.com/sst/opencode), tag `v1.18.34` (`aec0b9a6`): plugin hooks, permissions, questions, skills | 2026-09-30 (v1.18.34) | Source code | C |
 | openspec | Fission AI — [OpenSpec](https://github.com/Fission-AI/OpenSpec) | 2026-09 (1.13.2) | Repository | D |
 | outlines | dottxt — [Outlines](https://pypi.org/project/outlines/) | 2026-08 | Repository | D |
 | poorjev | R. Poojary — [poorjev](https://pypi.org/project/poorjev/) | 2026-09-20 | Repository | D |
@@ -219,7 +224,7 @@ Source registry: sources cited in the syntheses. Evidence levels: see the [metho
 | rgpd | [Regulation (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj) | 2016 | Official text | C |
 | roocode-shutdown | Roo Code — [Docs: Extension Shutdown](https://roocodeinc.github.io/Roo-Code/) | 2026-05-15 | Doc | C |
 | ruler | [ruler](https://github.com/intellectronica/ruler) | 2026-06 | Repository | D |
-| rulesync | [rulesync](https://github.com/dyoshikawa/rulesync) ([npm](https://www.npmjs.com/package/rulesync)) | 2026-09-24 (v18.0.0) | Repository | D |
+| rulesync | [rulesync](https://github.com/dyoshikawa/rulesync) ([npm](https://www.npmjs.com/package/rulesync)) | 2026-09-24 (v18.0.0); 2026-10-01 (v25.0.0) | Repository | D |
 | schuster-2026-whosefacts | Schuster, Gautam, Markert — [Whose Facts Win? LLM Source Preferences under Knowledge Conflicts](https://arxiv.org/abs/2601.03746) | 2026-04 (v3) | Preprint | B |
 | self-harness-2026 | H. Zhang et al. — [Self-Harness: Harnesses That Improve Themselves](https://arxiv.org/abs/2606.09498) | 2026-06-08 (v3 2026-08-20) | Preprint | B |
 | semif | Community — [SemIf](https://github.com/TheoLeeCJ/SemIf) | 2026-09 | Repository | D |
@@ -244,6 +249,7 @@ Source registry: sources cited in the syntheses. Evidence levels: see the [metho
 | typesafe-docs | TypeSafe AI — [Jev documentation](https://docs.typesafe.ai/models); [Privacy Policy](https://typesafe.ai/legal/privacy-policy) | 2026-09 | Doc | C |
 | typesafe-sdk | TypeSafe AI — [typesafe-sdk 0.7.1](https://pypi.org/project/typesafe-sdk/) | 2026-09-21 | Source code | C |
 | venturebeat-2026-oauth | C. Franzen (VentureBeat) — [Anthropic cracks down on unauthorized Claude usage by third-party harnesses and rivals](https://venturebeat.com/technology/anthropic-cracks-down-on-unauthorized-claude-usage-by-third-party-harnesses) | 2026-01-09 | Press | D |
+| vercel-skills | Vercel — [skills CLI](https://github.com/vercel-labs/skills) ([npm](https://www.npmjs.com/package/skills)); [skills.sh](https://skills.sh/) (install counts are vendor telemetry) | 2026-09-17 (v1.7.0) | Vendor repository | C |
 | wang-2025-madam | Wang, Prasad, Stengel-Eskin, Bansal — [RAMDocs / MADAM-RAG](https://arxiv.org/abs/2504.13079) | 2025 (COLM) | Paper | A |
 | wegner-1987 | D. Wegner — [Transactive Memory: A Contemporary Analysis of the Group Mind](https://doi.org/10.1007/978-1-4612-4634-3_9) | 1987 | Foundational chapter | A |
 | willison-2025-trifecta | S. Willison — [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) | 2025-06-16 | Practitioner blog | D |
