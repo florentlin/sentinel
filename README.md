@@ -4,7 +4,7 @@ Comment travailler efficacement avec des agents IA sur des projets.
 
 Démarche académique : **état de l'art → POC → papier**.
 
-**Relecture en cours :** voir [RELECTURE.md](RELECTURE.md).
+**Relecture en cours :** voir [RELECTURE.md](REVIEW-GUIDE.md).
 
 ## Questions de recherche
 
@@ -18,16 +18,16 @@ Démarche académique : **état de l'art → POC → papier**.
 8. **Socle et spécialisation** — un modèle commun, une mise en place par typologie de projet.
 9. **Sécurité et confidentialité** — données et projets clients.
 
-Détail, hypothèses et forme envisagée : [problématique](0-cadrage/problematique.md).
+Détail, hypothèses et forme envisagée : [problématique](0-framing/problem-statement.md).
 
 ## Structure
 
 | Dossier | Contenu |
 |---|---|
-| [`0-cadrage/`](0-cadrage/) | Problématique, méthodologie, glossaire |
-| [`1-etat-de-l-art/`](1-etat-de-l-art/) | Synthèse transversale, synthèses par axe, outils, sources ; notes brutes datées dans `collecte/` |
+| [`0-cadrage/`](0-framing/) | Problématique, méthodologie, glossaire |
+| [`1-etat-de-l-art/`](1-state-of-the-art/) | Synthèse transversale, synthèses par axe, outils, sources ; notes brutes datées dans `collecte/` |
 | [`2-poc/`](2-poc/) | Modèle v0, gabarit, registre des hypothèses, protocole, scénario de référence, banc de capture |
-| [`3-papier/`](3-papier/) | Rédaction |
+| [`3-papier/`](3-paper/) | Rédaction |
 | [`decisions/`](decisions/) | Décisions structurantes (ADR) |
 
 [`AGENTS.md`](AGENTS.md) : règles pour les agents IA, source unique ; [`CLAUDE.md`](CLAUDE.md) l'importe.

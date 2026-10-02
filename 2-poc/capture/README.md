@@ -1,6 +1,6 @@
 # Capture du contexte chargé
 
-Montre ce que chaque CLI envoie réellement au modèle, sans clé ni appel payant : un faux serveur local ([`mock.py`](mock.py)) enregistre les requêtes et répond « OK ». Sert à l'expérience E3 ([protocole](../protocole.md)) et à valider les adaptateurs du [gabarit](../gabarit/).
+Montre ce que chaque CLI envoie réellement au modèle, sans clé ni appel payant : un faux serveur local ([`mock.py`](mock.py)) enregistre les requêtes et répond « OK ». Sert à l'expérience E3 ([protocole](../protocol.md)) et à valider les adaptateurs du [gabarit](../template/).
 
 ## Utilisation
 

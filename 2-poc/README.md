@@ -1,13 +1,13 @@
 # POC
 
-État au 2026-09-24 : conçu, pas encore exécuté. Il attend le choix des modèles, des plateformes et du budget ([protocole](protocole.md#à-décider-avant-de-lancer)).
+État au 2026-09-24 : conçu, pas encore exécuté. Il attend le choix des modèles, des plateformes et du budget ([protocole](protocol.md#à-décider-avant-de-lancer)).
 
 | Fichier | Contenu |
 |---|---|
-| [`modele-v0.md`](modele-v0.md) | Spécification du modèle : principes, trois couches, adaptateurs, routage de départ |
-| [`gabarit/`](gabarit/) | Le modèle prêt à l'emploi : `projet/`, skills (`.agents/skills/`), `outils/projet.py`, `AGENTS.md` |
-| [`registre-hypotheses.md`](registre-hypotheses.md) | L'hypothèse derrière chaque composant et son résultat d'ablation |
-| [`protocole.md`](protocole.md) | Conditions, expériences E1 à E7, mesures, procédure |
+| [`modele-v0.md`](model-v0.md) | Spécification du modèle : principes, trois couches, adaptateurs, routage de départ |
+| [`gabarit/`](template/) | Le modèle prêt à l'emploi : `projet/`, skills (`.agents/skills/`), `outils/projet.py`, `AGENTS.md` |
+| [`registre-hypotheses.md`](hypothesis-register.md) | L'hypothèse derrière chaque composant et son résultat d'ablation |
+| [`protocole.md`](protocol.md) | Conditions, expériences E1 à E7, mesures, procédure |
 | [`scenario/`](scenario/) | Projet fictif : 12 entrées, 7 contradictions, 3 points de contrôle, vérité terrain |
 | [`capture/`](capture/) | Banc qui enregistre ce que chaque CLI envoie au modèle (E3) |
 
