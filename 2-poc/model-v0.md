@@ -43,7 +43,7 @@ A versioned `project/` folder, in the main repository or in a dedicated reposito
   topic: payment
   status: validated        # proposed | validated | contested | superseded | abandoned
   valid_from: 2026-10-02
-  source: sources/2026-10-02-minutes-steering-committee-2.md#arbitrations
+  source: sources/2026-10-02-minutes-steering-committee-2.md#arbitrations-validated-by-the-client
   author: C. Roux (client, e-commerce director)
   authority: 2             # rank in the project hierarchy
   supersedes: [A-012]

@@ -1,8 +1,8 @@
 # Verification A8 — Base and specialization, and tool catalog (2026-09-24)
 
-*Review, in primary sources, of the claims in [a8-base-and-specialization.md](../../a8-base-and-specialization.md) and [tools.md](../../tools.md) (research notes: [tools-ecosystem](../2026-09-23/tools-ecosystem.md)). Open network: repositories read in clones made on 2026-09-24 (github.com web, issues and API remain inaccessible), npm and PyPI registries (versions, dates, licenses, package contents), official docs, arXiv and OpenReview; openai.com read via r.jina.ai.*
+*Review, in the primary sources, of the claims in [a8-base-and-specialization.md](../../a8-base-and-specialization.md) and [tools.md](../../tools.md) (research notes: [tools-ecosystem](../2026-09-23/tools-ecosystem.md)). Open network: repositories read in clones made on 2026-09-24 (github.com web, issues and API remain inaccessible), npm and PyPI registries (versions, dates, licenses, package contents), official docs, arXiv and OpenReview; openai.com read via r.jina.ai.*
 
-**Summary: 108 claims verified — 72 confirmed, 11 corrected, 20 qualified, 0 refuted, 5 unverifiable**, plus 2 additions. Main corrections: Gloaguen figures (v2), BMAD on 48 platforms, Spec Kit lightweight paths, Agent OS profiles, cross-project capitalization, Claude Agent SDK license, Aider, Graphiti, rulesync.
+**Summary: 108 claims checked — 72 confirmed, 11 corrected, 20 qualified, 0 refuted, 5 unverifiable**, plus 2 additions. Main corrections: Gloaguen figures (v2), BMAD on 48 platforms, Spec Kit lightweight paths, Agent OS profiles, cross-project capitalization, Claude Agent SDK license, Aider, Graphiti, rulesync.
 
 ## A8
 
@@ -12,14 +12,14 @@
 | bmad (C1, taxonomy) | [modules](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/fr/reference/modules.md); `skills/bmad-prd/customize.toml` | qualified | Game Dev Studio: "more than 21 types of games", in a single domain. The PRD adapts "to the product, project type, and domain", with no list of types. |
 | claudecode-memory (C1, hierarchical instructions) | [memory](https://code.claude.com/docs/en/memory) | confirmed | `CLAUDE.md` files per directory, loaded at launch or on demand; `AGENTS.md` read. |
 | speckit (C1, constitution, governance presets) | [repository](https://github.com/github/spec-kit): `presets/catalog.json`, `presets/catalog.community.json` | qualified | `constitution.md` confirmed. Official presets: 2 (Lean Workflow, Constitution Template Sync). The governance presets cited (Secure Development Assurance, OpenUP, Autonomous Run) are among the 39 community presets. |
-| speckit (C1–C2, role-based bundles) | `README.md`, `bundles/catalog*.json` | confirmed | "Extensions add capabilities, presets adapt existing behavior, workflows automate steps, and bundles package a role-based setup. Use project-local overrides…". Bundles: 2 official (Guided Bug Fix, Idea Assessment Pipeline), 2 community. Version 1.0.11 (2026-09-24). |
+| speckit (C1–C2, per-role bundles) | `README.md`, `bundles/catalog*.json` | confirmed | "Extensions add capabilities, presets adapt existing behavior, workflows automate steps, and bundles package a role-based setup. Use project-local overrides…". Bundles: 2 official (Guided Bug Fix, Idea Assessment Pipeline), 2 community. Version 1.0.11 (2026-09-24). |
 | bmad (C1–C2, modules) | [modules](https://github.com/bmad-code-org/BMAD-METHOD/blob/main/docs/fr/reference/modules.md); `CHANGELOG.md` | confirmed | Builder, Creative Intelligence Suite, Game Dev Studio, Test Architect; bmad-loop (v6.10, 2026-07-03). |
 | agent-os (C1–C2, stack profiles) | [Profiles doc](https://buildermethods.com/agent-os/profiles); `CHANGELOG.md` | qualified | A profile = Markdown standards files, with inheritance ("child profiles override specific standards") and `sync-to-profile.sh` (project → profile). Patterns: "By tech stack", "By client", "By context". v3.0 of 2026-01-20. |
 | bmad (C1–C2, personas) | `skills/bmad-agent-architect/customize.toml` | confirmed | "Winston… is the hardcoded identity of this agent. Customize the persona and menu below to shape behavior without changing who the agent is." |
 | claudecode-plugins (C1, skills) | [plugins](https://code.claude.com/docs/en/plugins) | confirmed | Skills, agents, hooks, MCP, LSP in a versioned plugin. |
 | archon (C1–C2) | [repository](https://github.com/coleam00/Archon): `README.md` | confirmed | "Same-named workflow files in your repo override bundled defaults." `.archon/workflows/<pack>/<workflow>/`; 19 default workflows; MIT; 0.10.1. |
 | bmad (C1, ceremony) | `CHANGELOG.md` | confirmed | See C5. |
-| omo (C1, role-based routing) | [repository](https://github.com/code-yeongyu/oh-my-openagent): `README.md` | confirmed | Categories `visual-engineering`, `deep`, `quick`, `ultrabrain`, each tied to a model. BMAD v6.11: `implementation_handoff` sends the implementation to another model or CLI. |
+| omo (C1, per-role routing) | [repository](https://github.com/code-yeongyu/oh-my-openagent): `README.md` | confirmed | Categories `visual-engineering`, `deep`, `quick`, `ultrabrain`, each tied to a model. BMAD v6.11: `implementation_handoff` sends the implementation to another model or CLI. |
 | beads, ralph, compound-engineering (C1, memory) | READMEs | confirmed | `bd ready` / `--claim`; `progress.txt`; `docs/solutions/`. |
 | compound-engineering, superpowers (C1, multi-harness) | READMEs | confirmed | Compound Engineering: "runs on 14 agent hosts", 36 skills. |
 | claudecode-plugins (C2, `claude plugin eval`) | [plugin-evals](https://code.claude.com/docs/en/plugin-evals); [plugins-reference](https://code.claude.com/docs/en/plugins-reference); [whats-new](https://code.claude.com/docs/en/whats-new) | confirmed | Week 37 (2026-09-07 to 11, v2.1.263–269); requires v2.1.269. By default, 3 trials per case with the plugin and 3 without; Δ = with − without. |
@@ -48,7 +48,7 @@
 | (C8, agency specifics) | Profiles doc; `presets/catalog.community.json` | qualified | Agent OS suggests per-client profiles ("client-acme"); Spec Kit community presets "Fiction Book Writing", "Screenwriting", "Game Narrative Writing". Nothing on confidentiality. |
 | gsd (C8) | [former repository](https://github.com/gsd-build/get-shit-done); [gsd-core](https://github.com/open-gsd/gsd-core); npm `get-shit-done-cc`, `@opengsd/gsd-core` | confirmed | Original README: "GSD Has Moved… continues as GSD Core" (last commit 2026-05-31). `get-shit-done-cc` deprecated (1.42.3, 2026-05-16); `@opengsd/gsd-core` created on 2026-05-30, 1.14.0 on 2026-09-14; history carried over from 2025-12-15. MIT. |
 | roocode-shutdown (C8; key proposed by A3) | [repository](https://github.com/RooCodeInc/Roo-Code): `README.md` | confirmed | "The Roo Code Extension was shut down on May 15th" (2026); points to Zoo Code and Cline. Apache-2.0. |
-| bloop-2026-shutdown (C8) | [Goodbye bloop](https://www.vibekanban.com/blog/shutdown); [repository](https://github.com/BloopAI/vibe-kanban) | qualified | 2026-04-10: closure of the vendor; "The Vibe Kanban project will live on, open source and community maintained"; remote services removed after 30 days. npm 0.1.44 (2026-04-24); commits up to 2026-09-19. Apache-2.0. |
+| bloop-2026-shutdown (C8) | [Goodbye bloop](https://www.vibekanban.com/blog/shutdown); [repository](https://github.com/BloopAI/vibe-kanban) | qualified | 2026-04-10: vendor shut down; "The Vibe Kanban project will live on, open source and community maintained"; remote services removed after 30 days. npm 0.1.44 (2026-04-24); commits up to 2026-09-19. Apache-2.0. |
 
 ## Tools
 
@@ -86,7 +86,7 @@
 | Agent teams | [agent-teams](https://code.claude.com/docs/en/agent-teams) | confirmed | "experimental and disabled by default"; "Token costs scale linearly". |
 | container-use | [repository](https://github.com/dagger/container-use) | confirmed | Apache-2.0; "stability-experimental"; one container and one branch per agent, MCP server. Last commit 2026-08-12. |
 | Omnigent, qm | [omnigent](https://github.com/omnigent-ai/omnigent); [qm](https://github.com/yc-software/qm) | confirmed | Omnigent: Apache-2.0, "alpha", first commit 2026-06-13. qm: MIT, first commit 2026-07-29 ("Fresh repo history"). |
-| Vibe Kanban | see C8 | qualified | Vendor closed; community maintenance. |
+| Vibe Kanban | see C8 | qualified | Vendor shut down; community maintenance. |
 | Pydantic AI | [PyPI pydantic-ai-slim 2.49.0](https://pypi.org/pypi/pydantic-ai-slim/json) (wheel) | confirmed | MIT; `TypeSafeProvider` "serves the Jev models", extra `typesafe`. |
 | Claude Agent SDK | [PyPI claude-agent-sdk](https://pypi.org/pypi/claude-agent-sdk/json); npm `@anthropic-ai/claude-agent-sdk` (`LICENSE.md`) | corrected | Python: MIT classifier, but "Use of this SDK is governed by Anthropic's Commercial Terms of Service". TypeScript: "© Anthropic PBC. All rights reserved". |
 | OpenAI Agents SDK | [models](https://openai.github.io/openai-agents-python/models/) | confirmed | "Any-LLM and LiteLLM as best-effort, beta adapter integrations". 0.22.3, MIT. |
@@ -94,7 +94,7 @@
 | DSPy, GEPA | PyPI | confirmed | MIT; DSPy 3.3.1 (3.4.0b1 on 2026-09-11); GEPA 0.1.4. |
 | LiteLLM | PyPI (wheel license) | qualified | MIT, except the `enterprise/` folder. |
 | Graphiti (license, principle) | `LICENSE`; `graphiti_core/utils/maintenance/edge_operations.py` | confirmed | Apache-2.0; invalidation via `invalid_at` and `expired_at`. |
-| Graphiti (old-data import) | `mcp_server/src/graphiti_mcp_server.py` | corrected | Outdated: `add_memory` accepts `reference_time`; `delete_episode` calls `remove_episode`, which "cascades cleanup… unlike EpisodicNode.delete which would orphan them". graphiti-core 0.30.2. |
+| Graphiti (retroactive import) | `mcp_server/src/graphiti_mcp_server.py` | corrected | Outdated: `add_memory` accepts `reference_time`; `delete_episode` calls `remove_episode`, which "cascades cleanup… unlike EpisodicNode.delete which would orphan them". graphiti-core 0.30.2. |
 | Basic Memory | `LICENSE`; `README.md` | confirmed | AGPL-3.0; local Markdown, MCP; paid cloud offering in addition. |
 | Letta Code | npm `@letta-ai/letta-code` | confirmed | Apache-2.0; MemFS: "All context… is tracked via git". |
 | mem0, Cognee | PyPI | confirmed | Apache-2.0. |
