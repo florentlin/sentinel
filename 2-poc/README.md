@@ -1,6 +1,6 @@
 # POC
 
-Status as of 2026-10-02: designed, not yet run. It awaits API access and a budget ([protocol](protocol.md#to-decide-before-launching)).
+Status as of 2026-10-02: designed, not yet run. Platforms chosen (Claude Code and Codex on subscriptions, OpenCode with DeepSeek); it awaits the run setup ([protocol](protocol.md#to-decide-before-launching)).
 
 | File | Contents |
 |---|---|

@@ -31,10 +31,24 @@ Details and experiment plan in the [POC protocol](../2-poc/protocol.md). Foundat
 - **Grading**: deterministic graders first. An LLM judge can supplement them, calibrated against human ratings and with an "unknown" option. A share of the cases is checked by hand.
 - **Replay**: the suite is replayed with each new model or major tool version.
 
+## Measuring a system around a model
+
+The answer to RQ7. A system is everything around the model that the team controls: harness, instructions, skills, tools, project state, workflow, decision points. Its quality is its effect on outcomes with the model fixed, against a reference system. That effect depends on the model and on task difficulty ([A1](../1-state-of-the-art/a1-coordination.md), [A7](../1-state-of-the-art/a7-evaluation.md) finding 7), so it is reported as a profile, not as a single score.
+
+1. **Reference.** The same harness, bare, with a one-line `AGENTS.md` (condition B0 of the protocol).
+2. **Tasks.** Three strata: public tasks with difficulty labels (Terminal-Bench, SWE-bench Verified); project work with evolving information (the scenarios); real agency tickets.
+3. **Models.** At least two of different capability, such as a low-cost open model and a frontier model; the same model on several harnesses when possible.
+4. **Runs.** System and reference on the same tasks, at least 3 trials each; paired differences, with confidence intervals clustered by task.
+5. **Lift profile.** Per model and per stratum: difference in success (first trial, all trials), cost per successful task, time, human interventions and information errors; plus the fixed context overhead measured by the [capture bench](../2-poc/capture/).
+6. **Attribution.** Removing one component at a time shows which components carry the lift.
+7. **Durability.** Replayed with each new model; a component whose lift falls to zero or below is removed (H5).
+
+The procedure applies to any system: model v0, an overlay such as OmO or BMAD, a client's setup.
+
 ## Principles
 
 - The field changes monthly: every finding is dated; the state of the art is reviewed at each major release.
 - Each component of the model is a hypothesis, recorded in a register (hypothesis, date, model, ablation result) and reassessed.
 - No real client data enters the repo; the reference scenario is fictional.
 - The repo is its own first testbed: its conventions apply the hypotheses under study.
-- The method serves the agency's projects (RQ7); it does not aim to be a general benchmark.
+- The method is general (any system around any model); the first tasks come from the agency's projects.

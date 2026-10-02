@@ -5,7 +5,7 @@ Each component of [model v0](model-v0.md) rests on a hypothesis. A **crutch** co
 | Component | Hypothesis | Nature | Experiment | Result |
 |---|---|---|---|---|
 | `assertions.yaml` + supersession rule | Without filtering by date and authority, the agent picks up outdated or low-authority information | Environment | E2 | Not measured (2026-09-23) |
-| Role views (`project.py view`) | The role's view is enough and costs less than the raw documents | Environment | E1, E2 | Not measured |
+| Role views (`project.py view`) | The role's view is enough, costs less than the raw documents and stays bounded as the project grows (`check` warns above 32,000 characters) | Environment | E1, E2 | Not measured |
 | `log.md` | Reading the changes since one's last session is enough to know what the others are doing | Environment | E1 | Not measured |
 | `questions.yaml` + human arbitration | The agent must not settle an authority conflict | Governance | E2 | Not measured |
 | Skill `integrate-source` | Without a procedure, the agent does not distinguish the types of conflict | Crutch | E2, E5 | Not measured |
@@ -17,6 +17,6 @@ Each component of [model v0](model-v0.md) rests on a hypothesis. A **crutch** co
 | Minimal `AGENTS.md` | Conventions that cannot be inferred must be written down; the rest hurts | Environment | E3, E5 | Not measured |
 | Adapters: `.claude/skills` link, `CLAUDE.md` = `@AGENTS.md` | Without them, a tool does not load the entire base | Environment | E3 | Loading verified on 2026-09-24 ([capture](capture/README.md)): the link is required by Claude Code; `CLAUDE.md` is optional since v2.1.281. 2026-10-02: the same link serves a workstation-level `~/.agents/skills/`; Codex lists a skill twice if it is also in the project. Effect on tasks not measured |
 | Routing: decision model for classifying | A lightweight classifier is enough for clear-cut cases | Economics | E4 | Not measured |
-| Decision model at hook points (task start, question to the user, permission) | At extreme confidence it decides as the human would; otherwise it hands over | Economics | E4 | Not measured |
+| Decision model at fixed points (task start, failed check, question to the user, permission) | At extreme confidence it decides as the human would; otherwise it hands over. After a failed check, choosing between a retry and the user beats retrying by default | Economics | E4 | Not measured |
 | Pre-task skill selection and search (H8) | Curated, task-specific skills chosen before the task improve quality; generic ones do not | Environment | E8 | Not measured |
 | Reader / actor separation | Breaks the trifecta at low efficiency cost | Security | E7 | Not measured |

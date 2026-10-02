@@ -2,7 +2,7 @@
 
 > **RQ4** — Which levers reduce tokens, cost and time at equal quality?
 >
-> Reviewed: 2026-09-24 · Notes: [a4-a5](notes/2026-09-23/a4-a5-tokens-models-routing.md), [a2a §Q2](notes/2026-09-23/a2a-context-memory.md), [verification](notes/2026-09-24/check-a4-a5-economics-models.md)
+> Reviewed: 2026-10-02 · Notes: [a4-a5](notes/2026-09-23/a4-a5-tokens-models-routing.md), [a2a §Q2](notes/2026-09-23/a2a-context-memory.md), [verification](notes/2026-09-24/check-a4-a5-economics-models.md)
 
 Almost all quantified measurements come from vendors, on their own products (level C). The few independent data points are flagged.
 
@@ -31,6 +31,9 @@ Almost all quantified measurements come from vendors, on their own products (lev
 6. **Output form matters.** A 5-section memo costs 2.8 times more than a one-line answer, at equal accuracy. [anthropic-cost-doc — C]
 7. **Multi-agent is not a cost-saving lever.** It consumes about 15 times more tokens than a chat. A coordinator with cheaper workers was cost-effective only on work exceeding a context window (−47 to −55% cost, but −10 to −12 points) and on the cost tail of routine tasks. Elsewhere, the same model alone, at lower effort, cost less. Recent Claude models delegate too much; GPT-6 Astra not enough, according to OpenAI. [anthropic-2025-multiagent, anthropic-cost-doc, anthropic-prompting-doc, openai-gpt6-guide — C]
 8. **Batch processing: −50%** at Anthropic and OpenAI, for tasks that can wait up to 24 h. [anthropic-pricing, openai-pricing — C]
+
+9. **Subscriptions can drive scripted runs, within plan limits.** Claude Code accepts a long-lived subscription token for scripts and CI; Codex accepts account credentials on trusted runners, API keys remaining its default for automation. Both report tokens in their JSON output (Claude Code adds an estimated cost, not a bill). Anthropic states that its advertised plan limits assume ordinary, individual usage. [claudecode-headless, claudecode-legal, codex-noninteractive — C]
+10. **Open models cost about 10 to 30 times less per token.** DeepSeek V4.1 Flash: $0.15 to $0.30 per million input tokens without cache, $0.003 to $0.006 with, $0.60 to $1.20 per million output tokens, off-peak hours at half price (2026-10-02); against $4 and $20 for Opus 5.5 ([A5](a5-model-adaptation.md)). [deepseek-docs, anthropic-pricing — C, vendor prices]
 
 ## Order of application
 

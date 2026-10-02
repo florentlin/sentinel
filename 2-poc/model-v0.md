@@ -35,6 +35,20 @@ A versioned `project/` folder, in the main repository or in a dedicated reposito
 
 `roles.md` serves as a "who knows what" directory (transactive memory). `log.md` lets each role read what has changed since its last session.
 
+### Reading and growth
+
+The files keep the whole history; agents never read them whole. They read views, which stay bounded as the project grows.
+
+| File | Grows | What an agent reads | Bounded by |
+|---|---|---|---|
+| `state.md` | No: current items only | The whole file | Roles × current items |
+| `log.md` | Yes, append-only; monthly archives `log-YYYY-MM.md` | `log --since` its last session | Activity since that session |
+| `assertions.yaml` | Yes: superseded assertions stay | `view --role`, or `--topic`: active assertions only | Live facts of the role; `check` warns above 32,000 characters (about 8,000 tokens) |
+| `questions.yaml` | Yes | Open questions, in the view | Open conflicts |
+| `decisions/`, `sources/` | Yes, one file per item | One file, from an identifier cited in an assertion | One item |
+
+The full history serves dated views (`view --date`), audit ("who decided, when") and targeted search by identifier or topic; git keeps every version. At J3, the scenario's largest role view is 2,562 characters for 47 assertions.
+
 ### Assertion
 
 ```yaml
@@ -101,7 +115,7 @@ Thin and disposable: each one is justified by a measurement.
 | Protocols | `.agents/skills/`; skills shared across projects in `~/.agents/skills/` | `.claude/skills` link → `../.agents/skills`, which works without being documented; same at user level ([capture](capture/README.md)) | Native | Native (also reads `.claude/skills/`) | Loaded by the client application |
 | Views, checks | `tools/project.py` | Shell | Shell | Shell | Direct call |
 | Model and effort | Table below | Settings, subagents | `.codex/config.toml` (trusted project), `.codex/agents/*.toml` | Per-agent configuration | API parameters |
-| Decision points (H4) | A decision service exposed as an MCP tool ([A5](../1-state-of-the-art/a5-model-adaptation.md)) | `mcp_tool` hooks: UserPromptSubmit (task start), PreToolUse on AskUserQuestion (answer), PermissionRequest | `mcp_tool` hooks: UserPromptSubmit, PermissionRequest; the agent's questions cannot be answered by a hook | Plugin: `chat.message`; `permission.asked` and `question.asked` answered through the HTTP API | In the client's loop |
+| Decision points (H4) | A decision service exposed as an MCP tool ([A5](../1-state-of-the-art/a5-model-adaptation.md)); after a failed check, the launcher calls it between sessions | `mcp_tool` hooks: UserPromptSubmit (task start), PreToolUse on AskUserQuestion (answer), PermissionRequest | `mcp_tool` hooks: UserPromptSubmit, PermissionRequest; the agent's questions cannot be answered by a hook | Plugin: `chat.message`; `permission.asked` and `question.asked` answered through the HTTP API | In the client's loop |
 | Security | Container, egress proxy, central policy | Managed settings; sandbox to enable (disabled by default) | `requirements.toml`, sandbox | Permissions; container required (no sandbox) | Gateway |
 
 ### Initial routing
@@ -114,7 +128,7 @@ Values to measure, not recommendations.
 | Start of a task: initial effort, skills to load, search for existing skills first (H8) | Decision model at the task-start hook; escalation if unsure | — | Typed decision, every task |
 | Question to the user, permission request | Decision model at the matching hook, only at extreme confidence; otherwise the human | — | Fewer interruptions without settling conflicts |
 | Extract the assertions from a source | Intermediate model | Low to medium | Reading, little reasoning |
-| Role tasks: plan, tests, state | Standard model | Default, escalation on verifiable failure | — |
+| Role tasks: plan, tests, state | Standard model | Default; after a failed check, the decision model chooses: retry at higher effort, or stop and report to the user | — |
 | Review | Another model family if possible | Medium | Diversity of errors |
 | Arbitration | Human | — | Responsibility |
 

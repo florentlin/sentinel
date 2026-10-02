@@ -28,6 +28,8 @@ STATUSES = {"proposed", "validated", "contested", "superseded", "abandoned"}
 ACTIVE = {"proposed", "validated", "contested"}
 FIELDS = ("id", "statement", "topic", "status", "valid_from", "source", "author", "authority")
 COVERS = re.compile(r"Covers\s*:\s*((?:A-\d+[\s,]*)+)")
+# Above this size, a role view should be split by topic (about 8,000 tokens).
+VIEW_BUDGET_CHARS = 32_000
 LOG_LINE = re.compile(r"^- (\d{4}-\d{2}-\d{2})\b")
 
 
@@ -61,41 +63,46 @@ def open_at(question, day=None):
     return not question.get("closed_on") or date(question["closed_on"]) > day
 
 
-def view(args):
-    assertions = load("assertions.yaml")
-    day = date(args.date) if args.date else None
+def render_view(assertions, questions, role=None, topic=None, day=None):
     chosen = [
         a for a in active_at(assertions, day)
-        if (not args.role or not a.get("roles") or args.role in a["roles"])
-        and (not args.topic or a.get("topic") == args.topic)
+        if (not role or not a.get("roles") or role in a["roles"])
+        and (not topic or a.get("topic") == topic)
     ]
-    title = f"View {args.role or 'all roles'}" + (f" on {day}" if day else "")
-    print(f"# {title}\n")
-    for topic in sorted({a["topic"] for a in chosen}):
-        print(f"## {topic}")
-        for a in sorted((a for a in chosen if a["topic"] == topic), key=lambda a: a["id"]):
+    title = f"View {role or 'all roles'}" + (f" on {day}" if day else "")
+    out = [f"# {title}", ""]
+    for name in sorted({a["topic"] for a in chosen}):
+        out.append(f"## {name}")
+        for a in sorted((a for a in chosen if a["topic"] == name), key=lambda a: a["id"]):
             mark = {"proposed": " (proposed)", "contested": " (CONTESTED)"}.get(a["status"], "")
-            print(f"- [{a['id']}] {a['statement']}{mark} — authority {a['authority']}, since {a['valid_from']}")
-        print()
-    questions = [
-        q for q in load("questions.yaml")
+            out.append(f"- [{a['id']}] {a['statement']}{mark} — authority {a['authority']}, since {a['valid_from']}")
+        out.append("")
+    opened = [
+        q for q in questions
         if open_at(q, day)
-        and (not args.role or not q.get("roles") or args.role in q["roles"])
-        and (not args.topic or q.get("topic") == args.topic)
+        and (not role or not q.get("roles") or role in q["roles"])
+        and (not topic or q.get("topic") == topic)
     ]
-    if questions:
-        print("## Open questions")
-        for q in questions:
-            print(f"- [{q['id']}] {q['title']} ({', '.join(q.get('assertions') or [])})")
+    if opened:
+        out.append("## Open questions")
+        for q in opened:
+            out.append(f"- [{q['id']}] {q['title']} ({', '.join(q.get('assertions') or [])})")
+    return "\n".join(out)
+
+
+def view(args):
+    day = date(args.date) if args.date else None
+    print(render_view(load("assertions.yaml"), load("questions.yaml"), args.role, args.topic, day))
 
 
 def log(args):
+    """Entries since a date, from log.md and the monthly archives log-YYYY-MM.md."""
     since = date(args.since)
-    path = PROJECT / "log.md"
-    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
-        m = LOG_LINE.match(line)
-        if m and date(m.group(1)) >= since:
-            print(line)
+    for path in sorted(PROJECT.glob("log*.md")):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = LOG_LINE.match(line)
+            if m and date(m.group(1)) >= since:
+                print(line)
 
 
 def check(_args):
@@ -151,6 +158,13 @@ def check(_args):
                 errors.append(f"{q.get('id')} cites {r}, which does not exist")
         if q.get("status") == "closed" and not q.get("decision"):
             warnings.append(f"{q.get('id')} closed without a linked decision")
+
+    # Growth: agents read views, so a view must stay small enough to read whole.
+    questions = load("questions.yaml")
+    for role in sorted({r for a in by_id.values() for r in a.get("roles") or []}):
+        size = len(render_view(assertions, questions, role))
+        if size > VIEW_BUDGET_CHARS:
+            warnings.append(f"view of role {role}: {size} characters, over {VIEW_BUDGET_CHARS}; read it by topic (--topic)")
 
     for line in errors:
         print(f"ERROR    {line}")

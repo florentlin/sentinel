@@ -2,13 +2,15 @@
 
 Delete once the review is done; decisions go to `decisions/`.
 
-## Recorded from the review of 2026-10-02
+## Recorded from the reviews of 2026-10-02
 
-- **English everywhere**, AI rules included ([0004](decisions/0004-english-everywhere.md)). The repo was translated on 2026-10-02, paths included.
-- **Data protection** (providers, accounts, EU residency): decided by the project owner. No blocker for the POC, which uses fictional data.
-- **Approved as written:** H2, H6, H7. H1: agent split and measure approved; the coordination mechanism was explained.
-- **Second scenario:** drawn from real agency material and written by someone other than the model's author.
-- **Framing v1.2** drafts the requested changes, to be confirmed ([problem statement](0-framing/problem-statement.md)): RQ7 scoped to this project; H4 names when the decision model is called; H5 relies on an existing benchmark; H8 tests a pre-task search for existing skills.
+- **English everywhere**, AI rules included ([0004](decisions/0004-english-everywhere.md)).
+- **Hypotheses** ([problem statement](0-framing/problem-statement.md), v1.3): H1, H2, H3, H5, H6 and H7 approved. H4 changed: after a failed check, the decision model chooses between a retry at higher effort and stopping to report to the user; each harness gets the decision points it supports, nothing more. H8 added (pre-task skill selection).
+- **H1, file growth**: agents read bounded views, never whole files; rules and a size check in [model v0](2-poc/model-v0.md#reading-and-growth).
+- **RQ7** asks how to measure the system built around a model, separately from the model. The [methodology](0-framing/methodology.md#measuring-a-system-around-a-model) now answers it in general: a lift profile against a bare reference, per model and per task difficulty.
+- **Scenario**: kept for now; alternatives may come from models of other families or from adapted client problems ([0003](decisions/0003-fictional-scenario-and-preregistration.md)).
+- **Platforms**: Claude Code and Codex on the owner's subscriptions; OpenCode with DeepSeek, the only paid part ([protocol](2-poc/protocol.md#to-decide-before-launching)).
+- **Data protection**: decided by the project owner; no blocker while the data is fictional.
 
 ## Next: contents to check
 
@@ -20,11 +22,11 @@ Delete once the review is done; decisions go to `decisions/`.
 
 ## Still to decide
 
-1. Framing v1.2 and model v0 ([0002](decisions/0002-layered-file-based-model.md), proposed).
-2. Scenario validity protocol ([0005](decisions/0005-scenario-validity.md), proposed), and what it needs: an anonymized real project history for the second scenario, 3 to 5 practitioners for the realism panel, 2 for the blind re-solve.
-3. First batch: E2 with its controls and external probes, with or without the OmO pilot (E5).
-4. API keys and a spending cap ([protocol](2-poc/protocol.md#to-decide-before-launching)).
-5. Publishing: a documentation site built with [Docusaurus](https://github.com/facebook/docusaurus) (owner's suggestion, 2026-10-02) for users, later for clients. When, and public or private?
+1. Model v0 ([0002](decisions/0002-layered-file-based-model.md), proposed).
+2. Scenario validity protocol ([0005](decisions/0005-scenario-validity.md), proposed).
+3. First batch: E2 with its controls, with or without the OmO pilot (E5).
+4. Run setup: where runs execute (your machine or this environment), which models and effort within the plans, a cap on the DeepSeek account.
+5. Publishing: a documentation site built with [Docusaurus](https://github.com/facebook/docusaurus) for users, later for clients. When, and public or private?
 
 ## Caveats
 

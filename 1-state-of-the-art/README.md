@@ -42,7 +42,7 @@ For each of these points, no public study was found, either during research or d
 
 ## Limitations
 
-- **Vendor weight.** Of the 273 sources in the [registry](sources.md) (2026-10-02), 37 are peer-reviewed (A), 48 are preprints, benchmarks or data (B), 140 come from vendors or other official sources (C) and 48 from the community or the press (D). Verification mostly added vendor documentation, to date technical facts.
+- **Vendor weight.** Of the 276 sources in the [registry](sources.md) (2026-10-02), 37 are peer-reviewed (A), 48 are preprints, benchmarks or data (B), 143 come from vendors or other official sources (C) and 48 from the community or the press (D). Verification mostly added vendor documentation, to date technical facts.
 - **Verification of 2026-09-24.** Open network, 501 claims re-read in their primary source: 328 confirmed, 59 corrected, 95 qualified, 2 refuted, 17 unverifiable. Corrections are integrated into the syntheses; detail is in the verification notes.
 - **Access.** GitHub issues and discussions remained out of reach of the environment: findings that rest only on them are flagged. openai.com, protected against bots, was read through a reader service.
 - **Recency.** The September 2026 models (Opus 5.5, GPT-6 Sol and Luna) were released on 2026-09-22. Only Artificial Analysis's composite index compares them; SWE-bench, METR and HAL say nothing about them ([A5](a5-model-adaptation.md)).

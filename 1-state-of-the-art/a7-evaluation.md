@@ -1,6 +1,6 @@
 # A7 — Evaluation
 
-> **RQ7** — How to measure "working efficiently" on the agency's projects?
+> **RQ7** — How to measure the quality of the system built around a model (harness, instructions, skills, tools, workflow), separately from the model?
 >
 > Reviewed: 2026-10-02 · Notes: [a6-a7 §5](notes/2026-09-23/a6-a7-durability-evaluation.md), [tools §6](notes/2026-09-23/tools-ecosystem.md), [verification](notes/2026-09-24/check-a6-a7-durability-evaluation.md), [benchmarks, 2026-10-02](notes/2026-10-02/benchmarks-and-skill-reuse.md)
 

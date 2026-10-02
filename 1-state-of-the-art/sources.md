@@ -88,8 +88,9 @@ Source registry: sources cited in the syntheses. Evidence levels: see the [metho
 | claudecode-datausage | Anthropic — [Claude Code: data usage](https://code.claude.com/docs/en/data-usage) | 2026-09 | Doc | C |
 | claudecode-features | Anthropic — [Claude Code: feature availability](https://code.claude.com/docs/en/feature-availability) | 2026-09 | Doc | C |
 | claudecode-gateway | Anthropic — [Claude Code: LLM gateway](https://code.claude.com/docs/en/llm-gateway) | 2026-09 | Doc | C |
+| claudecode-headless | Anthropic — Claude Code: [Run programmatically (headless)](https://code.claude.com/docs/en/headless); [Authentication](https://code.claude.com/docs/en/authentication) | 2026-10 (v2.1.287) | Doc | C |
 | claudecode-hooks | Anthropic — [Claude Code: hooks reference](https://code.claude.com/docs/en/hooks); [Automate actions with hooks](https://code.claude.com/docs/en/hooks-guide) | 2026-09 and 2026-10 (v2.1.287) | Doc | C |
-| claudecode-legal | Anthropic — [Claude Code: legal and compliance](https://code.claude.com/docs/en/legal-and-compliance) | 2026-09 | Doc | C |
+| claudecode-legal | Anthropic — [Claude Code: legal and compliance](https://code.claude.com/docs/en/legal-and-compliance) | 2026-09 and 2026-10 | Doc | C |
 | claudecode-memory | Anthropic — [Claude Code: how Claude remembers your project](https://code.claude.com/docs/en/memory) | 2026-09 | Doc | C |
 | claudecode-otel | Anthropic — [Claude Code: monitoring usage](https://code.claude.com/docs/en/monitoring-usage) | 2026-09 | Doc | C |
 | claudecode-permissions | Anthropic — [Claude Code: permission modes](https://code.claude.com/docs/en/permission-modes) | 2026-09 | Doc | C |
@@ -104,6 +105,7 @@ Source registry: sources cited in the syntheses. Evidence levels: see the [metho
 | codex-config | OpenAI — [Codex: configuration schema](https://github.com/openai/codex/blob/main/codex-rs/core/config.schema.json); [Configuration Reference](https://learn.chatgpt.com/docs/config-file/config-reference) | 2026-09 | Source code, doc | C |
 | codex-docs | OpenAI — Codex: [AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [Build skills](https://learn.chatgpt.com/docs/build-skills), [Hooks](https://learn.chatgpt.com/docs/hooks), [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), [Import](https://learn.chatgpt.com/docs/import), [Custom prompts](https://learn.chatgpt.com/docs/custom-prompts) | 2026-09 and 2026-10 | Doc | C |
 | codex-network-proxy | OpenAI — [Codex: network proxy, README](https://github.com/openai/codex/blob/main/codex-rs/network-proxy/README.md) (read in local clone `4021746`) | 2026-09 | Source code | C |
+| codex-noninteractive | OpenAI — Codex: [Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode); [Authentication](https://learn.chatgpt.com/docs/auth) | 2026-10 | Doc | C |
 | codex-security | OpenAI — [Codex: agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security) (redirected from developers.openai.com) | 2026-09 | Doc | C |
 | codex-source | OpenAI — [openai/codex](https://github.com/openai/codex), tag `rust-v0.160.0` (`a956835d`): hooks, `request_user_input`, skill selectors | 2026-10-01 (0.160.0) | Source code | C |
 | codex-subagents | OpenAI — [Codex: Subagents](https://developers.openai.com/codex/subagents); [Config reference](https://learn.chatgpt.com/docs/config-file/config-reference); [@OpenAIDevs announcement](https://x.com/OpenAIDevs/status/2033636701848174967); [openai/codex code](https://github.com/openai/codex) (`codex-rs/config/src/config_toml.rs`) | 2026-03-16 (GA); as of 2026-09-24 | Doc | C |
@@ -120,6 +122,7 @@ Source registry: sources cited in the syntheses. Evidence levels: see the [metho
 | cursor-2026-scaling | W. Lin (Cursor) — [Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) | 2026-01-14 | Vendor blog | C |
 | cursor-2026-spacex | Cursor — [Cursor is now a part of SpaceX](https://cursor.com/blog/joining-spacex) | 2026-08-14 | Vendor blog | C |
 | debenedetti-2025-camel | Debenedetti et al. — [Defeating Prompt Injections by Design (CaMeL)](https://arxiv.org/abs/2503.18813) | 2026 (SaTML); v2 2025-06-24 | Paper | A |
+| deepseek-docs | DeepSeek — [Models & Pricing](https://api-docs.deepseek.com/quick_start/pricing); agent integrations: [Claude Code](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code), [Codex](https://api-docs.deepseek.com/quick_start/agent_integrations/codex), [OpenCode](https://api-docs.deepseek.com/quick_start/agent_integrations/opencode) | 2026-10 | Vendor doc | C |
 | deshpande-2025-memtrack | D. Deshpande et al. (Patronus AI) — [MEMTRACK](https://arxiv.org/abs/2510.01353) | 2025-10-01 (SEA workshop, NeurIPS 2025) | Workshop paper, vendor benchmark | B |
 | dialsummer-2026 | Ramnath et al. — [DIAL-SUMMER: A Structured Evaluation Framework of Hierarchical Errors in Dialogue Summaries](https://arxiv.org/abs/2602.08149) | 2026-02-08 | Preprint | B |
 | docling | IBM, LF AI & Data — [Docling](https://github.com/docling-project/docling) | 2026-09 | Repository | C |
