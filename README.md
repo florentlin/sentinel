@@ -29,6 +29,7 @@ Details, hypotheses and envisioned form: [problem statement](0-framing/problem-s
 | [`2-poc/`](2-poc/) | Model v0, template, hypothesis register, protocol, reference scenario, capture bench |
 | [`3-paper/`](3-paper/) | Writing |
 | [`decisions/`](decisions/) | Structural decisions (ADRs) |
+| [`tools/`](tools/) | Repository checks (`check_repo.py`) |
 
 [`AGENTS.md`](AGENTS.md): rules for AI agents, single source; [`CLAUDE.md`](CLAUDE.md) imports it.
 
@@ -38,5 +39,5 @@ Details, hypotheses and envisioned form: [problem statement](0-framing/problem-s
 |---|---|
 | Framing | v1.3 — 2026-10-02: two owner reviews (RQ7, H4, H5, H8); v1.1 — 2026-09-24 after source verification |
 | State of the art | Verified review — 2026-09-24: 9 axes, 246 sources re-read in their primary version; additions on 2026-10-02 (276 sources) |
-| POC | Designed, not run: model v0, template tested on Claude Code, Codex and OpenCode (project and workstation level), scenario, protocol |
+| POC | Designed, not run: model v0 accepted (2026-10-03), template tested on Claude Code, Codex and OpenCode (project and workstation level), scenario, protocol; next: launcher and E2 pilot |
 | Paper | Not started |

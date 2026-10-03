@@ -1,7 +1,7 @@
 # 0002 — Model v0: three layers on standard files
 
 - Date: 2026-09-23
-- Status: proposed, pending review
+- Status: accepted (owner, 2026-10-03)
 
 ## Context
 
