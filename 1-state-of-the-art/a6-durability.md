@@ -47,7 +47,7 @@
 
 ## Durability grid
 
-To be tested in the POC. It underpins the three layers of [model v0](../2-poc/model-v0.md).
+To be tested in the POC. It underpins the three layers of [model v0](../archive/2-poc/model-v0.md).
 
 | Durability | Components |
 |---|---|

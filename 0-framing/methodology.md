@@ -21,9 +21,9 @@ A finding that rests only on C or D sources is flagged as such. A figure read on
 
 ## Evaluation protocol
 
-Details and experiment plan in the [POC protocol](../2-poc/protocol.md). Foundations: [A7](../1-state-of-the-art/a7-evaluation.md).
+Details and experiment plan in the [POC protocol](../archive/2-poc/protocol.md). Foundations: [A7](../1-state-of-the-art/a7-evaluation.md).
 
-- **Tasks**: fictional reference scenario ([`2-poc/scenario/`](../2-poc/scenario/)) with ground truth, then 20 to 50 tasks drawn from real tickets, anonymized. Subsets of existing public benchmarks add external validity and a difficulty range.
+- **Tasks**: fictional reference scenario ([`2-poc/scenario/`](../archive/2-poc/scenario/)) with ground truth, then 20 to 50 tasks drawn from real tickets, anonymized. Subsets of existing public benchmarks add external validity and a difficulty range.
 - **Held out**: the model is tuned on the first scenario only. The second scenario and the public benchmark subsets serve for evaluation only, against overfitting.
 - **Paired conditions**: only one variable changes at a time; model and effort fixed; ablation of one component at a time.
 - **Trials**: 3 to 5 per task and per condition; first-trial success and stability over k trials; confidence intervals on paired differences. A gap of less than 3 points is treated as noise.
@@ -39,7 +39,7 @@ The answer to RQ7. A system is everything around the model that the team control
 2. **Tasks.** Three strata: public tasks with difficulty labels (Terminal-Bench, SWE-bench Verified); project work with evolving information (the scenarios); real agency tickets.
 3. **Models.** At least two of different capability, such as a low-cost open model and a frontier model; the same model on several harnesses when possible.
 4. **Runs.** System and reference on the same tasks, at least 3 trials each; paired differences, with confidence intervals clustered by task.
-5. **Lift profile.** Per model and per stratum: difference in success (first trial, all trials), cost per successful task, time, human interventions and information errors; plus the fixed context overhead measured by the [capture bench](../2-poc/capture/).
+5. **Lift profile.** Per model and per stratum: difference in success (first trial, all trials), cost per successful task, time, human interventions and information errors; plus the fixed context overhead measured by the [capture bench](../archive/2-poc/capture/).
 6. **Attribution.** Removing one component at a time shows which components carry the lift.
 7. **Durability.** Replayed with each new model; a component whose lift falls to zero or below is removed (H5).
 

@@ -17,7 +17,7 @@ import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOA = os.path.join(ROOT, "1-state-of-the-art")
-SKIP_DIRS = {".git", "node_modules", "sandbox"}
+SKIP_DIRS = {".git", "node_modules", "sandbox", "archive", "reviews"}
 
 
 def slug(heading):

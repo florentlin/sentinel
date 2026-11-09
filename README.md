@@ -4,7 +4,7 @@ How to work efficiently with AI agents on projects.
 
 Academic approach: **state of the art → POC → paper**.
 
-**Review in progress:** see [REVIEW-GUIDE.md](REVIEW-GUIDE.md).
+**Reframing in progress** ([decision 0007](decisions/0007-reframing-and-clean-up.md)): the POC design of 2026-10-03 is archived; the framing is revised before the state of the art is rerun.
 
 ## Research questions
 
@@ -26,10 +26,12 @@ Details, hypotheses and envisioned form: [problem statement](0-framing/problem-s
 |---|---|
 | [`0-framing/`](0-framing/) | Problem statement, methodology, glossary |
 | [`1-state-of-the-art/`](1-state-of-the-art/) | Cross-cutting synthesis, per-axis syntheses, tools, sources; dated raw notes in `notes/` |
-| [`2-poc/`](2-poc/) | Model v0, template, hypothesis register, protocol, reference scenario, capture bench |
+| `2-poc/` | Rebuilt step by step after the state of the art |
 | [`3-paper/`](3-paper/) | Writing |
 | [`decisions/`](decisions/) | Structural decisions (ADRs) |
-| [`tools/`](tools/) | Repository checks (`check_repo.py`) |
+| [`archive/`](archive/) | Superseded design state of 2026-10-03: POC v0, decisions 0002, 0003, 0005 |
+| [`reviews/`](reviews/) | Challenge reports, dated |
+| [`tools/`](tools/) | Repository checks (`check_repo.py`), document challenge (`challenge.py`) |
 
 [`AGENTS.md`](AGENTS.md): rules for AI agents, single source; [`CLAUDE.md`](CLAUDE.md) imports it.
 
@@ -37,7 +39,7 @@ Details, hypotheses and envisioned form: [problem statement](0-framing/problem-s
 
 | Phase | Status |
 |---|---|
-| Framing | v1.3 — 2026-10-02: two owner reviews (RQ7, H4, H5, H8); v1.1 — 2026-09-24 after source verification |
-| State of the art | Verified review — 2026-09-24: 9 axes, 246 sources re-read in their primary version; additions on 2026-10-02 (276 sources) |
-| POC | Designed, not run: model v0 accepted (2026-10-03), template tested on Claude Code, Codex and OpenCode (project and workstation level), scenario, protocol; next: launcher and E2 pilot |
+| Framing | v1.3 — 2026-10-02; challenged on 2026-11-06 ([reports](reviews/2026-11-06/claude-fable/)); revision in progress |
+| State of the art | Verified review — 2026-09-24: 9 axes, 246 sources re-read in their primary version; additions on 2026-10-02 (276 sources); challenged on 2026-11-06; rerun after the reframing |
+| POC | Design v0 archived on 2026-11-06 (tag `v0-design-2026-10-03`), never run |
 | Paper | Not started |

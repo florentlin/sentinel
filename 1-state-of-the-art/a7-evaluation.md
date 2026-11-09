@@ -57,7 +57,7 @@
 
 ## Adopted internal protocol
 
-Taken up in the [methodology](../0-framing/methodology.md) and the [POC protocol](../2-poc/protocol.md).
+Taken up in the [methodology](../0-framing/methodology.md) and the [POC protocol](../archive/2-poc/protocol.md).
 
 | Step | Content |
 |---|---|
@@ -72,7 +72,7 @@ Taken up in the [methodology](../0-framing/methodology.md) and the [POC protocol
 ## For the POC
 
 - **Measure human attention**: interventions and minutes, recorded consistently.
-- **Validate the scenario before trusting it**: practitioner panel, blind re-solve, control agents, held-out second scenario ([decision 0005](../decisions/0005-scenario-validity.md)).
+- **Validate the scenario before trusting it**: practitioner panel, blind re-solve, control agents, held-out second scenario ([decision 0005](../archive/decisions/0005-scenario-validity.md)).
 - **H5 on public tasks**: Terminal-Bench 2.x and SWE-bench Verified through Harbor; "easy" also defined per model by its baseline pass rate.
 - **Evaluate non-code deliverables** with internal rubrics, a calibrated LLM judge and blind rating.
 - **Measure shared awareness between roles** ([A1](a1-coordination.md)): ask an agent about the state of the others, count expectation errors.

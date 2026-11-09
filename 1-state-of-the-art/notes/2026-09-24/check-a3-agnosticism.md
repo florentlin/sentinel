@@ -2,7 +2,7 @@
 
 *Review, in the primary sources, of the claims in [a3-agnosticism.md](../../a3-agnosticism.md), of the [research notes a3](../2026-09-23/a3-agnosticism.md) and of [tools §1](../2026-09-23/tools-ecosystem.md). Open network: docs read directly (code.claude.com, platform.claude.com, learn.chatgpt.com — the target of the Codex pages on developers.openai.com —, developers.openai.com/api, opencode.ai, geminicli.com, docs.github.com, agentskills.io, modelcontextprotocol.io, agentclientprotocol.com, docs.ag-ui.com, linuxfoundation.org, aaif.io, vendor sites); code read in clones of 2026-09-24 (`openai/codex` 4021746, `sst/opencode` 0f54984 = v1.18.32, `agentskills/agentskills`, `dyoshikawa/rulesync` = v18.0.0, `google-antigravity/antigravity-cli`); version dates from registry.npmjs.org. GitHub issues and discussions inaccessible; hpcwire.com: 403 (not retried); agentskills.io: intermittent TLS drops (repo cloned as a fallback).*
 
-**Summary: 63 claims checked — 41 confirmed, 5 corrected, 16 qualified, 0 refuted, 1 unverifiable**, plus 4 additions. The findings from the docs agree with the [capture](../../../2-poc/capture/README.md) of the CLIs made the same day.
+**Summary: 63 claims checked — 41 confirmed, 5 corrected, 16 qualified, 0 refuted, 1 unverifiable**, plus 4 additions. The findings from the docs agree with the [capture](../../../archive/2-poc/capture/README.md) of the CLIs made the same day.
 
 | Key | URL read | Verdict | Detail |
 |---|---|---|---|
@@ -88,7 +88,7 @@
 | Frontmatter | 20 fields (6 from the spec + 14 extensions); unknown ones ignored | `name`, `description` (required), `metadata.short-description`; the rest is ignored; `agents/openai.yaml` optional | `name`, `description`, `license`, `compatibility`, `metadata`; unknown ones ignored |
 | MCP | `.mcp.json` (project), `~/.claude.json` | `[mcp_servers]` in `~/.codex/config.toml` or `.codex/config.toml` (trusted project) | `mcp` key of `opencode.json` |
 
-**Layer 3 of the [model v0](../../../2-poc/model-v0.md#layer-3--adapters) and [template](../../../2-poc/template/).**
+**Layer 3 of the [model v0](../../../archive/2-poc/model-v0.md#layer-3--adapters) and [template](../../../archive/2-poc/template/).**
 - Rules: `CLAUDE.md` = `@AGENTS.md` conforms to the docs and has no double reading. If a project adds nested `AGENTS.md` files, an import `CLAUDE.md` is needed per directory; Codex will only read them when launched in that directory.
 - Protocols: the template symlinks the whole `.claude/skills` directory; the docs only describe the per-skill symlink. The symlink works in 2.1.281 (capture), but a Windows clone without `core.symlinks` turns it into a text file, and Claude Code then sees no skills. OpenCode and Copilot read `.claude/skills` and `.agents/skills`.
 - Frontmatter: the 5 skills only have `name` and `description`; compliant names (lowercase, hyphens, equal to the directory), descriptions of 156 to 218 characters. Accepted by the three tools and by the claude.ai upload.

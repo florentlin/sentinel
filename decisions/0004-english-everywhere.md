@@ -16,4 +16,4 @@ Decision [0001](0001-structure-and-conventions.md) kept the documentation in Fre
 ## Consequences
 
 - Research notes (`notes/`) were translated despite the "never rewritten" rule of 0001: translation only, content unchanged.
-- The scenario was translated before any run; the preregistration of [0003](0003-fictional-scenario-and-preregistration.md) applies to the English version. The agency's real projects are in French: input language becomes a variable to check with the second scenario.
+- The scenario was translated before any run; the preregistration of [0003](../archive/decisions/0003-fictional-scenario-and-preregistration.md) applies to the English version. The agency's real projects are in French: input language becomes a variable to check with the second scenario.

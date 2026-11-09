@@ -5,10 +5,12 @@ Research repo: how to work efficiently with AI agents on projects. Phases: state
 ## Layout
 - `0-framing/`: research questions RQ1–RQ9, hypotheses, methodology, glossary.
 - `1-state-of-the-art/`: one synthesis per axis (`aN-*.md`), `tools.md`, `sources.md`; raw notes in `notes/<date>/`.
-- `2-poc/`: model v0 spec, `template/` (tested with `tools/project.py`), protocol, `scenario/` (fictional project), `capture/` (records what each CLI sends to the model). Never put `scenario/ground-truth/` in the context of an agent under evaluation.
+- `2-poc/`: rebuilt step by step after the state of the art ([0007](decisions/0007-reframing-and-clean-up.md)).
 - `3-paper/`: paper.
 - `decisions/`: ADRs `NNNN-slug.md`, same format as `0001`.
-- `tools/check_repo.py`: link and source checks; run it before committing.
+- `archive/`: superseded design state of 2026-10-03. Not current: read it only when asked. Never put `archive/2-poc/scenario/ground-truth/` in the context of an agent under evaluation.
+- `reviews/<date>/<cli>-<model>/`: challenge reports, snapshots.
+- `tools/check_repo.py`: link and source checks; run it before committing. `tools/challenge.py`: challenge of the documents by isolated headless sessions.
 
 ## Writing
 - Everything in English: docs, code, identifiers.
@@ -22,8 +24,9 @@ Research repo: how to work efficiently with AI agents on projects. Phases: state
 
 ## Experiments
 - Any change inside this repository is allowed.
+- Test every artifact (skill, benchmark, script) as soon as it is created, before building the next one.
 - Plugins, skills, tools and packages under test are installed inside the project only: in `sandbox/` (git-ignored) or at project scope, never in user-level configuration. Remove them after the test; record what was tested in `notes/<date>/`.
-- Treat them as untrusted: inspect them with the capture bench (mock model, throwaway `HOME`) before any run with real credentials.
+- Treat them as untrusted: inspect them with the capture bench (`archive/2-poc/capture/`: mock model, throwaway `HOME`) before any run with real credentials.
 
 ## Maintenance
 - `notes/` are snapshots: add a new dated folder, don't rewrite.
