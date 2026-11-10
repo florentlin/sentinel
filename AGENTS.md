@@ -3,8 +3,8 @@
 Research repo: how to work efficiently with AI agents on projects. Phases: state of the art → POC → paper.
 
 ## Layout
-- `0-framing/`: research questions RQ1–RQ9, hypotheses, methodology, glossary.
-- `1-state-of-the-art/`: one synthesis per axis (`aN-*.md`), `tools.md`, `sources.md`; raw notes in `notes/<date>/`.
+- `0-framing/`: research questions, scope, methodology, glossary. No hypotheses.
+- `1-state-of-the-art/`: one synthesis per axis (`aN-*.md`), `tools.md`, `sources.md`; raw notes in `notes/<date>/`. The cross-cutting synthesis ends with the hypotheses.
 - `2-poc/`: rebuilt step by step after the state of the art ([0007](decisions/0007-reframing-and-clean-up.md)).
 - `3-paper/`: paper.
 - `decisions/`: ADRs `NNNN-slug.md`, same format as `0001`.

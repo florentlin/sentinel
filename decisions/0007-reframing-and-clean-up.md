@@ -19,7 +19,7 @@ The POC was designed on this framing and never run. No agent ever executed the t
 1. Every concrete artifact (skill, benchmark, script) is tested as soon as it is created, before the next one is built. The POC is rebuilt step by step.
 2. Model v0 belongs to the challenged scope: it is reframed with the framing, not taken as given.
 3. The repository returns to the framing and the state of the art. Tag `v0-design-2026-10-03` marks the design state. `2-poc/`, `REVIEW-GUIDE.md` and decisions 0002, 0003 and 0005 move unchanged to [`archive/`](../archive/).
-4. Order of work: reframing (research questions, scope, terms, measurement method), counter-review of the new framing (Claude Code with Fable, Codex with Sol), state of the art rerun, hypotheses, POC. The hypotheses are set after the state of the art.
+4. Order of work: reframing (research questions, scope, terms, measurement method), counter-review of the new framing (Claude Code with Fable, Codex with Sol), state of the art rerun, POC. The framing holds no hypotheses. They are written in the state of the art, as its conclusion.
 5. Blocking points go to the step that resolves them: framing, root and decision points to the reframing; state-of-the-art points to the rerun.
 
 ## Consequences
