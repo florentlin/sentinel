@@ -1,12 +1,14 @@
 # Methodology
 
+Updated: 2026-11-12 · Version: 2.0 ([decision 0008](../decisions/0008-reframing.md))
+
 ## Phases
 
 | Phase | Deliverable | Exit criterion |
 |---|---|---|
-| 1. State of the art | Synthesis per axis, tool catalog, source registry | Each RQ has its findings, options and open questions; hypotheses revised |
-| 2. POC | Model v0, reference scenario, experiments | Hypotheses tested according to the protocol below |
-| 3. Paper | Rigorous documentation | Cross-review; reproducible results |
+| 1. State of the art | One synthesis per research question, tool catalog, source registry, model timeline; the hypotheses close it | Each question has dated findings and open questions; each hypothesis can be tested with the [measurement](#measurement) below |
+| 2. POC | Overlay components, built and measured one at a time | Each core question has a measured comparison on the main testbed, with intervals |
+| 3. Paper | Paper | Every result can be replayed from the recorded configurations, versions and tasks |
 
 ## Sources and evidence level
 
@@ -17,38 +19,65 @@
 | C | Official source, not peer-reviewed: vendor documentation or blog (interested party), regulator, foundation, official text |
 | D | Community, press, experience report |
 
-A finding that rests only on C or D sources is flagged as such. A figure read only in a search engine summary is verified against the primary source before entering the paper.
+A source is cited only after it has been read. A registry entry that was not re-read says so and cannot carry a finding on its own. A finding that rests only on C or D sources is flagged as such.
 
-## Evaluation protocol
+## Harnesses and models
 
-Details and experiment plan in the [POC protocol](../archive/2-poc/protocol.md). Foundations: [A7](../1-state-of-the-art/a7-evaluation.md).
+| Item | Rule |
+|---|---|
+| Harnesses | Claude Code, Codex, and a third harness for low-cost models: DeepSeek and the other Chinese frontier models (Qwen, Kimi, GLM, MiniMax). A test chooses the third harness among OpenCode, Hermes and DeepSeek Harness: does it load the overlay (instructions, skills, memory) as the other two do? |
+| Vendor rule | A vendor's harness runs only that vendor's models: Claude Code runs Claude, Codex runs OpenAI models, DeepSeek Harness runs DeepSeek. A vendor-neutral harness (OpenCode, Hermes) runs any model through its API. An orchestrator that mixes vendors in one run sends each subtask to the matching harness. |
+| Access | Claude Code and Codex on the owner's accounts. The third harness on API keys, with a spending limit set after a pilot: pilot cost per session × planned sessions, with a margin. Anthropic forbids third-party tools on the Claude subscription ([A3](../1-state-of-the-art/a3-agnosticism.md) finding 6). |
+| Versions | Each run records the harness version and the model IDs the harness reports, not aliases. A batch runs on one installed version, reinstalled for replays. *How to block automatic updates is to verify per harness.* |
+| Isolation | Each run starts without user-level overlay, in a disposable working copy, with an explicit permission mode and never a bypass mode. Claude Code: `--safe-mode`, `--restricted`, `dontAsk` with an allow list. Codex: `--ignore-user-config`, `--ephemeral`, a sandbox mode other than full access. |
+| Machine | Any operating system. Scripts are in Python and tested on each system used. A script copies the skills into each harness's folder and checks the copies against the source. |
+| Chat apps | The ChatGPT and Claude apps are harnesses. They are in scope for RQ1, as places where user memory lives. *Whether they can be run by script, and so measured, is to verify.* |
 
-- **Tasks**: fictional reference scenario ([`2-poc/scenario/`](../archive/2-poc/scenario/)) with ground truth, then 20 to 50 tasks drawn from real tickets, anonymized. Subsets of existing public benchmarks add external validity and a difficulty range.
-- **Held out**: the model is tuned on the first scenario only. The second scenario and the public benchmark subsets serve for evaluation only, against overfitting.
-- **Paired conditions**: only one variable changes at a time; model and effort fixed; ablation of one component at a time.
-- **Trials**: 3 to 5 per task and per condition; first-trial success and stability over k trials; confidence intervals on paired differences. A gap of less than 3 points is treated as noise.
-- **Metrics**: success, cost per successful task (and p90), tokens (fixed share and cached share), wall-clock time, human interventions, information-related errors (missed contradiction, outdated information used).
-- **Grading**: deterministic graders first. An LLM judge can supplement them, calibrated against human ratings and with an "unknown" option. A share of the cases is checked by hand.
-- **Replay**: the suite is replayed with each new model or major tool version.
+## Configurations
 
-## Measuring a system around a model
+The unit compared is a configuration: a harness, an overlay (possibly empty) and the models it may call. Configurations are added in stages, references first.
 
-The answer to RQ7. A system is everything around the model that the team controls: harness, instructions, skills, tools, project state, workflow, decision points. Its quality is its effect on outcomes with the model fixed, against a reference system. That effect depends on the model and on task difficulty ([A1](../1-state-of-the-art/a1-coordination.md), [A7](../1-state-of-the-art/a7-evaluation.md) finding 7), so it is reported as a profile, not as a single score.
+| Configuration | Purpose |
+|---|---|
+| Bare harness, one model, at several capability levels | References |
+| Overlay, one model | What the overlay changes |
+| Overlay with orchestrator and judge, several models per run | Whether routing per subtask beats the references |
+| Orchestrator with fixed routing: always the small model, always the frontier model | Baselines for the judge |
+| Overlay with prompts optimized against a grader | What prompt optimization changes (optional) |
 
-1. **Reference.** The same harness, bare, with a one-line `AGENTS.md` (condition B0 of the protocol).
-2. **Tasks.** Three strata: public tasks with difficulty labels (Terminal-Bench, SWE-bench Verified); project work with evolving information (the scenarios); real agency tickets.
-3. **Models.** At least two of different capability, such as a low-cost open model and a frontier model; the same model on several harnesses when possible.
-4. **Runs.** System and reference on the same tasks, at least 3 trials each; paired differences, with confidence intervals clustered by task.
-5. **Lift profile.** Per model and per stratum: difference in success (first trial, all trials), cost per successful task, time, human interventions and information errors; plus the fixed context overhead measured by the [capture bench](../archive/2-poc/capture/).
-6. **Attribution.** Removing one component at a time shows which components carry the lift.
-7. **Durability.** Replayed with each new model; a component whose lift falls to zero or below is removed (H5).
+The same model runs on two harnesses only when results differ between harnesses and need explaining. The comparison then includes how well the model fits each harness.
 
-The procedure applies to any system: model v0, an overlay such as OmO or BMAD, a client's setup.
+## Testbed and data
+
+| Source | Use | Data rule |
+|---|---|---|
+| This repository and the owner's own preferences | First runs of each overlay component, as soon as it is built. A real multi-session project, without client data. | The owner's own data: any account and provider. |
+| Replays of public project histories: issues, discussions, documentation and commits, in their original order | Main evidence. A multi-session project whose tasks tests can check, and whose documents change and contradict each other. History taken after the models' training cutoff, to limit contamination. One project is held out for evaluation only. | Public: any account and provider, licenses respected. |
+| Public benchmarks | Single-model references; the difficulty range for the judge; pieces of RQ1 such as changing requirements, conflicting timelines, a policy that outranks the user ([A2](../1-state-of-the-art/a2-evolving-context.md) finding 14). | Public: licenses respected. |
+| A scripted user | Answers the agent's questions from a hidden answer sheet, so that questions to the user and human interventions can be measured. Some tasks hold missing or contradictory information that only the user can settle. | — |
+| Real client projects | Later, to check that results hold on real projects. | Never in the repository. Only on business accounts whose terms exclude training on the data, with the client's agreement, and on providers and processing regions the agency's policy allows. |
+
+## Measurement
+
+| Item | Rule |
+|---|---|
+| Results | Per task and configuration: success; tokens by type (input, cached, output); time per session, waits for limit windows excluded; human interventions, counted as questions answered by the scripted user and permission requests escalated to it. |
+| Comparison | Configurations run on the same tasks. Paired differences per result, with confidence intervals from a bootstrap over tasks. The difference between two named configurations on one result is a lift. Each configuration is a point on a cost–quality plane. |
+| References | Per harness: the bare harness with one model, at several capability levels. Each run records the context the harness sends, which shows whether the run was bare. |
+| Sample size | Before each batch, a power analysis sets the number of tasks and trials, from the smallest difference worth detecting and the variance measured in the pilot. |
+| Grading | Automatic checks first: tests, exact answers. Otherwise a grader from a model family not under test, blind to the configuration, with answer order randomized, checked against human grades on a sample. |
+| Components | Added one at a time, in build order. Each addition is measured against the configuration without it, so a component's effect is stated given the components already present. Interactions are tested only for pairs that matter, such as memory and judge. |
+| Decision rule | A component stays when it improves quality or lowers cost, with an interval that excludes zero. Otherwise the result reads "no evidence", and the owner decides. |
+| Judge | Its decisions are scored against labelled examples held out from its calibration. The minimum number of examples per decision type is set before calibration. |
+| Cost | Money is computed afterwards from one dated price table. The cached share is reported per harness, not compared across harnesses: each harness manages its own cache. |
+| Native memory | Off in every run, except in a configuration that measures it. The memory folder is checked empty after each run. |
+| Security | Checked, not measured: a fixed set of injections runs as a smoke test on every component that reads untrusted content (external skills, imported memory, project documents). No attack success rate is claimed. |
+| Durability | The same configurations are replayed on each new frontier model, dated by the model timeline. |
+| Scope of results | Results depend on the model. Whether they also depend on task difficulty is a hypothesis of the state of the art. |
 
 ## Principles
 
-- The field changes monthly: every finding is dated; the state of the art is reviewed at each major release.
-- Each component of the model is a hypothesis, recorded in a register (hypothesis, date, model, ablation result) and reassessed.
-- No real client data enters the repo; the reference scenario is fictional.
-- The repo is its own first testbed: its conventions apply the hypotheses under study.
-- The method is general (any system around any model); the first tasks come from the agency's projects.
+- Every finding and decision is dated. Frontier model releases are dated in the model timeline, and each one triggers a challenge run of the repository ([AGENTS.md](../AGENTS.md)).
+- Each artifact is tested as soon as it is built ([decision 0007](../decisions/0007-reframing-and-clean-up.md)).
+- No client data enters the repository.
+- The repository is its own first testbed.

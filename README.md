@@ -1,24 +1,17 @@
 # Sentinel
 
-How to work efficiently with AI agents on projects.
+How to work efficiently with AI agents on projects: overlays built on existing harnesses (Claude Code, Codex…), portable across them.
 
 Academic approach: **state of the art → POC → paper**.
 
-**Reframing in progress** ([decision 0007](decisions/0007-reframing-and-clean-up.md)): the POC design of 2026-10-03 is archived; the framing is revised before the state of the art is rerun.
-
 ## Research questions
 
-1. **Coordination** — parallel or dependent roles, informed of the others without saturating their context.
-2. **Evolving context** — continuous, heterogeneous, sometimes contradictory information.
-3. **Agnosticism** — Claude Code, Codex, OpenCode, direct API.
-4. **Economics** — tokens, cost, time.
-5. **Model adaptation** — calibrating the harness and reasoning effort.
-6. **Durability** — a new model every month.
-7. **Evaluation** — measuring the quality of the system built around a model, separately from the model (the method, no hypothesis).
-8. **Base and specialization** — a common model, a setup per project type.
-9. **Security and confidentiality** — client data and projects.
+1. **Memory** — keep project and user knowledge across sessions and harnesses, reliable when information changes or contradicts itself.
+2. **Judge** — decisions at fixed points of a session: routing, skills to load, retry or stop, permission requests.
+3. **Portability** — what works unchanged across harnesses, and what needs an adapter.
+4. **Evaluation** — measure what an overlay changes, separately from the harness and the model.
 
-Details, hypotheses and envisioned form: [problem statement](0-framing/problem-statement.md).
+Secondary: coordination between roles, durability across model generations, external skills. Details and scope: [problem statement](0-framing/problem-statement.md); terms: [glossary](0-framing/glossary.md).
 
 ## Structure
 
@@ -39,7 +32,7 @@ Details, hypotheses and envisioned form: [problem statement](0-framing/problem-s
 
 | Phase | Status |
 |---|---|
-| Framing | v1.3 — 2026-10-02; challenged on 2026-11-06 ([reports](reviews/2026-11-06/claude-fable/)); revision in progress |
-| State of the art | Verified review — 2026-09-24: 9 axes, 246 sources re-read in their primary version; additions on 2026-10-02 (276 sources); challenged on 2026-11-06; rerun after the reframing |
-| POC | Design v0 archived on 2026-11-06 (tag `v0-design-2026-10-03`), never run |
+| Framing | v2.0 — 2026-11-12 ([decision 0008](decisions/0008-reframing.md)), after the challenge of 2026-11-06 ([reports](reviews/2026-11-06/claude-fable/)); next: counter-review with Claude Code (Fable 5.2) and Codex (Sol) |
+| State of the art | Verified review — 2026-09-24: 9 axes, 246 sources re-read in their primary version; additions on 2026-10-02 (276 sources); rerun around the new research questions after the counter-review |
+| POC | Design v0 archived on 2026-11-06 (tag `v0-design-2026-10-03`), never run; rebuilt step by step after the state of the art |
 | Paper | Not started |

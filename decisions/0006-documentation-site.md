@@ -1,7 +1,7 @@
 # 0006 — Public documentation site, after the first results
 
 - Date: 2026-10-03
-- Status: accepted (timing delegated by the owner)
+- Status: accepted (timing delegated by the owner); item 4 extended by [0008](0008-reframing.md)
 
 ## Context
 

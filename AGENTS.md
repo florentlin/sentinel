@@ -4,31 +4,36 @@ Research repo: how to work efficiently with AI agents on projects. Phases: state
 
 ## Layout
 - `0-framing/`: research questions, scope, methodology, glossary. No hypotheses.
-- `1-state-of-the-art/`: one synthesis per axis (`aN-*.md`), `tools.md`, `sources.md`; raw notes in `notes/<date>/`. The cross-cutting synthesis ends with the hypotheses.
+- `1-state-of-the-art/`: one synthesis per axis (`aN-*.md`), `tools.md`, `sources.md`, `models.md` (frontier model releases, created by the rerun); raw notes in `1-state-of-the-art/notes/<date>/`. The cross-cutting synthesis ends with the hypotheses.
 - `2-poc/`: rebuilt step by step after the state of the art ([0007](decisions/0007-reframing-and-clean-up.md)).
 - `3-paper/`: paper.
-- `decisions/`: ADRs `NNNN-slug.md`, same format as `0001`.
+- `decisions/`: ADRs `NNNN-slug.md`, with Context, Decision, Alternatives considered, Consequences.
 - `archive/`: superseded design state of 2026-10-03. Not current: read it only when asked. Never put `archive/2-poc/scenario/ground-truth/` in the context of an agent under evaluation.
-- `reviews/<date>/<cli>-<model>/`: challenge reports, snapshots.
+- `reviews/<date>/<cli>-<model ID>/`: challenge reports, with the commit and harness version they reviewed.
 - `tools/check_repo.py`: link and source checks; run it before committing. `tools/challenge.py`: challenge of the documents by isolated headless sessions.
+- `CLAUDE.md` imports this file.
 
 ## Writing
 - Everything in English: docs, code, identifiers.
 - Concise and direct. No filler, no repetition: link instead of restating.
-- Absolute dates (YYYY-MM-DD). The field changes monthly: date every finding.
+- Absolute dates (YYYY-MM-DD). The field changes monthly: date every finding and decision.
+- Terms as defined in `0-framing/glossary.md`.
 
 ## Sources
 - In syntheses, back every factual claim with a key from `1-state-of-the-art/sources.md`; register new sources there (date, type, evidence level A–D).
-- Never cite a source you have not checked. Flag vendor claims.
+- Never cite a source you have not read. A registry entry that was not re-read says so and cannot carry a finding on its own. Flag vendor claims.
 - Contradictions: keep both versions, dated and sourced. If a choice is needed, record it in `decisions/`.
 
 ## Experiments
-- Any change inside this repository is allowed.
+- Any change inside this repository is allowed, except: `1-state-of-the-art/notes/`, `reviews/` and `archive/` are snapshots, never edited; test material (answer sheets, held-out tasks) is frozen once a batch starts.
 - Test every artifact (skill, benchmark, script) as soon as it is created, before building the next one.
-- Plugins, skills, tools and packages under test are installed inside the project only: in `sandbox/` (git-ignored) or at project scope, never in user-level configuration. Remove them after the test; record what was tested in `notes/<date>/`.
-- Treat them as untrusted: inspect them with the capture bench (`archive/2-poc/capture/`: mock model, throwaway `HOME`) before any run with real credentials.
+- Before each batch, commit, tag and push its plan: tasks, configurations, power analysis, decision rule.
+- Third-party plugins, skills, tools and packages: read their source (instructions, scripts, hooks, MCP servers) before installing them; install them in `sandbox/` (git-ignored) or at project scope, never in user-level configuration; record what they load (capture bench, `archive/2-poc/capture/`, to rebuild in Python); remove them after the test; record what was tested in `1-state-of-the-art/notes/<date>/`.
+- Test material and held-out sets never go on the documentation site.
 
 ## Maintenance
-- `notes/` are snapshots: add a new dated folder, don't rewrite.
+- `1-state-of-the-art/notes/` are snapshots: add a new dated folder, don't rewrite.
 - When updating a synthesis, update its review date.
+- Tag each milestone with its date: `framing-<date>`, `sota-<date>`.
+- Each new frontier model (Anthropic, OpenAI, or a vendor of the low-cost models) goes into `1-state-of-the-art/models.md` and triggers `tools/challenge.py` on the latest tag; new points become decisions.
 - Keep rule files minimal. This file is the single source; platform files (`CLAUDE.md`…) only import it.

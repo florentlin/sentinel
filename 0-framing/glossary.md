@@ -1,30 +1,37 @@
 # Glossary
 
+Updated: 2026-11-12 · Version: 2.0 ([decision 0008](../decisions/0008-reframing.md))
+
+The glossary holds only terms that the [problem statement](problem-statement.md) and the [methodology](methodology.md) use.
+
 | Term | Definition |
 |---|---|
-| Agent | LLM that acts in a loop with tools (read, write, execute) toward a goal. |
-| Harness | Software layer that turns a model into an agent: loop, tools, system prompt, context management. E.g., Claude Code, Codex, OpenCode. |
-| Overlay | Workflows, roles and prompts added on top of a harness. E.g., OmO, BMAD, Spec Kit. |
-| Crutch | Component that compensates for an assumed weakness of the model: behavior instruction, mandated planning or verification, persona. Perishable. |
-| Environment | Component that gives the model the means to act and to check itself: tools, tests, sandbox, state, project knowledge. Durable. |
-| Role | Responsibility in the project (project manager, dev, QA…), held by a human assisted by agents. Distinct from the splitting of agents, which is done by context. |
-| Context | What the model sees at a given moment: instructions, history, tool results, files. Bounded by the context window. |
-| Context engineering | Choice of what goes into the context: selection, compression, isolation. |
-| Context rot | Performance degradation when the context grows longer or fills with noise. |
-| Compaction | Summary of the context to extend a session. |
-| Prompt cache | Reuse of an identical context prefix from one request to the next, billed about 10 times cheaper. |
-| Subagent | Agent launched by another, with its own context; returns a condensed result. |
-| Orchestrator | Agent or program that splits, delegates and assembles. |
-| Reasoning effort | Thinking budget allocated to the model; parameter specific to each provider. |
-| Routing | Choice of model or effort according to the task. |
-| Decision model | Model that returns typed values and probabilities rather than text. E.g., Jev. |
-| Skill | Folder of instructions and resources loaded by the agent on demand (Agent Skills standard). |
-| MCP | Model Context Protocol: standard for connecting agents to tools and data. |
-| AGENTS.md | Instruction file for coding agents, read natively by most tools. |
-| Assertion | Dated, sourced fact, requirement or constraint, which a more recent assertion of at least equal authority can supersede. |
-| Authority | Rank of a source in the hierarchy declared by the project (contract, validated spec, minutes…). |
-| Role view | Extract of the project state limited to what a role needs. |
-| ADR | Architecture Decision Record: record of a decision, its context and its consequences. |
-| Ablation | Removal of a component to measure its contribution. |
-| pass@k, pass^k | Success in at least one of k trials; success on each of the k trials (stability). |
-| Evidence level | Reliability of a source, from A to D (see [methodology](methodology.md)). |
+| Model | The LLM, and only the LLM. |
+| Agent | A model acting in a loop with tools toward a goal. |
+| Harness | The program that runs the agent loop: it calls the model, executes tools and manages the context. A vendor's harness comes from a model vendor and runs that vendor's models (Claude Code, Codex, DeepSeek Harness); a vendor-neutral harness runs any model through its API (OpenCode, Hermes). The ChatGPT and Claude apps are harnesses too. |
+| Extension point | A place where a harness accepts additions: files it reads, settings, hooks, MCP servers, skills. |
+| Bare harness | A harness on its default settings, with no overlay at any level. |
+| Overlay | Everything added to a harness without changing its code: instructions (`AGENTS.md`, `CLAUDE.md`), skills, tools (scripts, MCP servers), hooks, subagents, settings, wrappers. It applies at the user, team, project or folder level. |
+| Configuration | A harness, an overlay (possibly empty) and the models it may call. The unit compared in experiments. |
+| Orchestrator | Overlay component that splits a task into subtasks, has each run in a harness session, and assembles the results. When it mixes vendors, it runs outside the harnesses. |
+| Judge | Overlay component that makes a typed decision at a fixed point of a session: routing, skills to load, retry or stop after a failed check, approve or escalate a permission request. It runs on a model or a classifier. |
+| Routing | The judge's choice of model and reasoning effort for a task or a subtask. |
+| Memory | Knowledge that persists between sessions and is loaded back into the context. The harness keeps native memory; the overlay keeps overlay memory. |
+| Skill | A folder with a `SKILL.md` file and resources, loaded by the agent when relevant (Agent Skills specification). |
+| Hook | A script the harness runs at a fixed event of a session: session start, prompt submitted, permission request. |
+| Subagent | An agent launched by another, with its own context, that returns a condensed result. |
+| MCP | Model Context Protocol: a protocol that connects agents to tools and data. |
+| Wrapper | Code outside the harness that runs before, around or after a session. |
+| Project | A series of tasks toward one goal, spread over many sessions, drawing on shared knowledge: documents, decisions, conventions. |
+| Session | One run of a harness, from start to exit, with one context. |
+| Task | A unit of work with an expected result, given to an agent. |
+| Role | A responsibility in a project, held by a human or an agent. Job titles (project manager, developer, QA) are reference points, not a closed list. |
+| Context | What the model sees at a given moment: instructions, history, tool results, files. |
+| Reasoning effort | A discrete level set per request; each provider sets its own values and default. |
+| Prompt cache | Reuse of an identical context prefix from one request to the next; cache reads are billed below the normal input price. |
+| Testbed | The tasks and sources that produce the evidence. |
+| Scripted user | A model or script that answers the agent's questions from a hidden answer sheet, in place of the user. |
+| Grader | A model or script that scores outputs during an evaluation. |
+| Lift | The difference between two named configurations on one result (success, tokens, time, interventions), on the same tasks. |
+| Cost–quality plane | A plot where each configuration is a point; a configuration is worth keeping only if no other gives better quality at equal or lower cost. |
+| Evidence level | Reliability of a source, from A to D ([methodology](methodology.md#sources-and-evidence-level)). |
