@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -162,16 +163,58 @@ def check(box, pilot):
     return fails
 
 
-def call(args, prompt, cwd, env, timeout):
+def kill_tree(p):
+    """Stop a process and its children: on Windows, `codex` is a .cmd shim that starts the real binary."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
+    else:
+        p.kill()
+    p.wait()
+
+
+POLL = 10
+
+
+def call(args, prompt, cwd, env, timeout, watch=None):
+    """Run a CLI with the prompt on stdin. Every `POLL` seconds, `watch(stdout lines)` may return a reason to stop
+    the run, kept in `stopped`."""
     t0 = time.time()
-    p = subprocess.run(args, input=prompt, capture_output=True, text=True, encoding="utf-8",
-                       cwd=cwd, env=env, timeout=timeout)
-    return p, time.time() - t0
+    p = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                         encoding="utf-8", cwd=cwd, env=env)
+    out, err = [], []
+    readers = [threading.Thread(target=buf.extend, args=(stream,), daemon=True)
+               for stream, buf in ((p.stdout, out), (p.stderr, err))]
+    for t in readers:
+        t.start()
+    try:
+        p.stdin.write(prompt)
+        p.stdin.close()
+    except OSError:
+        pass
+    stopped = None
+    while True:
+        try:
+            p.wait(timeout=POLL)
+            break
+        except subprocess.TimeoutExpired:
+            pass
+        if time.time() - t0 > timeout:
+            kill_tree(p)
+            raise subprocess.TimeoutExpired(args, timeout, output="".join(out), stderr="".join(err))
+        stopped = watch(out) if watch else None
+        if stopped:
+            kill_tree(p)
+            break
+    for t in readers:
+        t.join(10)
+    done = subprocess.CompletedProcess(args, p.returncode, "".join(out), "".join(err))
+    done.stopped = stopped
+    return done, time.time() - t0
 
 
-def claude_run(box, prompt, session, model, effort, timeout):
+def claude_run(box, prompt, session, model, effort, timeout, tools=CLAUDE_TOOLS):
     args = [shutil.which("claude"), "-p", "--model", model, "--effort", effort, "--safe-mode", "--restricted",
-            "--strict-mcp-config", "--tools", CLAUDE_TOOLS, "--allowedTools", CLAUDE_TOOLS,
+            "--strict-mcp-config", "--tools", tools, "--allowedTools", tools,
             "--permission-mode", "dontAsk", "--output-format", "json"]
     if session:
         args += ["--resume", session]
@@ -182,18 +225,82 @@ def claude_run(box, prompt, session, model, effort, timeout):
     return data.get("session_id", session), data, out, secs
 
 
-def codex_run(box, prompt, session, model, effort, timeout, codex_home):
+class CodexWatch:
+    """Follows a Codex run in its thread's rollout file. Stops the run once its own API-equivalent cost reaches
+    `budget`, or once the account's credit balance drops: past the plan's usage limit, a run draws on credits."""
+
+    def __init__(self, model, codex_home, session, budget):
+        self.root = Path(codex_home or os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "sessions"
+        self.model, self.thread, self.budget = model, session, budget
+        self.file, self.pos, self.total, self.limits, self.balance = None, 0, None, None, None
+        self.update([])
+        self.start, self.balance0 = dict(self.total or {}), self.balance
+
+    def update(self, lines):
+        """Read the rollout's new token counts. A new session's thread ID comes from its first stdout lines."""
+        if not self.thread:
+            for line in lines[:5]:
+                if '"thread.started"' in line:
+                    self.thread = json.loads(line).get("thread_id")
+        if self.thread and not self.file:
+            found = sorted(self.root.rglob(f"rollout-*{self.thread}.jsonl"))
+            self.file = found[-1] if found else None
+        if not self.file:
+            return
+        with open(self.file, "rb") as f:
+            f.seek(self.pos)
+            chunk = f.read()
+        end = chunk.rfind(b"\n") + 1
+        self.pos += end
+        for line in chunk[:end].splitlines():
+            if b'"token_count"' not in line:
+                continue
+            try:
+                payload = json.loads(line)["payload"]
+            except (ValueError, KeyError, TypeError):
+                continue
+            self.total = (payload.get("info") or {}).get("total_token_usage") or self.total
+            self.limits = payload.get("rate_limits") or self.limits
+            credits = (self.limits or {}).get("credits") or {}
+            if credits.get("balance") is not None and not credits.get("unlimited"):
+                self.balance = float(credits["balance"])
+
+    def cost(self):
+        """API-equivalent cost of this run so far."""
+        if not self.total:
+            return 0
+        return codex_cost(self.model, {k: v - self.start.get(k, 0) for k, v in self.total.items()}) or 0
+
+    def reset_at(self):
+        """Reset time (epoch seconds) of a full usage window, if any."""
+        windows = [w for w in ((self.limits or {}).get("primary"), (self.limits or {}).get("secondary")) if w]
+        full = [w["resets_at"] for w in windows if (w.get("used_percent") or 0) >= 100 and w.get("resets_at")]
+        return max(full) if full else None
+
+    def __call__(self, lines):
+        self.update(lines)
+        if self.balance0 is None:
+            self.balance0 = self.balance
+        if self.balance is not None and self.balance < self.balance0:
+            return "credits"
+        if self.budget is not None and self.cost() >= self.budget:
+            return "cost cap"
+        return None
+
+
+def codex_run(box, prompt, session, model, effort, timeout, codex_home, sandbox="workspace-write", budget=None):
     env = dict(os.environ, CODEX_HOME=str(codex_home)) if codex_home else None
     # `exec resume` takes no -s or -C: the sandbox goes through -c, and the Windows sandbox mode must be set
     # explicitly once the user's config.toml is ignored, or writes in the workspace are blocked.
     common = ["--json", "--skip-git-repo-check", "--ignore-user-config", "-m", model,
               "-c", f'model_reasoning_effort="{effort}"', "-c", "features.memories=false",
-              "-c", 'sandbox_mode="workspace-write"', "-c", 'windows.sandbox="elevated"']
+              "-c", f'sandbox_mode="{sandbox}"', "-c", 'windows.sandbox="elevated"']
     codex = shutil.which("codex")
     args = [codex, "--search", "exec", "resume"] + common + [session, "-"] if session else \
         [codex, "--search", "exec"] + common + ["-C", str(box), "-"]
-    p, secs = call(args, prompt, box, env, timeout)
-    thread, usage, last = session, {}, ""
+    watch = CodexWatch(model, codex_home, session, budget)
+    p, secs = call(args, prompt, box, env, timeout, watch=watch)
+    thread, usage, last, errors = session, {}, "", []
     for line in p.stdout.splitlines():
         try:
             e = json.loads(line)
@@ -206,8 +313,19 @@ def codex_run(box, prompt, session, model, effort, timeout, codex_home):
                 usage[k] = usage.get(k, 0) + v
         elif e.get("type") == "item.completed" and e.get("item", {}).get("type") == "agent_message":
             last = e["item"].get("text", "")
-    data = {"result": last, "usage": usage, "is_error": p.returncode != 0 or not last,
-            "stderr": p.stderr[-2000:] if p.returncode else "", "total_cost_usd": codex_cost(model, usage)}
+        elif e.get("type") in ("error", "turn.failed"):
+            errors.append(json.dumps(e)[:1000])
+    watch.update(p.stdout.splitlines())
+    if not usage and watch.total:
+        usage = dict(watch.total)  # a stopped run: the thread's cumulative usage, as turn.completed reports it
+    if p.stopped:
+        last = ""
+        errors.append(f"Stopped by the guard: {p.stopped}.")
+    stderr = ((p.stderr[-2000:] if p.returncode else "") + " " + " ".join(errors)[-2000:]).strip()
+    if (p.returncode or not last) and watch.reset_at():
+        stderr += f" Usage limit reached|{watch.reset_at()}"
+    data = {"result": last, "usage": usage, "is_error": p.returncode != 0 or not last, "stderr": stderr,
+            "total_cost_usd": codex_cost(model, usage), "cumulative": True, "model": model, "stopped": p.stopped}
     return thread, data, p.stdout, secs
 
 
@@ -269,7 +387,7 @@ def main():
         print("\n".join(fails) if fails else "All checks pass.")
         return
     if a.cli == "codex" and not a.codex_home:
-        print("Codex runs with the user's profile: its skills are visible and the run may enter its memories.")
+        print("Codex runs with the user's profile: its skills are visible; memories are off (features.memories=false).")
     model = a.model or ("claude-fable-5-2" if a.cli == "claude" else "gpt-6.1-sol")
     effort = a.effort or ("max" if a.cli == "claude" else "xhigh")
     box.mkdir(parents=True, exist_ok=True)
@@ -284,7 +402,9 @@ def main():
     def runner(prompt, session):
         if a.cli == "claude":
             return claude_run(box, prompt, session, model, effort, a.timeout)
-        return codex_run(box, prompt, session, model, effort, a.timeout, a.codex_home)
+        spent = sum(r.get("cost_usd") or 0 for r in state["runs"])
+        return codex_run(box, prompt, session, model, effort, a.timeout, a.codex_home,
+                         budget=None if a.max_cost is None else a.max_cost - spent)
 
     def save(raw, entry):
         (runs / f"{entry['run']:02d}.{'json' if a.cli == 'claude' else 'jsonl'}").write_text(raw, encoding="utf-8")
@@ -298,6 +418,21 @@ def main():
 
 LIMIT = re.compile(r"usage limit|rate limit|limit reached|too many requests|\b429\b|quota|try again (later|in)"
                    r"|resets? (at|in)", re.I)
+
+
+def make_entry(state, data, secs, **extra):
+    """Record of one run. On a resumed session, Codex reports the thread's cumulative usage: the run's own usage
+    and cost are the difference with the previous run of the same state, which resumes the same thread."""
+    usage, cost = data.get("usage") or {}, data.get("total_cost_usd")
+    entry = {"run": len(state["runs"]), "seconds": round(secs), "error": bool(data.get("is_error"))}
+    if data.get("cumulative"):
+        prev = next((u for u in (r.get("thread_usage") or r.get("usage") for r in reversed(state["runs"])) if u), {})
+        if usage and all(v >= prev.get(k, 0) for k, v in usage.items()):
+            entry["thread_usage"] = usage
+            usage = {k: v - prev.get(k, 0) for k, v in usage.items()}
+        cost = codex_cost(data.get("model"), usage) if usage else 0
+    entry.update({"cost_usd": cost, "usage": usage}, **extra)
+    return entry
 
 
 def run_loop(runner, check_fn, state, save, max_resumes, model, max_waits=48, wait=1800, sleep=time.sleep,
@@ -324,15 +459,13 @@ def run_loop(runner, check_fn, state, save, max_resumes, model, max_waits=48, wa
         except subprocess.TimeoutExpired:
             log("Run timed out.")
             return "timeout"
-        entry = {"run": len(state["runs"]), "seconds": round(secs), "error": bool(data.get("is_error")),
-                 "cost_usd": data.get("total_cost_usd"), "usage": data.get("usage"),
-                 "models": list(data.get("modelUsage", {}).keys()) or [model]}
+        entry = make_entry(state, data, secs, models=list(data.get("modelUsage", {}).keys()) or [model])
         state["session"] = session or state["session"]
         state["runs"].append(entry)
         save(raw, entry)
         log(json.dumps(entry))
         spent = sum(r.get("cost_usd") or 0 for r in state["runs"])
-        if max_cost is not None and spent >= max_cost:
+        if (max_cost is not None and spent >= max_cost) or data.get("stopped") == "cost cap":
             log(f"Cost cap reached: ${spent:.2f} of ${max_cost:.2f}.")
             return "cost cap"
         if data.get("is_error"):
