@@ -9,6 +9,8 @@ mismatches, the rebuild fixes them and a new sample is drawn, up to --max-iterat
 Usage:
   python tools/review_rebuild.py critique --cli claude|codex --box <dir> [--max-rounds 4] [--units framing,RQ1]
   python tools/review_rebuild.py spotcheck --cli claude|codex --box <dir> [--sample 20] [--threshold 0.1]
+  [--max-cost USD]: cap for the whole rebuild, stage 1 included; critic and checker sessions are recorded under
+  `reviews` in the state. A session stopped by a usage limit waits for the window to reset.
 Logs go to <box>-runs/.
 """
 import argparse
@@ -18,6 +20,8 @@ import json
 import random
 import re
 import sys
+import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -81,10 +85,56 @@ def units(box, only):
     return [u for u in found if not only or u[0] in only]
 
 
-def session_call(cli, box, prompt, session, model, effort, timeout, read_only):
+LOCK = threading.Lock()
+SLEEP = time.sleep
+MAX_WAITS = 48
+
+
+class CapReached(Exception):
+    pass
+
+
+def session_call(cli, box, prompt, session, model, effort, timeout, read_only, budget=None):
     if cli == "claude":
         return rb.claude_run(box, prompt, session, model, effort, timeout, tools=READ_TOOLS if read_only else rb.CLAUDE_TOOLS)
-    return rb.codex_run(box, prompt, session, model, effort, timeout, None, sandbox="read-only" if read_only else "workspace-write")
+    return rb.codex_run(box, prompt, session, model, effort, timeout, None,
+                        sandbox="read-only" if read_only else "workspace-write", budget=budget)
+
+
+def load(runs):
+    return json.loads((runs / "state.json").read_text(encoding="utf-8"))
+
+
+def spent(state):
+    """API-equivalent cost of the rebuild so far: its runs and the stage 2a sessions."""
+    return sum(r.get("cost_usd") or 0 for r in state["runs"] + state.get("reviews", []))
+
+
+def fresh_call(a, box, runs, prompt, model, effort, label, share=1):
+    """A read-only session for a critic or a checker, recorded under `reviews` in the state. A usage limit waits
+    for the window to reset; the cap raises CapReached. `share`: sessions running in parallel."""
+    for _ in range(MAX_WAITS + 1):
+        with LOCK:
+            left = None if a.max_cost is None else a.max_cost - spent(load(runs))
+        if left is not None and left <= 0:
+            raise CapReached
+        _, data, raw, secs = session_call(a.cli, box, prompt, None, model, effort, a.timeout, True,
+                                          budget=None if left is None else left / share)
+        entry = rb.make_entry({"runs": []}, data, secs, stage="2a", label=label)
+        entry.pop("run")
+        with LOCK:
+            state = load(runs)
+            state.setdefault("reviews", []).append(entry)
+            (runs / "state.json").write_text(json.dumps(state, indent=1), encoding="utf-8")
+        if data.get("stopped") == "cost cap":
+            raise CapReached
+        text = f"{data.get('result')} {data.get('stderr', '')}"
+        if not (data.get("is_error") and rb.LIMIT.search(text)):
+            break
+        seconds = rb.wait_seconds(text, 1800)
+        print(f"{label}: usage limit, waiting {seconds // 60} min.", flush=True)
+        SLEEP(seconds)
+    return data, raw
 
 
 def severities(report):
@@ -97,28 +147,46 @@ def severities(report):
     return count
 
 
-def respond_and_check(cli, box, runs, prompt, model, effort, timeout, log):
-    """Resume the rebuild session with a prompt, then enforce the completion checks."""
+def respond_and_check(a, box, runs, prompt, model, effort, log):
+    """Resume the rebuild session with a prompt, then enforce the completion checks, within the cost cap."""
     state_file = runs / "state.json"
-    state = json.loads(state_file.read_text(encoding="utf-8"))
+    state = load(runs)
 
     def runner(p, session):
-        return session_call(cli, box, p, session, model, effort, timeout, read_only=False)
+        left = None if a.max_cost is None else a.max_cost - spent(state)
+        return session_call(a.cli, box, p, session, model, effort, a.timeout, False, budget=left)
 
     def save(raw, entry):
-        (runs / f"{entry['run']:02d}.{'json' if cli == 'claude' else 'jsonl'}").write_text(raw, encoding="utf-8")
+        (runs / f"{entry['run']:02d}.{'json' if a.cli == 'claude' else 'jsonl'}").write_text(raw, encoding="utf-8")
         state_file.write_text(json.dumps(state, indent=1), encoding="utf-8")
 
-    session, data, raw, secs = runner(prompt, state["session"])
-    entry = rb.make_entry(state, data, secs, stage="2a")
-    state["session"] = session or state["session"]
-    state["runs"].append(entry)
-    save(raw, entry)
-    log(json.dumps(entry))
-    if data.get("is_error"):
-        log("Response run failed:", str(data.get("result"))[:500], data.get("stderr", "")[:300])
-        return "error"
-    return rb.run_loop(runner, lambda: rb.check(box, False), state, save, 5, model, log=log)
+    for _ in range(MAX_WAITS + 1):
+        if a.max_cost is not None and spent(state) >= a.max_cost:
+            log("Cost cap reached.")
+            return "cost cap"
+        session, data, raw, secs = runner(prompt, state["session"])
+        entry = rb.make_entry(state, data, secs, stage="2a")
+        state["session"] = session or state["session"]
+        state["runs"].append(entry)
+        save(raw, entry)
+        log(json.dumps(entry))
+        text = f"{data.get('result')} {data.get('stderr', '')}"
+        if data.get("stopped") == "cost cap" or (a.max_cost is not None and spent(state) >= a.max_cost):
+            log("Cost cap reached.")
+            return "cost cap"
+        if not data.get("is_error"):
+            break
+        if not rb.LIMIT.search(text):
+            log("Response run failed:", text[:800])
+            return "error"
+        seconds = rb.wait_seconds(text, 1800)
+        log(f"Usage limit: waiting {seconds // 60} min.")
+        SLEEP(seconds)
+    else:
+        return "limit"
+    reviews = sum(r.get("cost_usd") or 0 for r in state.get("reviews", []))
+    return rb.run_loop(runner, lambda: rb.check(box, False), state, save, 5, model, log=log,
+                       max_cost=None if a.max_cost is None else a.max_cost - reviews)
 
 
 def critique(a, box, runs, model, effort, critic):
@@ -134,8 +202,8 @@ def critique(a, box, runs, model, effort, critic):
             if md.exists():
                 return name, md.read_text(encoding="utf-8")
             focus = FOCUS.get(name, FOCUS["RQ"])
-            _, data, raw, _ = session_call(a.cli, box, CRITIC.format(date=date, target=target, focus=focus),
-                                           None, critic, effort, a.timeout, read_only=True)
+            data, raw = fresh_call(a, box, runs, CRITIC.format(date=date, target=target, focus=focus), critic,
+                                   effort, f"critique-r{k}:{name}", share=a.jobs)
             (outdir / f"{name}.raw").write_text(raw, encoding="utf-8")
             report = str(data.get("result") or "").strip()
             if data.get("is_error") or "|" not in report:
@@ -144,8 +212,12 @@ def critique(a, box, runs, model, effort, critic):
             md.write_text(report + "\n", encoding="utf-8")
             return name, report
 
-        with ThreadPoolExecutor(a.jobs) as pool:
-            reports = dict(pool.map(one, todo))
+        try:
+            with ThreadPoolExecutor(a.jobs) as pool:
+                reports = dict(pool.map(one, todo))
+        except CapReached:
+            print(f"Round {k}: cost cap reached.")
+            return "cost cap"
         total = {"blocking": 0, "major": 0, "minor": 0}
         for name, rep in reports.items():
             for s, n in severities(rep).items():
@@ -158,7 +230,7 @@ def critique(a, box, runs, model, effort, critic):
         if not body:
             print("No report produced; stopping.")
             return "error"
-        result = respond_and_check(a.cli, box, runs, RESPOND.format(k=k, reports=body), model, effort, a.timeout, print)
+        result = respond_and_check(a, box, runs, RESPOND.format(k=k, reports=body), model, effort, print)
         if result not in ("pass",):
             print(f"Round {k}: response ended with {result}.")
             return result
@@ -208,8 +280,11 @@ def spotcheck(a, box, runs, model, effort, critic):
             return "error"
         listing = "\n".join(f"- id {c['id']}: \"{c['claim']}\" — cites: " +
                             "; ".join(f"{s['key']} ({s['ref']})" for s in c["sources"]) for c in sample)
-        _, data, raw, _ = session_call(a.cli, box, SPOT.format(claims=listing), None, critic, effort, a.timeout,
-                                       read_only=True)
+        try:
+            data, raw = fresh_call(a, box, runs, SPOT.format(claims=listing), critic, effort, f"spotcheck-{it}")
+        except CapReached:
+            print(f"Spot-check {it}: cost cap reached.")
+            return "cost cap"
         verdicts = parse_verdicts(str(data.get("result") or ""))
         (runs / f"spotcheck-{it}.json").write_text(json.dumps({"sample": sample, "verdicts": verdicts,
                                                                  "raw_result": data.get("result")}, indent=1),
@@ -228,7 +303,7 @@ def spotcheck(a, box, runs, model, effort, critic):
             return "pass"
         items = "\n".join(f"- {by_id.get(v.get('id'), {}).get('file', '?')}: \"{by_id.get(v.get('id'), {}).get('claim', '?')}\""
                           f" — {v.get('verdict')}: {v.get('note')}" for v in bad)
-        result = respond_and_check(a.cli, box, runs, FIX.format(items=items), model, effort, a.timeout, print)
+        result = respond_and_check(a, box, runs, FIX.format(items=items), model, effort, print)
         if result != "pass":
             print(f"Fix after spot-check {it} ended with {result}.")
             return result
@@ -252,14 +327,23 @@ def main():
     ap.add_argument("--max-iterations", type=int, default=3)
     ap.add_argument("--seed", type=int, default=20261113)
     ap.add_argument("--timeout", type=int, default=6 * 3600)
+    ap.add_argument("--max-cost", type=float, default=None,
+                    help="API-equivalent cap in USD for the whole rebuild, stage 1 included")
     a = ap.parse_args()
     box = Path(a.box).resolve()
     runs = box.parent / f"{box.name}-runs"
     if not (runs / "state.json").exists():
         sys.exit("No rebuild state found next to the sandbox.")
-    model, effort = a.model or DEFAULTS[a.cli][0], a.effort or DEFAULTS[a.cli][1]
+    first = next((r for r in load(runs)["runs"] if r.get("models")), {})
+    # A Codex rebuild session resumes with its own model; Claude runs also list the models of their sub-agents.
+    model = a.model or (first["models"][0] if a.cli == "codex" and first.get("models") else DEFAULTS[a.cli][0])
+    effort = a.effort or DEFAULTS[a.cli][1]
     critic = a.critic_model or model
-    (critique if a.stage == "critique" else spotcheck)(a, box, runs, model, effort, critic)
+    print(f"Rebuild model {model}, critic model {critic}, effort {effort}, cap {a.max_cost}; "
+          f"spent so far ${spent(load(runs)):.2f}.", flush=True)
+    result = (critique if a.stage == "critique" else spotcheck)(a, box, runs, model, effort, critic)
+    print(f"Result: {result}; spent ${spent(load(runs)):.2f}.")
+    sys.exit(0 if result in ("done", "pass", "cap") else 1)
 
 
 if __name__ == "__main__":

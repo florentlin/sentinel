@@ -226,50 +226,80 @@ def claude_run(box, prompt, session, model, effort, timeout, tools=CLAUDE_TOOLS)
 
 
 class CodexWatch:
-    """Follows a Codex run in its thread's rollout file. Stops the run once its own API-equivalent cost reaches
+    """Follows a Codex run in the rollout files of its thread and of the sub-agent threads it spawns, which the
+    thread's own usage leaves out. Stops the run once its API-equivalent cost, sub-agents included, reaches
     `budget`, or once the account's credit balance drops: past the plan's usage limit, a run draws on credits."""
 
     def __init__(self, model, codex_home, session, budget):
         self.root = Path(codex_home or os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "sessions"
         self.model, self.thread, self.budget = model, session, budget
-        self.file, self.pos, self.total, self.limits, self.balance = None, 0, None, None, None
+        self.meta, self.threads, self.limits, self.balance = {}, {}, None, None
         self.update([])
-        self.start, self.balance0 = dict(self.total or {}), self.balance
+        self.start = {t: dict(s["total"] or {}) for t, s in self.threads.items()}
+        self.balance0 = self.balance
+
+    @property
+    def total(self):
+        """Cumulative usage of the main thread."""
+        return (self.threads.get(self.thread) or {}).get("total")
+
+    def _discover(self):
+        """Track the main thread and every thread whose parent is tracked, at any depth."""
+        for f in self.root.rglob("rollout-*.jsonl"):
+            if f not in self.meta:
+                try:
+                    with open(f, encoding="utf-8") as fh:
+                        p = json.loads(fh.readline()).get("payload") or {}
+                    self.meta[f] = (p.get("id"), p.get("parent_thread_id"))
+                except (OSError, ValueError, AttributeError):
+                    pass  # a file still being written: read again at the next poll
+        grew = True
+        while grew:
+            grew = False
+            for f, (tid, parent) in self.meta.items():
+                if tid and tid not in self.threads and (tid == self.thread or parent in self.threads):
+                    self.threads[tid] = {"file": f, "pos": 0, "total": None, "model": self.model}
+                    grew = True
 
     def update(self, lines):
-        """Read the rollout's new token counts. A new session's thread ID comes from its first stdout lines."""
+        """Read the new token counts. A new session's thread ID comes from its first stdout lines."""
         if not self.thread:
             for line in lines[:5]:
                 if '"thread.started"' in line:
                     self.thread = json.loads(line).get("thread_id")
-        if self.thread and not self.file:
-            found = sorted(self.root.rglob(f"rollout-*{self.thread}.jsonl"))
-            self.file = found[-1] if found else None
-        if not self.file:
+        if not self.thread:
             return
-        with open(self.file, "rb") as f:
-            f.seek(self.pos)
-            chunk = f.read()
-        end = chunk.rfind(b"\n") + 1
-        self.pos += end
-        for line in chunk[:end].splitlines():
-            if b'"token_count"' not in line:
-                continue
-            try:
-                payload = json.loads(line)["payload"]
-            except (ValueError, KeyError, TypeError):
-                continue
-            self.total = (payload.get("info") or {}).get("total_token_usage") or self.total
-            self.limits = payload.get("rate_limits") or self.limits
-            credits = (self.limits or {}).get("credits") or {}
-            if credits.get("balance") is not None and not credits.get("unlimited"):
-                self.balance = float(credits["balance"])
+        self._discover()
+        for s in self.threads.values():
+            with open(s["file"], "rb") as f:
+                f.seek(s["pos"])
+                chunk = f.read()
+            end = chunk.rfind(b"\n") + 1
+            s["pos"] += end
+            for line in chunk[:end].splitlines():
+                if b'"turn_context"' in line:
+                    m = re.search(rb'"model":"([^"]+)"', line)
+                    s["model"] = m.group(1).decode() if m else s["model"]
+                if b'"token_count"' not in line:
+                    continue
+                try:
+                    payload = json.loads(line)["payload"]
+                except (ValueError, KeyError, TypeError):
+                    continue
+                s["total"] = (payload.get("info") or {}).get("total_token_usage") or s["total"]
+                self.limits = payload.get("rate_limits") or self.limits
+                credits = (self.limits or {}).get("credits") or {}
+                if credits.get("balance") is not None and not credits.get("unlimited"):
+                    self.balance = float(credits["balance"])
 
-    def cost(self):
-        """API-equivalent cost of this run so far."""
-        if not self.total:
-            return 0
-        return codex_cost(self.model, {k: v - self.start.get(k, 0) for k, v in self.total.items()}) or 0
+    def cost(self, subagents_only=False):
+        """API-equivalent cost of this run so far, sub-agents included."""
+        total = 0
+        for tid, s in self.threads.items():
+            if s["total"] and not (subagents_only and tid == self.thread):
+                base = self.start.get(tid, {})
+                total += codex_cost(s["model"], {k: v - base.get(k, 0) for k, v in s["total"].items()}) or 0
+        return total
 
     def reset_at(self):
         """Reset time (epoch seconds) of a full usage window, if any."""
@@ -325,7 +355,9 @@ def codex_run(box, prompt, session, model, effort, timeout, codex_home, sandbox=
     if (p.returncode or not last) and watch.reset_at():
         stderr += f" Usage limit reached|{watch.reset_at()}"
     data = {"result": last, "usage": usage, "is_error": p.returncode != 0 or not last, "stderr": stderr,
-            "total_cost_usd": codex_cost(model, usage), "cumulative": True, "model": model, "stopped": p.stopped}
+            "total_cost_usd": codex_cost(model, usage), "cumulative": True, "model": model, "stopped": p.stopped,
+            "subagent_cost_usd": round(watch.cost(subagents_only=True), 4),
+            "thread_start_usage": watch.start.get(session) if session else {}}
     return thread, data, p.stdout, secs
 
 
@@ -422,15 +454,22 @@ LIMIT = re.compile(r"usage limit|rate limit|limit reached|too many requests|\b42
 
 def make_entry(state, data, secs, **extra):
     """Record of one run. On a resumed session, Codex reports the thread's cumulative usage: the run's own usage
-    and cost are the difference with the previous run of the same state, which resumes the same thread."""
+    and cost are the difference with the thread's usage at the start of the run, read from its rollout, or else
+    with the previous run of the same state, which resumes the same thread. The cost adds the run's sub-agent
+    threads, measured by `CodexWatch`."""
     usage, cost = data.get("usage") or {}, data.get("total_cost_usd")
     entry = {"run": len(state["runs"]), "seconds": round(secs), "error": bool(data.get("is_error"))}
     if data.get("cumulative"):
-        prev = next((u for u in (r.get("thread_usage") or r.get("usage") for r in reversed(state["runs"])) if u), {})
+        prev = data.get("thread_start_usage")
+        if prev is None:
+            prev = next((u for u in (r.get("thread_usage") or r.get("usage") for r in reversed(state["runs"])) if u), {})
         if usage and all(v >= prev.get(k, 0) for k, v in usage.items()):
             entry["thread_usage"] = usage
             usage = {k: v - prev.get(k, 0) for k, v in usage.items()}
         cost = codex_cost(data.get("model"), usage) if usage else 0
+        if data.get("subagent_cost_usd"):
+            entry["subagent_cost_usd"] = data["subagent_cost_usd"]
+            cost = round((cost or 0) + data["subagent_cost_usd"], 4)
     entry.update({"cost_usd": cost, "usage": usage}, **extra)
     return entry
 

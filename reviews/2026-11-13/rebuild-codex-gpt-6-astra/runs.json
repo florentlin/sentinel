@@ -1,0 +1,31 @@
+{
+ "session": "01a1d6f6-2e79-75a1-bfca-2228ef85e082",
+ "runs": [
+  {
+   "run": 0,
+   "seconds": 1318,
+   "error": false,
+   "thread_usage": {
+    "input_tokens": 5419204,
+    "cached_input_tokens": 5188224,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 35418,
+    "reasoning_output_tokens": 10265
+   },
+   "cost_usd": 32.2527,
+   "usage": {
+    "input_tokens": 5419204,
+    "cached_input_tokens": 5188224,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 35418,
+    "reasoning_output_tokens": 10265
+   },
+   "models": [
+    "gpt-6-astra"
+   ],
+   "main_cost_usd": 9.7822,
+   "subagent_cost_usd": 22.4705,
+   "note": "2026-11-13: sub-agent threads (3, gpt-6-astra) added from their rollouts"
+  }
+ ]
+}
