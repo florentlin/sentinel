@@ -19,6 +19,7 @@ import hashlib
 import json
 import random
 import re
+import subprocess
 import sys
 import threading
 import time
@@ -113,13 +114,18 @@ def spent(state):
 def fresh_call(a, box, runs, prompt, model, effort, label, share=1):
     """A read-only session for a critic or a checker, recorded under `reviews` in the state. A usage limit waits
     for the window to reset; the cap raises CapReached. `share`: sessions running in parallel."""
+    data, raw = {"is_error": True, "result": "no session ran"}, ""
     for _ in range(MAX_WAITS + 1):
         with LOCK:
             left = None if a.max_cost is None else a.max_cost - spent(load(runs))
         if left is not None and left <= 0:
             raise CapReached
-        _, data, raw, secs = session_call(a.cli, box, prompt, None, model, effort, a.timeout, True,
-                                          budget=None if left is None else left / share)
+        try:
+            _, data, raw, secs = session_call(a.cli, box, prompt, None, model, effort, a.timeout, True,
+                                              budget=None if left is None else left / share)
+        except subprocess.TimeoutExpired:
+            print(f"{label}: timed out; started again.", flush=True)
+            continue
         entry = rb.make_entry({"runs": []}, data, secs, stage="2a", label=label)
         entry.pop("run")
         with LOCK:
@@ -164,7 +170,11 @@ def respond_and_check(a, box, runs, prompt, model, effort, log):
         if a.max_cost is not None and spent(state) >= a.max_cost:
             log("Cost cap reached.")
             return "cost cap"
-        session, data, raw, secs = runner(prompt, state["session"])
+        try:
+            session, data, raw, secs = runner(prompt, state["session"])
+        except subprocess.TimeoutExpired:
+            log("Response run timed out; the session is resumed.")
+            continue
         entry = rb.make_entry(state, data, secs, stage="2a")
         state["session"] = session or state["session"]
         state["runs"].append(entry)
@@ -312,6 +322,7 @@ def spotcheck(a, box, runs, model, effort, critic):
 
 
 def main():
+    sys.stdout.reconfigure(line_buffering=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["critique", "spotcheck"])
     ap.add_argument("--cli", choices=["claude", "codex"], required=True)

@@ -177,8 +177,8 @@ POLL = 10
 
 def call(args, prompt, cwd, env, timeout, watch=None):
     """Run a CLI with the prompt on stdin. Every `POLL` seconds, `watch(stdout lines)` may return a reason to stop
-    the run, kept in `stopped`."""
-    t0 = time.time()
+    the run, kept in `stopped`. The timeout and the returned duration count active time: a gap longer than three
+    polls is a standby of the machine and does not count."""
     p = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                          encoding="utf-8", cwd=cwd, env=env)
     out, err = [], []
@@ -191,25 +191,34 @@ def call(args, prompt, cwd, env, timeout, watch=None):
         p.stdin.close()
     except OSError:
         pass
-    stopped = None
+    stopped, active, last = None, 0.0, time.time()
+
+    def tick():
+        nonlocal active, last
+        now = time.time()
+        active += min(now - last, 3 * POLL)
+        last = now
+
     while True:
         try:
             p.wait(timeout=POLL)
             break
         except subprocess.TimeoutExpired:
             pass
-        if time.time() - t0 > timeout:
+        tick()
+        if active > timeout:
             kill_tree(p)
             raise subprocess.TimeoutExpired(args, timeout, output="".join(out), stderr="".join(err))
         stopped = watch(out) if watch else None
         if stopped:
             kill_tree(p)
             break
+    tick()
     for t in readers:
         t.join(10)
     done = subprocess.CompletedProcess(args, p.returncode, "".join(out), "".join(err))
     done.stopped = stopped
-    return done, time.time() - t0
+    return done, active
 
 
 def claude_run(box, prompt, session, model, effort, timeout, tools=CLAUDE_TOOLS):
@@ -222,7 +231,34 @@ def claude_run(box, prompt, session, model, effort, timeout, tools=CLAUDE_TOOLS)
     out = p.stdout
     start = out.find('{"')
     data = json.loads(out[start:]) if start >= 0 else {"is_error": True, "result": (out + p.stderr)[-2000:]}
+    data["cumulative_cost"] = bool(session)  # a resumed session's total_cost_usd includes its earlier runs
     return data.get("session_id", session), data, out, secs
+
+
+def full_window(limits, now=None):
+    """Reset time (epoch seconds) of a usage window that is full and not yet reset, if any."""
+    now = now or time.time()
+    windows = [w for w in ((limits or {}).get("primary"), (limits or {}).get("secondary")) if w]
+    full = [w["resets_at"] for w in windows
+            if (w.get("used_percent") or 0) >= 100 and (w.get("resets_at") or 0) > now]
+    return max(full) if full else None
+
+
+def codex_limits(codex_home):
+    """The account's latest usage windows, from the newest rollout that reports them."""
+    root = Path(codex_home or os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "sessions"
+    for f in sorted(root.rglob("rollout-*.jsonl"), key=lambda f: f.name, reverse=True)[:20]:
+        limits = None
+        with open(f, "rb") as fh:
+            for line in fh:
+                if b'"token_count"' in line and b'"rate_limits"' in line:
+                    try:
+                        limits = json.loads(line)["payload"].get("rate_limits") or limits
+                    except (ValueError, KeyError, TypeError, AttributeError):
+                        pass
+        if limits:
+            return limits
+    return None
 
 
 class CodexWatch:
@@ -303,9 +339,7 @@ class CodexWatch:
 
     def reset_at(self):
         """Reset time (epoch seconds) of a full usage window, if any."""
-        windows = [w for w in ((self.limits or {}).get("primary"), (self.limits or {}).get("secondary")) if w]
-        full = [w["resets_at"] for w in windows if (w.get("used_percent") or 0) >= 100 and w.get("resets_at")]
-        return max(full) if full else None
+        return full_window(self.limits)
 
     def __call__(self, lines):
         self.update(lines)
@@ -328,6 +362,11 @@ def codex_run(box, prompt, session, model, effort, timeout, codex_home, sandbox=
     codex = shutil.which("codex")
     args = [codex, "--search", "exec", "resume"] + common + [session, "-"] if session else \
         [codex, "--search", "exec"] + common + ["-C", str(box), "-"]
+    reset = full_window(codex_limits(codex_home))
+    if reset:  # past a full window, a run draws on credits from its first call: wait for the reset instead
+        return session, {"result": "", "usage": {}, "is_error": True, "stderr": f"Usage limit reached|{reset}",
+                         "total_cost_usd": 0, "cumulative": True, "model": model, "stopped": None,
+                         "subagent_cost_usd": 0, "thread_start_usage": None}, "", 0
     watch = CodexWatch(model, codex_home, session, budget)
     p, secs = call(args, prompt, box, env, timeout, watch=watch)
     thread, usage, last, errors = session, {}, "", []
@@ -396,6 +435,7 @@ def wait_seconds(text, default, now=None):
 
 
 def main():
+    sys.stdout.reconfigure(line_buffering=True)
     ap = argparse.ArgumentParser()
     ap.add_argument("--cli", choices=["claude", "codex"])
     ap.add_argument("--box", required=True, help="sandbox folder, outside the repository")
@@ -444,21 +484,28 @@ def main():
             print("Warning: this run mentions the repository's path; check it for contamination.")
         state_file.write_text(json.dumps(state, indent=1), encoding="utf-8")
 
-    run_loop(runner, lambda: check(box, a.pilot), state, save, a.max_resumes, model,
-             max_waits=a.max_waits, wait=a.wait, max_cost=a.max_cost)
+    result = run_loop(runner, lambda: check(box, a.pilot), state, save, a.max_resumes, model,
+                      max_waits=a.max_waits, wait=a.wait, max_cost=a.max_cost)
+    sys.exit(0 if result == "pass" else 1)
 
 
-LIMIT = re.compile(r"usage limit|rate limit|limit reached|too many requests|\b429\b|quota|try again (later|in)"
-                   r"|resets? (at|in)", re.I)
+LIMIT = re.compile(r"usage limit|rate limit|limit reached|hit your [\w -]*limit|too many requests|\b429\b|quota"
+                   r"|try again (later|in)|resets? (at|in|\d)", re.I)
 
 
 def make_entry(state, data, secs, **extra):
     """Record of one run. On a resumed session, Codex reports the thread's cumulative usage: the run's own usage
     and cost are the difference with the thread's usage at the start of the run, read from its rollout, or else
     with the previous run of the same state, which resumes the same thread. The cost adds the run's sub-agent
-    threads, measured by `CodexWatch`."""
+    threads, measured by `CodexWatch`. A resumed Claude session reports its cumulative cost: the run's own cost
+    is the difference with the previous run's."""
     usage, cost = data.get("usage") or {}, data.get("total_cost_usd")
     entry = {"run": len(state["runs"]), "seconds": round(secs), "error": bool(data.get("is_error"))}
+    if data.get("cumulative_cost") and cost is not None:
+        prev = next((c for c in (r.get("session_cost_usd", r.get("cost_usd")) for r in reversed(state["runs"]))
+                     if c is not None), 0)
+        entry["session_cost_usd"] = cost
+        cost = round(cost - prev, 6) if cost >= prev else cost
     if data.get("cumulative"):
         prev = data.get("thread_start_usage")
         if prev is None:
@@ -496,8 +543,11 @@ def run_loop(runner, check_fn, state, save, max_resumes, model, max_waits=48, wa
         try:
             session, data, raw, secs = runner(prompt, state["session"])
         except subprocess.TimeoutExpired:
-            log("Run timed out.")
-            return "timeout"
+            if not state["session"]:
+                log("Run timed out before its session was recorded.")
+                return "timeout"
+            log("Run timed out; the session is resumed.")
+            continue
         entry = make_entry(state, data, secs, models=list(data.get("modelUsage", {}).keys()) or [model])
         state["session"] = session or state["session"]
         state["runs"].append(entry)
