@@ -240,6 +240,10 @@ def critique(a, box, runs, model, effort, critic):
         if not body:
             print("No report produced; stopping.")
             return "error"
+        dec = box / "decisions.md"
+        if dec.exists() and re.search(rf"^#+\s*Review round {k}\b", dec.read_text(encoding="utf-8"), re.M):
+            print(f"Round {k}: the response is already in decisions.md.", flush=True)
+            continue
         result = respond_and_check(a, box, runs, RESPOND.format(k=k, reports=body), model, effort, print)
         if result not in ("pass",):
             print(f"Round {k}: response ended with {result}.")
