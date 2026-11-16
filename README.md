@@ -23,7 +23,6 @@ Secondary: coordination between roles, durability across model generations, exte
 | [`3-paper/`](3-paper/) | Writing |
 | [`decisions/`](decisions/) | Structural decisions (ADRs) |
 | [`archive/`](archive/) | Superseded design state of 2026-10-03: POC v0, decisions 0002, 0003, 0005 |
-| [`reviews/`](reviews/) | Challenge reports, dated |
 | [`tools/`](tools/) | Repository checks (`check_repo.py`), document challenge (`challenge.py`) |
 
 [`AGENTS.md`](AGENTS.md): rules for AI agents, single source; [`CLAUDE.md`](CLAUDE.md) imports it.
@@ -32,7 +31,7 @@ Secondary: coordination between roles, durability across model generations, exte
 
 | Phase | Status |
 |---|---|
-| Framing | v2.0 — 2026-11-12 ([decision 0008](decisions/0008-reframing.md)), after the challenge of 2026-11-06 ([reports](reviews/2026-11-06/claude-fable/)); next: counter-review with Claude Code (Fable 5.2) and Codex (Sol) |
-| State of the art | Verified review — 2026-09-24: 9 axes, 246 sources re-read in their primary version; additions on 2026-10-02 (276 sources); rerun around the new research questions after the counter-review |
+| Framing | v2.1 — 2026-11-16 ([decision 0008](decisions/0008-reframing.md), [decision 0009](decisions/0009-critique-triage.md)), after the challenge of 2026-11-06 and three independent rebuilds; reports under tag `reviews-end-2026-11-16` |
+| State of the art | Verified review — 2026-09-24: 9 axes, 246 sources re-read in their primary version; additions on 2026-10-02 (276 sources); rerun next, around the research questions and from the [work list](decisions/0009-critique-triage.md#state-of-the-art-work-list) |
 | POC | Design v0 archived on 2026-11-06 (tag `v0-design-2026-10-03`), never run; rebuilt step by step after the state of the art |
 | Paper | Not started |

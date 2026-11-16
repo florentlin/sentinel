@@ -1,1 +1,0 @@
-The POC will run through three methods: the Claude Code CLI, the Codex CLI, and a direct model API (e.g., DeepSeek) driven by the project's own minimal harness instead of an external one. Whether OpenCode stays is open.

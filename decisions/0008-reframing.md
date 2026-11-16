@@ -5,7 +5,7 @@
 
 ## Context
 
-The challenge of 2026-11-06 ([reports](../reviews/2026-11-06/claude-fable/)) raised 28 blocking points. [Decision 0007](0007-reframing-and-clean-up.md) archived the POC design and sent the framing, root and decision points to a reframing. The owner took seven decisions, D1 to D7, between 2026-11-10 and 2026-11-12. Each resolves challenge points listed in `REFRAMING.md`, deleted with this decision; its last version stays in the git history.
+The challenge of 2026-11-06 (reports under tag `reviews-end-2026-11-16`) raised 28 blocking points. [Decision 0007](0007-reframing-and-clean-up.md) archived the POC design and sent the framing, root and decision points to a reframing. The owner took seven decisions, D1 to D7, between 2026-11-10 and 2026-11-12. Each resolves challenge points listed in `REFRAMING.md`, deleted with this decision; its last version stays in the git history.
 
 ## Decision
 

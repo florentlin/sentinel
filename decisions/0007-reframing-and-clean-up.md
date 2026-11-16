@@ -5,7 +5,7 @@
 
 ## Context
 
-An independent challenge of the repository ran on 2026-11-06: one isolated Claude Code session per document, Fable 5.1, no user configuration ([reports](../reviews/2026-11-06/claude-fable/)). It raised 28 blocking points on the root files, the framing, the state of the art and the decisions. Most trace back to the framing:
+An independent challenge of the repository ran on 2026-11-06: one isolated Claude Code session per document, Fable 5.1, no user configuration (reports under tag `reviews-end-2026-11-16`). It raised 28 blocking points on the root files, the framing, the state of the art and the decisions. Most trace back to the framing:
 
 - hypotheses that the planned experiments cannot falsify (H1, H4, H5, H6, H7);
 - a statistical power that 8 tasks × 3 trials cannot reach;
