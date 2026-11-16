@@ -1,6 +1,6 @@
 # Glossary
 
-Updated: 2026-11-12 · Version: 2.0 ([decision 0008](../decisions/0008-reframing.md))
+Updated: 2026-11-16 · Version: 2.1 ([decision 0008](../decisions/0008-reframing.md), [decision 0009](../decisions/0009-critique-triage.md))
 
 The glossary holds only terms that the [problem statement](problem-statement.md) and the [methodology](methodology.md) use.
 
@@ -23,7 +23,8 @@ The glossary holds only terms that the [problem statement](problem-statement.md)
 | MCP | Model Context Protocol: a protocol that connects agents to tools and data. |
 | Wrapper | Code outside the harness that runs before, around or after a session. |
 | Project | A series of tasks toward one goal, spread over many sessions, drawing on shared knowledge: documents, decisions, conventions. |
-| Session | One run of a harness, from start to exit, with one context. |
+| Session | Work of a harness from a start without an earlier transcript. Resuming the transcript or compacting the context continues the session; a sub-agent belongs to the session that launched it. |
+| Episode | A segment of a project replayed as one unit of comparison: its tasks share artifacts and memory, so they are not independent. |
 | Task | A unit of work with an expected result, given to an agent. |
 | Role | A responsibility in a project, held by a human or an agent. Job titles (project manager, developer, QA) are reference points, not a closed list. |
 | Context | What the model sees at a given moment: instructions, history, tool results, files. |
@@ -32,6 +33,6 @@ The glossary holds only terms that the [problem statement](problem-statement.md)
 | Testbed | The tasks and sources that produce the evidence. |
 | Scripted user | A model or script that answers the agent's questions from a hidden answer sheet, in place of the user. |
 | Grader | A model or script that scores outputs during an evaluation. |
-| Lift | The difference between two named configurations on one result (success, tokens, time, interventions), on the same tasks. |
+| Lift | The difference between two named configurations on one result (success, tokens, time, interventions, human minutes), on the same episodes. |
 | Cost–quality plane | A plot where each configuration is a point; a configuration is worth keeping only if no other gives better quality at equal or lower cost. |
 | Evidence level | Reliability of a source, from A to D ([methodology](methodology.md#sources-and-evidence-level)). |

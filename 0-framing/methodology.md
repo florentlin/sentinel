@@ -1,6 +1,6 @@
 # Methodology
 
-Updated: 2026-11-12 · Version: 2.0 ([decision 0008](../decisions/0008-reframing.md))
+Updated: 2026-11-16 · Version: 2.1 ([decision 0008](../decisions/0008-reframing.md), [decision 0009](../decisions/0009-critique-triage.md))
 
 ## Phases
 
@@ -18,6 +18,8 @@ Updated: 2026-11-12 · Version: 2.0 ([decision 0008](../decisions/0008-reframing
 | B | Preprint, public benchmark, open data, independent research |
 | C | Official source, not peer-reviewed: vendor documentation or blog (interested party), regulator, foundation, official text |
 | D | Community, press, experience report |
+
+A workshop paper is level B. The registry records the version read and the authors' ties to a vendor whose product the source assesses; an organisation counts once in the totals by level.
 
 A source is cited only after it has been read. A registry entry that was not re-read says so and cannot carry a finding on its own. A finding that rests only on C or D sources is flagged as such.
 
@@ -40,6 +42,7 @@ The unit compared is a configuration: a harness, an overlay (possibly empty) and
 | Configuration | Purpose |
 |---|---|
 | Bare harness, one model, at several capability levels | References |
+| Bare harness with a short hand-written `AGENTS.md`, one model | Ordinary practice: the reference an overlay has to beat |
 | Overlay, one model | What the overlay changes |
 | Overlay with orchestrator and judge, several models per run | Whether routing per subtask beats the references |
 | Orchestrator with fixed routing: always the small model, always the frontier model | Baselines for the judge |
@@ -54,20 +57,21 @@ The same model runs on two harnesses only when results differ between harnesses 
 | This repository and the owner's own preferences | First runs of each overlay component, as soon as it is built. A real multi-session project, without client data. | The owner's own data: any account and provider. |
 | Replays of public project histories: issues, discussions, documentation and commits, in their original order | Main evidence. A multi-session project whose tasks tests can check, and whose documents change and contradict each other. History taken after the models' training cutoff, to limit contamination. One project is held out for evaluation only. | Public: any account and provider, licenses respected. |
 | Public benchmarks | Single-model references; the difficulty range for the judge; pieces of RQ1 such as changing requirements, conflicting timelines, a policy that outranks the user ([A2](../1-state-of-the-art/a2-evolving-context.md) finding 14). | Public: licenses respected. |
-| A scripted user | Answers the agent's questions from a hidden answer sheet, so that questions to the user and human interventions can be measured. Some tasks hold missing or contradictory information that only the user can settle. | — |
+| A scripted user | Answers the agent's questions from a hidden answer sheet, so that questions to the user and human interventions can be measured. Some tasks hold missing or contradictory information that only the user can settle. Calibrated on a few runs where the owner answers in its place. | — |
 | Real client projects | Later, to check that results hold on real projects. | Never in the repository. Only on business accounts whose terms exclude training on the data, with the client's agreement, and on providers and processing regions the agency's policy allows. |
 
 ## Measurement
 
 | Item | Rule |
 |---|---|
-| Results | Per task and configuration: success; tokens by type (input, cached, output); time per session, waits for limit windows excluded; human interventions, counted as questions answered by the scripted user and permission requests escalated to it. |
-| Comparison | Configurations run on the same tasks. Paired differences per result, with confidence intervals from a bootstrap over tasks. The difference between two named configurations on one result is a lift. Each configuration is a point on a cost–quality plane. |
-| References | Per harness: the bare harness with one model, at several capability levels. Each run records the context the harness sends, which shows whether the run was bare. |
-| Sample size | Before each batch, a power analysis sets the number of tasks and trials, from the smallest difference worth detecting and the variance measured in the pilot. |
-| Grading | Automatic checks first: tests, exact answers. Otherwise a grader from a model family not under test, blind to the configuration, with answer order randomized, checked against human grades on a sample. |
+| Results | Per task and configuration: success within the task budget; tokens by type (input, cached, output); time per session, waits for limit windows excluded; human interventions, counted as questions answered by the scripted user and permission requests escalated to it; instructions repeated or corrected per session. Per episode: whether the whole replayed history is completed. On the repository testbed: the owner's minutes of set-up, upkeep and review. |
+| Task budget | Time and tokens per task, set before each batch. A task unfinished within the budget is a failure. |
+| Comparison | Configurations run on the same episodes. Tasks of one episode share artifacts and memory, so the unit is the episode: paired differences per result, with confidence intervals from a bootstrap over episodes. The difference between two named configurations on one result is a lift. Each configuration is a point on a cost–quality plane. |
+| References | Per harness: the bare harness with one model, at several capability levels, and the same with a short hand-written `AGENTS.md`. Each run records the context the harness sends, which shows whether the run was bare. |
+| Sample size | Before each batch, a power analysis sets the number of episodes and trials, from the smallest difference worth detecting and the variance measured in the pilot. That difference is also the margin δ of the decision rule, per result. |
+| Grading | Automatic checks first: tests, exact answers. Passing tests and acceptance are reported apart: the grader below also judges a sample of runs that pass, as a reviewer would before merging. Otherwise a grader from a model family not under test, blind to the configuration, with answer order randomized, checked against human grades on a sample. |
 | Components | Added one at a time, in build order. Each addition is measured against the configuration without it, so a component's effect is stated given the components already present. Interactions are tested only for pairs that matter, such as memory and judge. |
-| Decision rule | A component stays when it improves quality or lowers cost, with an interval that excludes zero. Otherwise the result reads "no evidence", and the owner decides. |
+| Decision rule | Cost has two parts: money, and human minutes including the set-up and upkeep of the overlay. A component stays when quality improves, or when quality stays within δ while one cost part falls and the other stays within its δ, each interval excluding the boundary. It is negligible when the whole interval lies within ±δ, and otherwise reads "no evidence". A trade between money and minutes goes to the owner, and the decision is recorded. |
 | Judge | Its decisions are scored against labelled examples held out from its calibration. The minimum number of examples per decision type is set before calibration. |
 | Cost | Money is computed afterwards from one dated price table. The cached share is reported per harness, not compared across harnesses: each harness manages its own cache. |
 | Native memory | Off in every run, except in a configuration that measures it. The memory folder is checked empty after each run. |
