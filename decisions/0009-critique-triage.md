@@ -5,7 +5,7 @@
 
 ## Context
 
-Three independent rebuilds of this research went through one or two critique rounds ([stage 2a plan](../reviews/2026-11-13/stage-2a-plan.md)). Read against our framing and state of the art, their critic reports give 28 points, M1 to M9 on the method and S1 to S19 on the state of the art ([critiques-vs-ours](../reviews/2026-11-16/critiques-vs-ours.md)). The owner accepted all of them, M2 in part. On the same day, the owner asked that the framing state the value of the results; a vendor graph store for agents, read on 2026-11-16, bets on structured shared state without measuring its effect on agent results.
+Three independent rebuilds of this research went through one or two critique rounds; their plans, stage 1 copies and tools are kept under tag `rebuild-end-2026-11-16`; the critic reports and run logs stay outside the repository. Read against our framing and state of the art, their critic reports give 28 points, M1 to M9 on the method and S1 to S19 on the state of the art ([critiques-vs-ours](../reviews/2026-11-16/critiques-vs-ours.md)). The owner accepted all of them, M2 in part. On the same day, the owner asked that the framing state the value of the results; a vendor graph store for agents, read on 2026-11-16, bets on structured shared state without measuring its effect on agent results.
 
 ## Decision
 
@@ -32,6 +32,7 @@ Three independent rebuilds of this research went through one or two critique rou
 | Keep RQ1 as a design question ("how should an overlay keep knowledge") | It names neither the decision it informs nor the ordinary practice it must beat |
 | Three-way comparison of ours with the rebuilds (stage 2b) | Not run: the critic reports already give its main points, at no further cost |
 | Further critique rounds and spot-checks | Stopped on 2026-11-16 for their token cost |
+| Keep the rebuild material in the repository | Distilled into this decision; removed on 2026-11-16, kept under the tag |
 
 ## Consequences
 

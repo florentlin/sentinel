@@ -1,6 +1,6 @@
 # Rebuild critiques applied to ours
 
-Date: 2026-11-16 · Reviewed: tag `framing-2026-11-12` (`0-framing/`, `1-state-of-the-art/` without `notes/`) · Input: the round 1 and 2 critic reports of the three rebuilds ([stage 2a plan](../2026-11-13/stage-2a-plan.md), [replicate plan](../2026-11-13/fable-replicate-plan.md))
+Date: 2026-11-16 · Reviewed: tag `framing-2026-11-12` (`0-framing/`, `1-state-of-the-art/` without `notes/`) · Input: the round 1 and 2 critic reports of the three rebuilds (kept outside the repository; plans, stage 1 copies and tools under tag `rebuild-end-2026-11-16`)
 
 Of 317 critic points, about 97 apply to our framing or state of the art; merged, they give the 28 rows below. Each was checked against our text; the external sources the critics cite were not read, so each "Register" or "Read" action is a lead for the state-of-the-art rerun, not a finding.
 
