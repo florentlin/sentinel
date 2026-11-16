@@ -73,7 +73,7 @@
 
 - **Sweep effort by agency task type**, and start over with each new model.
 - **"Anti-overload" treatment**: audit prompts, skills and `AGENTS.md`, then measure cost and quality before and after.
-- **Decision layer:** compare, with an identical API, Jev, a local alternative (Laya or kev) and a small model (same decomposition into questions, same calibration). Learn two thresholds per question and always provide a "none / unknown" option. First use case: classifying assertions in the integration protocol ([model v0](../archive/2-poc/model-v0.md)); then the hook points of H4 (task start, question to the user, permission request), served as an MCP tool to Claude Code and Codex.
+- **Decision layer:** compare, with an identical API, Jev, a local alternative (Laya or kev) and a small model (same decomposition into questions, same calibration). Learn two thresholds per question and always provide a "none / unknown" option. First use case: classifying assertions in the integration protocol (model v0, tag `v0-design-2026-10-03`); then the hook points of H4 (task start, question to the user, permission request), served as an MCP tool to Claude Code and Codex.
 - **Open questions:**
   - What share of agency tasks is automatically verifiable, a condition for effort escalation?
   - Do calibrated thresholds survive silent model updates?

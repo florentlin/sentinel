@@ -20,9 +20,7 @@ Secondary: coordination between roles, durability across model generations, exte
 | [`0-framing/`](0-framing/) | Problem statement, methodology, glossary |
 | [`1-state-of-the-art/`](1-state-of-the-art/) | Cross-cutting synthesis, per-axis syntheses, tools, sources; dated raw notes in `notes/` |
 | `2-poc/` | Rebuilt step by step after the state of the art |
-| [`3-paper/`](3-paper/) | Writing |
 | [`decisions/`](decisions/) | Structural decisions (ADRs) |
-| [`archive/`](archive/) | Superseded design state of 2026-10-03: POC v0, decisions 0002, 0003, 0005 |
 | [`tools/`](tools/) | Repository checks (`check_repo.py`), document challenge (`challenge.py`) |
 
 [`AGENTS.md`](AGENTS.md): rules for AI agents, single source; [`CLAUDE.md`](CLAUDE.md) imports it.

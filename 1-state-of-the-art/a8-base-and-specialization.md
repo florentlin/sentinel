@@ -36,7 +36,7 @@
 
 ## Implications
 
-- **Base**: the [model v0](../archive/2-poc/model-v0.md) — project knowledge, protocols, adapters on standard files.
+- **Base**: the model v0 (tag `v0-design-2026-10-03`) — project knowledge, protocols, adapters on standard files.
 - **Project-type pack**: a knowledge folder (typical glossary, checklists, default source hierarchy, roles, typical acceptance criteria) and a ceremony level. No dedicated workflow (H6), whereas Spec Kit and Archon also specialize through workflows: H6 remains to be tested. Precedents: Agent OS profiles, Compound Packs.
 - **Two ceremony paths**: short (proposal, tasks, tested implementation, review) and full (brief, spec, architecture, work packages), with an explicit switching rule.
 - **Capitalization**: at the end of each project, propose additions to the pack, validated by a human.
@@ -45,5 +45,5 @@
 
 - **Measure a pack's marginal value**: same task with and without the pack, at equal cost.
 - **Measure the share of the setup** that changes knowledge, and the share that changes the workflow (H6).
-- **Pre-task skill search (H8)**: compare no skills, a curated library selected at task start, and third-party skills found by search and vetted; quality rated blind ([protocol](../archive/2-poc/protocol.md), E8).
+- **Pre-task skill search (H8)**: compare no skills, a curated library selected at task start, and third-party skills found by search and vetted; quality rated blind (protocol, tag `v0-design-2026-10-03`; E8).
 - **Open question:** which project types to retain for the agency, and how to break them down along the four axes?

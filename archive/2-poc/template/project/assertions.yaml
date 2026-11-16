@@ -1,5 +1,0 @@
-# Project facts, requirements and constraints. Never deleted: status superseded or abandoned.
-# Fields: id, statement, topic, status (proposed|validated|contested|superseded|abandoned),
-#         valid_from (event date), source, author, authority (1-7), supersedes, roles.
-# Check after each change: python3 tools/project.py check
-[]
