@@ -4,7 +4,7 @@ Research repo: how to work efficiently with AI agents on projects. Phases: state
 
 ## Layout
 - `0-framing/`: research questions, scope, methodology, glossary. No hypotheses.
-- `1-state-of-the-art/`: one synthesis per axis (`aN-*.md`), `tools.md`, `sources.md`, `models.md` (frontier model releases, created by the rerun); raw notes in `1-state-of-the-art/notes/<date>/`. The cross-cutting synthesis ends with the hypotheses.
+- `1-state-of-the-art/`: one synthesis per research question (`rqN-*.md`), `security.md`, `tools.md`, `sources.md`, `models.md` (frontier model releases). Raw notes in `1-state-of-the-art/notes/<date>/`. The cross-cutting synthesis ends with the hypotheses.
 - `2-poc/`: rebuilt step by step after the state of the art ([0007](decisions/0007-reframing-and-clean-up.md)).
 - `decisions/`: ADRs `NNNN-slug.md`, with Context, Decision, Alternatives considered, Consequences.
 - Tag `v0-design-2026-10-03`: superseded POC design (model v0, scenario, decisions 0002, 0003, 0005). Not current: read it only when asked. Never put its `2-poc/scenario/ground-truth/` in the context of an agent under evaluation.

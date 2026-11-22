@@ -22,8 +22,8 @@ The state of the art (reviewed 2026-10-02) is organised by nine axes, A1 to A9, 
 | 6 | RQ6 Durability, RQ7 External skills | S15; `models.md`; the owner's hypothesis that skills help only on highly similar tasks; how each harness installs and updates external skills |
 | 7 | Closing | Cross-cutting synthesis; gaps restated as search-based absences with their queries; hypotheses, including the points of version 1.3 on H1 to H8; [M9](0009-critique-triage.md#decision) applied to `sources.md` |
 
-3. In each lot, one Sonnet sub-agent reads the primary sources and writes `notes/<date>/rqN.md`: per source, the version read, date, type, level, vendor ties, the claim checked and where it stands in the source; every search query behind an absence claim. The main session writes the synthesis from these notes and re-reads in the source only the points rated blocking.
-4. The owner reviews each lot before the next starts.
+3. In each lot, one subagent reads the primary sources and writes `notes/<date>/rqN.md`: per source, the version read, date, type, level, vendor ties, the claim checked and where it stands in the source; every search query behind an absence claim. The main session writes the synthesis from these notes and re-reads in the source only the points rated blocking. The original plan named Sonnet for the Claude Code session. On 2026-11-18 the owner approved GPT-6.2 Sol at high effort in Codex for Lot 1. On 2026-11-22 the owner asked to switch research subagents to Astra. Lot 2 used GPT-6.2 Astra at medium effort for the initial source review and at owner-authorized max effort for the 2026-11-22 follow-up on the research protocol. Lot 3 and the remaining lots use GPT-6.2 Astra at max effort.
+4. The owner reviewed Lots 1 and 2 individually. On 2026-11-22 the owner authorized completing the remaining research through Lot 7 and bringing back one combined synthesis for final review. Independent source searches can proceed in parallel. The remaining weekly allowance is available for this research. At the owner’s request on the same date, additional Astra reviewers at max effort independently check the final measurement design, source registry/local-model evidence and repository consistency. Experimental runs are a separate phase.
 
 ## Alternatives considered
 
@@ -37,5 +37,7 @@ The state of the art (reviewed 2026-10-02) is organised by nine axes, A1 to A9, 
 
 ## Consequences
 
+- On 2026-11-22 the RQ syntheses replaced the earlier axes. Coordination and memory cover A1–A2, portability covers A3, and money and elapsed time from A4 are outcomes across the comparisons. A5 feeds the judge and model timeline, A6 and A7 feed durability and evaluation, and A8 and A9 feed external skills and security. The earlier tool comparisons, OCR survey, commercial price snapshots and project-type specialization designs are retained in the historical review. Specialization remains deferred under decision 0008.
+
 - `AGENTS.md` and the links from `0-framing/` to `aN` findings change as files move.
-- The closing tags `sota-<date>`, then removes `notes/` under a tag.
+- The closing tags `sota-<date>` with the source notes. At the 2026-11-22 review handoff the notes are kept in the checkout so the owner can follow evidence links. The subsequent archive must retain access to the tagged copies from the syntheses.

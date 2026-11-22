@@ -80,7 +80,12 @@ def check_sources():
     keys = [k for k, _ in rows]
     if keys != sorted(keys):
         problems.append("sources.md: rows not sorted by key")
-    files = sorted(glob.glob(os.path.join(SOA, "a*.md"))) + [os.path.join(SOA, f) for f in ("README.md", "tools.md")]
+    synthesis_patterns = ("a*.md", "rq[0-9]*.md", "security.md")
+    files = sorted(
+        path for pattern in synthesis_patterns
+        for path in glob.glob(os.path.join(SOA, pattern))
+    )
+    files.extend(os.path.join(SOA, name) for name in ("README.md", "models.md", "tools.md"))
     for path in files:
         name = os.path.basename(path)
         for m in re.finditer(r"\[([^\[\]]+)\](?!\()", open(path, encoding="utf-8").read()):

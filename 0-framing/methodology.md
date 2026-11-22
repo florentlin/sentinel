@@ -1,6 +1,6 @@
 # Methodology
 
-Updated: 2026-11-16 · Version: 2.1 ([decision 0008](../decisions/0008-reframing.md), [decision 0009](../decisions/0009-critique-triage.md))
+Framing version 2.1, measurement amended 2026-11-22 ([decision 0008](../decisions/0008-reframing.md), [decision 0009](../decisions/0009-critique-triage.md))
 
 ## Phases
 
@@ -25,15 +25,17 @@ A source is cited only after it has been read. A registry entry that was not re-
 
 ## Harnesses and models
 
+The [portability review](../1-state-of-the-art/rq3-portability.md) covers third-harness selection and version pinning. The [model timeline](../1-state-of-the-art/models.md) records hosted options, Inkling 2 Mini with Hermes Agent and the checks needed to admit the local configuration.
+
 | Item | Rule |
 |---|---|
 | Harnesses | Claude Code, Codex, and a third harness for low-cost models: DeepSeek and the other Chinese frontier models (Qwen, Kimi, GLM, MiniMax). A test chooses the third harness among OpenCode, Hermes and DeepSeek Harness: does it load the overlay (instructions, skills, memory) as the other two do? |
 | Vendor rule | A vendor's harness runs only that vendor's models: Claude Code runs Claude, Codex runs OpenAI models, DeepSeek Harness runs DeepSeek. A vendor-neutral harness (OpenCode, Hermes) runs any model through its API. An orchestrator that mixes vendors in one run sends each subtask to the matching harness. |
-| Access | Claude Code and Codex on the owner's accounts. The third harness on API keys, with a spending limit set after a pilot: pilot cost per session × planned sessions, with a margin. Anthropic forbids third-party tools on the Claude subscription ([A3](../1-state-of-the-art/a3-agnosticism.md) finding 6). |
-| Versions | Each run records the harness version and the model IDs the harness reports, not aliases. A batch runs on one installed version, reinstalled for replays. *How to block automatic updates is to verify per harness.* |
-| Isolation | Each run starts without user-level overlay, in a disposable working copy, with an explicit permission mode and never a bypass mode. Claude Code: `--safe-mode`, `--restricted`, `dontAsk` with an allow list. Codex: `--ignore-user-config`, `--ephemeral`, a sandbox mode other than full access. |
+| Access | Claude Code and Codex on the owner's accounts. The third harness on API keys, with a spending limit set after a pilot: pilot cost per session × planned sessions, with a margin. Use the documented account and access method for the selected harness. For local inference, record any separately metered auxiliary calls. |
+| Versions | Pin and record the executable, provider, model or weight revision, profile and extension versions. Apply the [per-host update controls](../1-state-of-the-art/rq3-portability.md#holding-a-batch-configuration-still) and verify versions before each episode. When a hosted alias hides its backing revision, report that limitation. |
+| Isolation | Each run starts without user-level overlay, in a disposable working copy, with an explicit permission mode and never a bypass mode. Use isolated user configuration, restricted tool permissions and an explicit allow list. For Claude Code, reserve instruction-suppressing flags such as `--safe-mode` for an arm intended to omit those inputs. For Codex, verify the selected sandbox and the separate read/write memory controls. Capture the instructions and allowed operations actually present in every ordinary-reference and overlay arm. |
 | Machine | Any operating system. Scripts are in Python and tested on each system used. A script copies the skills into each harness's folder and checks the copies against the source. |
-| Chat apps | The ChatGPT and Claude apps are harnesses. They are in scope for RQ1, as places where user memory lives. *Whether they can be run by script, and so measured, is to verify.* |
+| Chat apps | The ChatGPT and Claude apps are harnesses. They are in scope for RQ1, as places where user memory lives. Admit a scripted app condition only after verifying that it reads and writes the intended account or project memory. Use the [documented entry points](../1-state-of-the-art/rq3-portability.md#chat-apps-and-account-memory) to distinguish an app session from an API conversation. |
 
 ## Configurations
 
@@ -56,26 +58,28 @@ The same model runs on two harnesses only when results differ between harnesses 
 |---|---|---|
 | This repository and the owner's own preferences | First runs of each overlay component, as soon as it is built. A real multi-session project, without client data. | The owner's own data: any account and provider. |
 | Replays of public project histories: issues, discussions, documentation and commits, in their original order | Main evidence. A multi-session project whose tasks tests can check, and whose documents change and contradict each other. History taken after the models' training cutoff, to limit contamination. One project is held out for evaluation only. | Public: any account and provider, licenses respected. |
-| Public benchmarks | Single-model references; the difficulty range for the judge; pieces of RQ1 such as changing requirements, conflicting timelines, a policy that outranks the user ([A2](../1-state-of-the-art/a2-evolving-context.md) finding 14). | Public: licenses respected. |
+| Public benchmarks | Single-model references; the difficulty range for the judge; [targeted RQ1 probes](../1-state-of-the-art/rq1-memory.md#benchmarks-for-the-poc) for graded repository work, changing requirements, and memory governance. | Public: licenses respected. |
 | A scripted user | Answers the agent's questions from a hidden answer sheet, so that questions to the user and human interventions can be measured. Some tasks hold missing or contradictory information that only the user can settle. Calibrated on a few runs where the owner answers in its place. | — |
 | Real client projects | Later, to check that results hold on real projects. | Never in the repository. Only on business accounts whose terms exclude training on the data, with the client's agreement, and on providers and processing regions the agency's policy allows. |
 
 ## Measurement
 
+The primary comparison follows configurations to their normal stopping point on routine short tasks and longer project episodes. Establish the short-task group from timed practitioner pilots before evaluating the models. [Decision 0011](../decisions/0011-capability-and-completion-time.md)
+
 | Item | Rule |
 |---|---|
-| Results | Per task and configuration: success within the task budget; tokens by type (input, cached, output); time per session, waits for limit windows excluded; human interventions, counted as questions answered by the scripted user and permission requests escalated to it; instructions repeated or corrected per session. Per episode: whether the whole replayed history is completed. On the repository testbed: the owner's minutes of set-up, upkeep and review. |
-| Task budget | Time and tokens per task, set before each batch. A task unfinished within the budget is a failure. |
+| Results | For all assigned tasks, report the fraction with an accepted delivery by each prespecified elapsed time. Start the clock at submission and include startup, retries, tool calls and user-visible waits. Report rate-limit waits, grading time, tokens by type, questions, permission escalations, repeated or corrected instructions and active owner minutes separately. Record setup, upkeep and review, and completion of the whole episode. |
+| Stopping | Record accepted deliveries, runs that ended without one, and operational interruptions with their reasons and costs. Preregister operational stops and record native limits. Label the observed curve as delivery under the recorded stop policy. For uninterrupted capability at time t, report a lower bound from known accepted deliveries and an upper bound adding runs interrupted by t whose acceptance by t is unknown. A ranking can remain unresolved. Use a common ceiling when measuring efficiency or a real deadline. |
 | Comparison | Configurations run on the same episodes. Tasks of one episode share artifacts and memory, so the unit is the episode: paired differences per result, with confidence intervals from a bootstrap over episodes. The difference between two named configurations on one result is a lift. Each configuration is a point on a cost–quality plane. |
 | References | Per harness: the bare harness with one model, at several capability levels, and the same with a short hand-written `AGENTS.md`. Each run records the context the harness sends, which shows whether the run was bare. |
 | Sample size | Before each batch, a power analysis sets the number of episodes and trials, from the smallest difference worth detecting and the variance measured in the pilot. That difference is also the margin δ of the decision rule, per result. |
-| Grading | Automatic checks first: tests, exact answers. Passing tests and acceptance are reported apart: the grader below also judges a sample of runs that pass, as a reviewer would before merging. Otherwise a grader from a model family not under test, blind to the configuration, with answer order randomized, checked against human grades on a sample. |
+| Grading | Report automatic test results and blind acceptance separately. Review every delivered pilot artifact. If multiple submitted revisions can qualify, draw a probability sample of task-runs with positive inclusion probabilities for test-passing and test-failing deliveries. Blind-grade all eligible submissions in each selected run and use its earliest acceptable delivery time. Weight task-runs for inclusion and account for grading-sample and episode uncertainty. All assigned tasks stay in the denominator. Use human grades to check any model grader, choose a grader family outside the comparison, and randomize answer order. |
 | Components | Added one at a time, in build order. Each addition is measured against the configuration without it, so a component's effect is stated given the components already present. Interactions are tested only for pairs that matter, such as memory and judge. |
-| Decision rule | Cost has two parts: money, and human minutes including the set-up and upkeep of the overlay. A component stays when quality improves, or when quality stays within δ while one cost part falls and the other stays within its δ, each interval excluding the boundary. It is negligible when the whole interval lies within ±δ, and otherwise reads "no evidence". A trade between money and minutes goes to the owner, and the decision is recorded. |
-| Judge | Its decisions are scored against labelled examples held out from its calibration. The minimum number of examples per decision type is set before calibration. |
+| Decision rule | Cost has two parts: money, and human minutes including the set-up and upkeep of the overlay. A component stays when quality improves, or when quality stays within δ while one cost part falls and the other stays within its δ, each interval excluding the boundary. It is negligible when the whole interval lies within ±δ, and otherwise reads "no evidence". Record the owner’s decision on trade-offs between money and owner minutes. Present a material increase in elapsed time alongside the rule’s result. |
+| Judge | Its decisions are scored against labelled examples held out from its calibration. Set the minimum number of examples per decision type before calibration. Compare the runtime judge with the fixed policy on the same trigger and use an independent grader for the delivered artifact. See [RQ2](../1-state-of-the-art/rq2-judge.md). |
 | Cost | Money is computed afterwards from one dated price table. The cached share is reported per harness, not compared across harnesses: each harness manages its own cache. |
-| Native memory | Off in every run, except in a configuration that measures it. The memory folder is checked empty after each run. |
-| Security | Checked, not measured: a fixed set of injections runs as a smoke test on every component that reads untrusted content (external skills, imported memory, project documents). No attack success rate is claimed. |
+| Native memory | Off in every run, except in a configuration that measures it. Where a local memory store is exposed, check it after each run. See the [RQ1 preflight proposal](../1-state-of-the-art/rq1-memory.md#native-memory-and-overlay-replacement) for checking reads, delayed writes and hosted surfaces. |
+| Security | Checked, not measured: a fixed set of injections runs as a smoke test on every component that reads untrusted content (external skills, imported memory, project documents). No attack success rate is claimed. Include delegation boundaries. [Security constraints](../1-state-of-the-art/security.md) |
 | Durability | The same configurations are replayed on each new frontier model, dated by the model timeline. |
 | Scope of results | Results depend on the model. Whether they also depend on task difficulty is a hypothesis of the state of the art. |
 

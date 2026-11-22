@@ -1,10 +1,10 @@
 # Problem statement
 
-Updated: 2026-11-16 · Version: 2.1 ([decision 0008](../decisions/0008-reframing.md), [decision 0009](../decisions/0009-critique-triage.md))
+Updated: 2026-11-22 · Version: 2.1 ([decision 0008](../decisions/0008-reframing.md), [decision 0009](../decisions/0009-critique-triage.md))
 
 ## Context
 
-AI agents run in harnesses such as Claude Code and Codex. A project spans many sessions, and what one session learns must reach the next ones, sometimes in another harness or with another model. Each harness has its own extension points ([A3](../1-state-of-the-art/a3-agnosticism.md) finding 5), and memory takes a different form in each tool ([A2](../1-state-of-the-art/a2-evolving-context.md) finding 9). Frontier models change monthly: five were released in September 2026 ([A5](../1-state-of-the-art/a5-model-adaptation.md) finding 6).
+AI agents run in harnesses such as Claude Code and Codex. A project spans many sessions, and what one session learns must reach the next ones, sometimes in another harness or with another model. Harnesses differ in how they load [project instructions and extensions](../1-state-of-the-art/rq3-portability.md) and in their [memory controls](../1-state-of-the-art/rq1-memory.md#native-memory-and-overlay-replacement). The [model timeline](../1-state-of-the-art/models.md) dates the configurations available for each comparison.
 
 ## Value
 
@@ -19,7 +19,7 @@ Overlays built on existing harnesses and portable across them, for projects. The
 | RQ | Axis | Question | Rank |
 |---|---|---|---|
 | RQ1 | Memory | Which form of shared state gives more accepted work per owner hour and per dollar across sessions, harnesses and contributors: plain versioned files with a hand-written `AGENTS.md`, or structured state? From which project size or number of contributors does the structure pay off, and does it stay reliable when information changes or contradicts itself? | Core, 1 |
-| RQ2 | Judge | At which points of a session does a judge improve results (routing, skills to load, retry or stop, permission requests), and when should it hand over to a larger model or a human? | Core, 2 |
+| RQ2 | [Judge](../1-state-of-the-art/rq2-judge.md) | At which points of a session does a judge improve results (routing, skills to load, retry or stop, permission requests), and when should it hand over to a larger model or a human? | Core, 2 |
 | RQ3 | Portability | Which parts of an overlay work unchanged across harnesses, and which need an adapter per harness? | Core, 3 |
 | RQ4 | Evaluation | How to measure what an overlay changes, separately from the harness and the model? The answer is the [measurement method](methodology.md#measurement), applied by every other question. | Core, method |
 | RQ5 | Coordination | How do roles, human or agent, share project knowledge without overloading each other's context? | Secondary: the team level of RQ1 |
@@ -39,4 +39,4 @@ Shared state is the project and user knowledge an overlay keeps between sessions
 
 ## Hypotheses
 
-The hypotheses close the [state of the art](../1-state-of-the-art/README.md) ([decision 0007](../decisions/0007-reframing-and-clean-up.md)). The state-of-the-art rerun writes them.
+The hypotheses close the [state of the art](../1-state-of-the-art/README.md) ([decision 0007](../decisions/0007-reframing-and-clean-up.md)).

@@ -18,7 +18,7 @@ Secondary: coordination between roles, durability across model generations, exte
 | Folder | Contents |
 |---|---|
 | [`0-framing/`](0-framing/) | Problem statement, methodology, glossary |
-| [`1-state-of-the-art/`](1-state-of-the-art/) | Cross-cutting synthesis, per-axis syntheses, tools, sources; dated raw notes in `notes/` |
+| [`1-state-of-the-art/`](1-state-of-the-art/) | Cross-cutting synthesis, research-question syntheses, tools, sources and dated notes |
 | `2-poc/` | Rebuilt step by step after the state of the art |
 | [`decisions/`](decisions/) | Structural decisions (ADRs) |
 | [`tools/`](tools/) | Repository checks (`check_repo.py`), document challenge (`challenge.py`) |
@@ -29,7 +29,7 @@ Secondary: coordination between roles, durability across model generations, exte
 
 | Phase | Status |
 |---|---|
-| Framing | v2.1 — 2026-11-16 ([decision 0008](decisions/0008-reframing.md), [decision 0009](decisions/0009-critique-triage.md)), after the challenge of 2026-11-06 and three independent rebuilds; reports under tag `reviews-end-2026-11-16` |
-| State of the art | Verified review — 2026-09-24: 9 axes, 246 sources re-read in their primary version; additions on 2026-10-02 (276 sources); rerun next, around the research questions and from the [work list](decisions/0009-critique-triage.md#state-of-the-art-work-list) |
+| Framing | v2.1 — 2026-11-16 ([decision 0008](decisions/0008-reframing.md), [decision 0009](decisions/0009-critique-triage.md)), with the [completion-time amendment](decisions/0011-capability-and-completion-time.md) dated 2026-11-22. Critique reports under tag `reviews-end-2026-11-16` |
+| State of the art | [Combined review through Lot 7](1-state-of-the-art/README.md), 2026-11-22. Seven research questions, security constraints, candidate model configurations and the closing hypotheses are ready for owner review. [Rerun plan](decisions/0010-state-of-the-art-rerun.md). |
 | POC | Design v0 archived on 2026-11-06 (tag `v0-design-2026-10-03`), never run; rebuilt step by step after the state of the art |
 | Paper | Not started |

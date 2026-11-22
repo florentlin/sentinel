@@ -13,7 +13,7 @@ Three independent rebuilds of this research went through one or two critique rou
 |---|---|---|
 | M1 | Cost has two parts, money and human minutes, set-up and upkeep of the overlay included. A component stays when quality improves, or when quality stays within a margin δ while one cost part falls and the other stays within its margin. Results read kept, negligible or no evidence. A trade between money and minutes goes to the owner and is recorded. | [methodology](../0-framing/methodology.md#measurement) |
 | M2 | Measured in addition: the owner's minutes on the repository testbed; instructions repeated or corrected per session; completion of a whole replayed history | [methodology](../0-framing/methodology.md#measurement) |
-| M3 | A task budget is set before each batch; an unfinished task is a failure | [methodology](../0-framing/methodology.md#measurement) |
+| M3 | A task budget is set before each batch; an unfinished task is a failure. Superseded for the primary comparison on 2026-11-22 by [0011](0011-capability-and-completion-time.md) | [methodology](../0-framing/methodology.md#measurement) |
 | M4 | Reference: the bare harness with a short hand-written `AGENTS.md` | [methodology](../0-framing/methodology.md#configurations) |
 | M5 | The unit of comparison is the episode; the bootstrap resamples episodes | [methodology](../0-framing/methodology.md#measurement), [glossary](../0-framing/glossary.md) |
 | M6 | Test success and blind acceptance on a sample are reported apart | [methodology](../0-framing/methodology.md#measurement) |
@@ -37,11 +37,11 @@ Three independent rebuilds of this research went through one or two critique rou
 ## Consequences
 
 - The rerun of the state of the art starts from S1 to S19 and applies M9 to `sources.md`.
-- The power analysis of each batch also sets δ and the task budget.
+- The power analysis sets δ. The original task-budget rule now applies to deadline and equal-resource comparisons ([0011](0011-capability-and-completion-time.md)).
 
 ## State-of-the-art work list
 
-Severity: the highest any critic gave.
+Severity: the highest any critic gave. These rows record the initial critiques. The [2026-11-22 coordination review](../1-state-of-the-art/rq5-coordination.md) corrects S1’s assumption about the published study’s compute ceiling. The [durability review](../1-state-of-the-art/rq6-durability.md) updates S15 with direct verification ablations.
 
 | # | Our text | Problem | Change | Severity |
 |---|---|---|---|---|
