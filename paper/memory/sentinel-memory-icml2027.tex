@@ -1,0 +1,98 @@
+% Derived from sentinel-memory.qmd. Compile with references.bib and the ICML 2027 style archive.
+% https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage[preprint]{icml2027}
+\usepackage[T1]{fontenc}
+\hypersetup{pdfsubject={Narrative review preprint}}
+\renewcommand{\today}{2026-11-28}
+
+\icmltitlerunning{Memory Across Sessions}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Memory Across Agent Sessions}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Sentinel Research Project}{}
+  \end{icmlauthorlist}
+
+  \icmlcorrespondingauthor{Sentinel Research Project}{\href{https://github.com/florentlin/sentinel}{project repository}}
+  \icmlkeywords{AI Agents, Project Memory, Software Engineering, Evaluation}
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{Working draft}
+
+\begin{abstract}
+AI agents working on a project across sessions must recover earlier decisions and recognize when those decisions change. This narrative review compares evidence on repository instructions, full-history replay, retrieval and structured memory. Controlled studies show gains on some artifact rubrics, repository benchmarks and state-revision probes, with results that depend on the task and outcome measured. The evidence reviewed here leaves open whether structured memory improves accepted delivery enough to repay owner review and upkeep on evolving projects. We describe a paired evaluation against versioned files and hand-written project instructions.
+\end{abstract}
+
+\section{Introduction}\label{introduction}
+
+A project decision can outlive the session that produced it. Consider a migration whose approved deadline changes after an estimate was copied into several task notes. An agent starting a fresh session needs to recover the operative deadline, identify who approved the change and decide which downstream work needs revisiting. Finding the old and new statements is only one part of the job.
+
+This review asks when a project owner should add structured memory to versioned files and a hand-written \texttt{AGENTS.md}. Here, \textbf{project memory} means knowledge carried into a fresh session. \textbf{Structured state} adds explicit fields such as the source, authority, effective date and revision status of a claim. A session resumed from its transcript, including after compaction, continues the existing session. The practical outcome is accepted project work, with elapsed time, owner effort and inference cost reported separately.
+
+\section{Review Approach}\label{review-approach}
+
+This draft draws on Sentinel's targeted source review dated 2026-11-18 and its closing review dated 2026-11-22. The underlying searches focused on repository instructions, long-context and retrieval comparisons, state revisions, and benchmark coverage of multi-session work. This article selects studies with interpretable comparators and uses the recorded versions. It is a narrative synthesis with no pooled effect estimate. A scored QA answer, a passing repository test and an artifact judged by a rubric are treated as distinct outcomes. Most comparisons discussed here were available as preprints or workshop papers in the project registry.
+
+The search terms, study details and source assessments are available in the tagged project materials. \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/1-state-of-the-art/notes/2026-11-18/rq1.md\#search-and-verification-record}{Memory source review} · \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/1-state-of-the-art/notes/2026-11-22/closing.md}{Closing search} · \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/1-state-of-the-art/sources.md}{Source registry}
+
+\section{What the Evidence Shows}\label{what-the-evidence-shows}
+
+\subsection{Repository Instructions and Owner Control}\label{repository-instructions-and-owner-control}
+
+Generated instruction files increased mean inference cost by 20\% on SWE-bench Lite and 23\% on CTXbench in comparisons by Gloaguen et al.~Changes in test resolution were inconclusive. Lulla et al.~studied existing \texttt{AGENTS.md} files on 124 previously merged small pull requests and reported a 28.6\% lower median time and 16.6\% fewer median output tokens. That study did not measure systematic test resolution or reviewer acceptance. The studies varied the origin of the instructions and the outcomes they measured. \citep{gloaguen-2026-agentsmd, lulla-2026-agentsmd}
+
+MemoSync compared three ways of managing memory with 132 participants across four sessions on two related rental-app projects. Mean rubric scores were 59.8\% with user-reviewed, scoped memory, 51.1\% with editable Markdown loaded automatically, and 47.7\% with automatic memory. The study did not detect a difference in active time (\emph{p} = .200). Its interface also enabled corrections during the task, and gains appeared in the first session, so the comparison leaves the independent contribution of persistent structure open. \citep{zhang-2026-memosync}
+
+\subsection{Full History, Retrieval and Prepared Context}\label{full-history-retrieval-and-prepared-context}
+
+MemDerive reports 79.84\% accuracy with full history for GPT-5.6 Sol on 1,503 synthetic workflow queries, versus 58.28\% with BM25 and 48.30\% with Mem0, the best of four memory systems tested there. BM25 and Mem0 changed rank on LongMemEval. These outcomes make full history a credible comparator where it fits and show why the ranking needs to be checked on the intended workload. \citep{gao-2026-memderive}
+
+Memorix reports 64.6\% repository-task resolution with precompiled project context, versus 59.6\% with its best retrieval baseline and 44.4\% without memory on 99 tasks from 12 projects. Its amortized model cost was \$0.099 per assigned task versus \$0.089 without memory, under its reuse assumptions. The authors evaluated their own system, and the accounting covers model work rather than owner maintenance. \citep{zhang-2026-memorix}
+
+On VibeMemBench, frozen experience changed test resolution by 0 to +4.5 percentage points across five solvers, with every reported 95\% interval including zero. The targets were selected for uplift on a reference solver. In MemDev-Bench's 133-task improvement subset, a repository-wide raw-history arm resolved 39.6\% versus 35.3\% without memory, while using 32.86 million versus 6.45 million solver input tokens. Both results are specific to the task selection and the costs each study recorded. \citep{vibemembench-2026, chen-2026-memdevbench}
+
+\subsection{Revising Project State}\label{revising-project-state}
+
+StateMemBench reports a rise from 17.4\% to 29.8\% accuracy when adding explicit supersession marking to extraction with DeepSeek-V4-Flash on synthetic scenarios. On a different diagnostic, StateChangeBench, the authors reported 79.5\% Impact-F1 for StateGraph versus 59.5\% for full context over 40 cases involving propagated invalidation. Removing cascade propagation from StateGraph reduced that score to 45.6\%. These results concern the correctness of state revision and leave acceptance of subsequent project work open. The authors evaluated their own method or benchmark in both studies. \citep{fan-2026-statemembench, stategraph-2026}
+
+The update mechanism can also affect which evidence the agent sees. In tests of Cognee 1.6.2, Qiu and Chen observed mixed old and new evidence during unprotected incremental publication, and partial or failed reads during full rebuild. The experiment measured retrieval with answer generation disabled. A project trial could compare incremental updates with periodic reconstruction from source documents, recording both stale claims used and valid claims removed. \citep{qiu-2026-read-boundaries}
+
+\section{A Comparison on Evolving Projects}\label{a-comparison-on-evolving-projects}
+
+Replay the same project history in paired configurations. Give both arms the same model, harness, tools and starting artifacts. The first arm uses ordinary versioned files with hand-written instructions. The second uses structured state in the same repository. Start each session without an earlier transcript and give the agent only the evidence available at that checkpoint. Include a routine update, conflicting instructions from sources of different authority, a correction recorded after it became effective, and a reversal affecting dependent work.
+
+Use full history as a separate reference where it fits. Hold native memory settings constant and check what each configuration actually reads and writes, including delayed persistence. Measure the fraction of assigned tasks with an accepted delivery by prespecified times and record automatic test results separately. Charge owner time for setup, correction and review, and model costs for capture, upkeep and recall. Report uncertainty over paired project episodes. \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/0-framing/methodology.md\#measurement}{Sentinel measurement protocol}
+
+\section{Limitations and Conclusion}\label{limitations-and-conclusion}
+
+This review selects studies that inform a comparison. The source set varies in task design, model, exposure to prior work and accounting. Several authors evaluate their own systems or benchmarks. The reported percentages therefore describe their individual settings. Sentinel has yet to measure the proposed comparison.
+
+The most informative first test is whether the same project can deliver more accepted work with structured state than it can with well-maintained files. The strongest reason to test the added structure is a history in which dates, authority and dependent decisions matter. Its case for adoption depends on whether it saves enough time or improves enough deliveries to justify its upkeep.
+
+\section*{Impact Statement}
+
+Persistent project memory could reduce repeated work across sessions.
+It can also retain sensitive information or propagate an outdated
+decision. The proposed evaluation calls for checking which information
+is available at each checkpoint and measuring incorrect reuse alongside
+accepted delivery and owner effort.
+
+\section*{AI Disclosure Statement}
+
+OpenAI Codex assisted with the underlying literature searches and synthesis
+and drafted this manuscript from the Sentinel memory review. The draft was
+checked against the dated source notes and registry, and the bibliography
+links were checked against versioned primary records.
+
+\bibliographystyle{icml2027}
+\bibliography{references}
+
+\end{document}
