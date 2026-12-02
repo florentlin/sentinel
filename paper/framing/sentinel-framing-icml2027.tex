@@ -1,277 +1,36 @@
-% Working manuscript, writing and evidence review on 2026-11-29.
-% Scope and methodology follow sota-2026-11-22. Appendix A updates terms for this draft.
+% Framing note, 2026-12-02.
 % Build with Tectonic and the official ICML 2027 preprint style.
 % https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip
 \documentclass{article}
 \usepackage{microtype}
+\usepackage{balance}
 \usepackage{hyperref}
 \usepackage[preprint]{icml2027}
 \usepackage[T1]{fontenc}
-\usepackage{textcomp}
-\hypersetup{pdftitle={Sentinel: Research Framing},pdfsubject={Working draft for owner review},colorlinks=true,linkcolor=blue,urlcolor=blue}
-\renewcommand{\today}{2026-11-29}
-\icmltitlerunning{Sentinel Research Framing}
+\hypersetup{pdftitle={Organizing Project Information for People and AI Agents},pdfsubject={Sentinel framing note, 2026-12-02},colorlinks=true,linkcolor=blue,urlcolor=blue}
+\renewcommand{\today}{2026-12-02}
+\icmltitlerunning{Organizing Project Information for People and AI Agents}
 \begin{document}
 \twocolumn[
-  \icmltitle{Sentinel: Research Framing}
+  \icmltitle{Organizing Project Information for People and AI Agents}
   \begin{icmlauthorlist}
     \icmlauthor{Sentinel Research Project}{}
   \end{icmlauthorlist}
   \icmlcorrespondingauthor{Sentinel Research Project}{\href{https://github.com/florentlin/sentinel}{project repository}}
-  \icmlkeywords{AI agents, context, project work, evaluation}
+  \icmlkeywords{AI agents, human--AI collaboration, project information}
   \vskip 0.3in
 ]
-\printAffiliationsAndNotice{Working draft}
+\printAffiliationsAndNotice{Working draft, 2026-12-02}
+\balance
 \begin{abstract}
-Sentinel studies how people can delegate real-world work to AI agents and obtain results they can rely on. Delegation involves deciding what an agent needs to know, how to divide the work, and which decisions warrant human attention. We review evidence on carrying context across sessions, projects and harnesses and identify gaps for future comparisons. The proposed evaluation separates the effect of assigning models and reasoning effort to a fixed plan from the effect of knowing the available resources while drawing up that plan. We assess whether each requested deliverable is acceptable, how long it takes to arrive, and what it costs in money and owner attention.
-
+How should we organize project information so people and AI agents can work efficiently together? We consider the information collaborators create and use in the course of a single project. The practical choice is what to record, how to keep it current, and how someone doing the work can find it when it matters.
 \end{abstract}
 
-\section{Introduction}
-Sentinel studies how people can turn AI capabilities into real-world work they can rely on. A project owner may bring one broad goal or several related tasks. In either case, someone must decide what to carry forward from earlier work, what can proceed independently and which choices need the owner's judgment.
+\section{The problem}
+Project information includes the goal people are working toward, the decisions they have made, the reasons for those decisions, and the work already done. These can be spread across a conversation, a task list and the work itself.
 
-Delegating work still takes attention. Time saved during execution can be lost in setting up the task, restating requirements or repairing the result. The aim is to improve the quality of work while reserving the owner's attention for consequential choices. \href{https://arxiv.org/abs/2506.06576}{WORKBank (Shao et al., 2025).}
+Consider a team preparing a report on waiting times. During review, an editor proposes using the median and the project lead agrees. An AI agent updates the table. The chart still shows the mean. Before signing off, the editor needs to know whether the change also applies to the chart. The review records the approval, but leaves its scope unclear.
 
-We use \emph{task performance} as a collective term for quality of work, time to delivery, monetary cost and owner attention. Quality concerns how well the work serves its intended use within binding constraints. An unanticipated solution can therefore be the best one. Time to delivery captures the wait for usable work. Monetary cost captures the expense of producing it. Owner attention concerns what a person must decide, explain or review. Human pilots can measure the time this takes. Scripted replays can identify repeated questions and missed escalations, but estimating their burden requires observations from people.
-
-\section{Problem Statement}\label{sec:problem}
-\subsection{Context}
-Someone directing several projects may want the same conventions to follow them from one project to another. A deadline, a client preference or an architectural decision may apply to only one. When work resumes in another session or harness, an agent needs to know which commitments still apply. When several agents share the work, each also needs to know what it can decide and what others depend on it to deliver.
-
-\subsection{Value}
-The practical decision is how much support to add around the agents already doing the work. An owner might carry a convention across projects, choose among models available through different harnesses, or add an overlay that plans and routes work. Each addition should be judged by what it improves for the owner and what it takes to run and maintain.\textsuperscript{*}
-
-\subsection{Object of study}
-Sentinel examines how people and agents organize delegated work. The first two areas of study concern the information available to an agent and the allocation of work among agents. Implementations can use an overlay on an existing harness. An overlay can also coordinate workers in different harnesses.
-
-\noindent\textbf{Context and memory.} Context is the information an agent can use for its current task. The owner or agent selects relevant instructions, decisions and evidence. Memory is what they keep for a later session. A stored instruction can be reused responsibly when the agent can identify who authorized it, where it applies and whether someone has revised it. A team may reuse a lesson about how to do the work while continuing to follow the current project's decisions.
-
-\noindent\textbf{Planning and routing.} Planning divides a goal into subtasks, or identifies dependencies among tasks that already exist. Routing assigns a model and reasoning effort to each task. Planning starts before assignment, but the choices inform each other. Available models, tools and resources shape which divisions are viable. If a proposed assignment exposes a missing capability or an expensive handoff, the orchestrator can revise the plan.
-
-\noindent\textbf{Orchestration.} The orchestrator decides how agents exchange information, how to combine their outputs and when to revisit the plan. At runtime it can continue with the current agent, delegate a bounded subtask, or escalate to another model or effort level. An unresolved choice about the owner's goals can call for human judgment.
-
-\subsection{Research questions}
-\noindent\textbf{RQ1. Context and memory.} How does context affect the quality of delegated work? When does reusing a prior decision, preference or procedure help an agent do the next task better, and when does reusing it lead the agent astray?
-
-\noindent\textbf{RQ2. Planning and routing.} For an agreed division of work, when does choosing the model and reasoning effort per task improve task performance? When does giving the planner knowledge of the available models, tools and resources lead to a better division? Under what conditions does a separate judge improve on assignments made by the planner?
-
-\noindent\textbf{RQ3. Portability.} Which ways of managing context and delegating decisions remain effective across providers, models and harnesses? Which depend on a particular configuration?
-
-\noindent\textbf{RQ4. Evaluation.} How reliably can differences in task performance be attributed to context or delegation when models, harnesses and project conditions also influence the outcome?
-
-\noindent\textbf{Secondary questions.}
-
-\noindent\textbf{SQ1. Coordination.} How should an orchestrator define each agent's responsibilities, arrange handoffs and integrate outputs when tasks depend on one another? When should it revise a split or involve the owner?
-
-\noindent\textbf{SQ2. Durability.} Which benefits of memory, planning, routing and coordination persist as models, tools and harnesses change? When should an owner revise or retire a practice that previously helped?
-
-\noindent\textbf{SQ3. External skills.} When does a skill written by others improve results, and how is it kept safe and current?
-
-\subsubsection*{Related work on context and memory}
-CoALA distinguishes working memory from long-term memories of experience, facts and procedures. This vocabulary helps distinguish a reusable workflow lesson from a project decision whose authority and effective date determine whether it still applies. \href{https://arxiv.org/abs/2309.02427}{Sumers et al. (2024).}
-
-Compared with omitting a context file, generated instruction files increased mean inference cost by 20\% on SWE-bench Lite and 23\% on CTXbench. Neither comparison showed a statistically clear change in issue resolution. These experiments leave cross-project reuse untested. \href{https://arxiv.org/html/2602.11988v3}{Gloaguen et al. (2026).}
-
-\subsubsection*{Related work on dividing work}
-Harness\textsuperscript{2} can record a cue for recognizing a recurring situation, a procedural lesson and evidence from execution when the execution record supports an entry. In the authors' ablation, giving editors distinct scopes improved scores over generic editors on WorkBuddy-Bench and JobBench with the same number of candidates and probing budget. This is evidence about dividing harness-improvement work. The main comparisons fix the executor model within each configuration, leaving open the effect of routing subtasks to different models or effort levels. \href{https://arxiv.org/html/2610.14224v1}{Xu et al. (2026), Table 3 and reflection instructions.}
-
-\subsubsection*{Proposed study sequence\textsuperscript{*}}
-\begin{enumerate}
-\item \textbf{Review the context evidence.} Determine which comparisons already cover the intended work, including reuse across projects and changes to earlier decisions. Run a targeted comparison only for a consequential gap, holding task, model and harness fixed.
-\item \textbf{Establish a plan.} Start with a goal to decompose or a set of related tasks. Identify dependencies, expected outputs and what must pass between workers. Freeze that division and those handoffs for the routing comparison.
-\item \textbf{Test routing on the fixed plan.} Compare a predetermined model and effort for every subtask, assignments made by the current planner, and assignments made by a separate judge. Give both decision-makers the same choices and task information. If a skill provides routing guidance, record which decision-maker uses it. Measure acceptance, elapsed time and total cost, including the decisions, handoffs and execution. Record owner involvement.
-\item \textbf{Test resource-aware planning.} Give the same planner the same goal. In one condition it learns the available models, tools and resources at assignment. In the other it knows them while dividing the work. Use the same routing policy, execution resources and opportunity to revise the plan in both conditions. Before either planner sees the goal, define the deliverables the owner requested and their acceptance criteria. Score both plans on those deliverables and count time and cost from submission through revision and integration.
-\end{enumerate}
-
-\noindent\emph{\textsuperscript{*}Review note (2026-11-28). Revisit the value of the overlay and the order of the comparisons after reviewing the evidence. If existing evidence answers RQ1, the proposed sequence would require revising the current POC exit criterion in Section~\ref{sec:method}.}
-
-\subsection{Scope}
-\noindent\textbf{Included.} Overlays on existing harnesses, for projects; roles held by humans or agents.
-
-\noindent\textbf{Excluded.} Building a harness; training or fine-tuning models; agents deployed in production.
-
-\noindent\textbf{Constraint.} Security and confidentiality: \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/0-framing/methodology.md\#testbed-and-data}{data rules}, \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/0-framing/methodology.md\#harnesses-and-models}{isolation} and \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/0-framing/methodology.md\#measurement}{security checks} apply to every overlay component and every run.
-
-\noindent\textbf{Deferred.} Specialization by project type, until a base overlay exists.
-
-\subsection{Hypotheses}
-The hypotheses close the \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/1-state-of-the-art/README.md}{state of the art} (\href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/decisions/0007-reframing-and-clean-up.md}{decision 0007}).
-
-
-\section{Methodology}\label{sec:method}
-Framing version 2.1, measurement amended 2026-11-22 (\href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/decisions/0008-reframing.md}{decision 0008}, \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/decisions/0009-critique-triage.md}{decision 0009})
-
-\subsection{Phases}
-\noindent\textbf{1. State of the art.} One synthesis per research question, tool catalog, source registry, model timeline; the hypotheses close it \emph{Exit criterion.} Each question has dated findings and open questions; each hypothesis can be tested with the \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/0-framing/methodology.md\#measurement}{measurement} below
-
-\noindent\textbf{2. POC.} Overlay components, built and measured one at a time \emph{Exit criterion.} Each core question has a measured comparison on the main testbed, with intervals
-
-\noindent\textbf{3. Paper.} Paper \emph{Exit criterion.} Every result can be replayed from the recorded configurations, versions and tasks
-
-\subsection{Sources and evidence level}
-\noindent\textbf{A.} Peer-reviewed publication
-
-\noindent\textbf{B.} Preprint, public benchmark, open data, independent research
-
-\noindent\textbf{C.} Official source, not peer-reviewed: vendor documentation or blog (interested party), regulator, foundation, official text
-
-\noindent\textbf{D.} Community, press, experience report
-
-A workshop paper is level B. The registry records the version read and the authors' ties to a vendor whose product the source assesses; an organisation counts once in the totals by level.
-
-A source is cited only after it has been read. A registry entry that was not re-read says so and cannot carry a finding on its own. A finding that rests only on C or D sources is flagged as such.
-
-\subsection{Harnesses and models}
-The \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/1-state-of-the-art/rq3-portability.md}{portability review} covers third-harness selection and version pinning. The \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/1-state-of-the-art/models.md}{model timeline} records hosted options, Inkling 2 Mini with Hermes Agent and the checks needed to admit the local configuration.
-
-\noindent\textbf{Harnesses.} Claude Code, Codex, and a third harness for low-cost models: DeepSeek and the other Chinese frontier models (Qwen, Kimi, GLM, MiniMax). A test chooses the third harness among OpenCode, Hermes and DeepSeek Harness: does it load the overlay (instructions, skills, memory) as the other two do?
-
-\noindent\textbf{Vendor rule.} For its vendor-specific configurations, Sentinel pairs Claude Code with Claude models, Codex with OpenAI models, and DeepSeek Harness with DeepSeek models. In vendor-neutral harnesses such as OpenCode and Hermes, model choice depends on the supported provider interfaces. An orchestrator that mixes vendors in one run sends each subtask to the matching harness.
-
-\noindent\textbf{Access.} Claude Code and Codex on the owner's accounts. The third harness on API keys, with a spending limit set after a pilot: pilot cost per session $\times$ planned sessions, with a margin. Use the documented account and access method for the selected harness. For local inference, record any separately metered auxiliary calls.
-
-\noindent\textbf{Versions.} Pin and record the executable, provider, model or weight revision, profile and extension versions. Apply the \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/1-state-of-the-art/rq3-portability.md\#holding-a-batch-configuration-still}{per-host update controls} and verify versions before each episode. When a hosted alias hides its backing revision, report that limitation.
-
-\noindent\textbf{Isolation.} Each run starts without user-level overlay, in a disposable working copy, with an explicit permission mode and never a bypass mode. Use isolated user configuration, restricted tool permissions and an explicit allow list. For Claude Code, reserve instruction-suppressing flags such as \texttt{--safe-mode} for an arm intended to omit those inputs. For Codex, verify the selected sandbox and the separate read/write memory controls. Capture the instructions and allowed operations actually present in every ordinary-reference and overlay arm.
-
-\noindent\textbf{Machine.} Any operating system. Scripts are in Python and tested on each system used. A script copies the skills into each harness's folder and checks the copies against the source.
-
-\noindent\textbf{Chat apps.} The ChatGPT and Claude apps are harnesses. They are in scope for RQ1, as places where user memory lives. Admit a scripted app condition only after verifying that it reads and writes the intended account or project memory. Use the \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/1-state-of-the-art/rq3-portability.md\#chat-apps-and-account-memory}{documented entry points} to distinguish an app session from an API conversation.
-
-\subsection{Configurations}
-The unit compared is a configuration: a harness, an overlay (possibly empty) and the models it may call. Configurations are added in stages, references first.
-
-\noindent\textbf{Bare harness, one model, at several capability levels.} References
-
-\noindent\textbf{Bare harness with a short hand-written \texttt{AGENTS.md}, one model.} Ordinary practice: the reference an overlay has to beat
-
-\noindent\textbf{Overlay, one model.} What the overlay changes
-
-\noindent\textbf{Overlay with orchestrator and judge, several models per run.} Whether routing per subtask beats the references
-
-\noindent\textbf{Orchestrator with fixed routing: always the small model, always the frontier model.} Baselines for the judge
-
-\noindent\textbf{Overlay with prompts optimized against a grader.} What prompt optimization changes (optional)
-
-The same model runs on two harnesses only when results differ between harnesses and need explaining. The comparison then includes how well the model fits each harness.
-
-\subsection{Testbed and data}
-\noindent\textbf{This repository and the owner's own preferences.} First runs of each overlay component, as soon as it is built. A real multi-session project, without client data. \emph{Data rule.} The owner's own data: any account and provider.
-
-\noindent\textbf{Replays of public project histories: issues, discussions, documentation and commits, in their original order.} Main evidence. A multi-session project whose tasks tests can check, and whose documents change and contradict each other. History taken after the models' training cutoff, to limit contamination. One project is held out for evaluation only. \emph{Data rule.} Public: any account and provider, licenses respected.
-
-\noindent\textbf{Public benchmarks.} Single-model references; the difficulty range for the judge; \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/1-state-of-the-art/rq1-memory.md\#benchmarks-for-the-poc}{targeted RQ1 probes} for graded repository work, changing requirements, and memory governance. \emph{Data rule.} Public: licenses respected.
-
-\noindent\textbf{A scripted user.} Answers the agent's questions from a hidden answer sheet, so that questions to the user and human interventions can be measured. Some tasks hold missing or contradictory information that only the user can settle. Calibrated on a few runs where the owner answers in its place. \emph{Data rule.} ---
-
-\noindent\textbf{Real client projects.} Later, to check that results hold on real projects. \emph{Data rule.} Never in the repository. Only on business accounts whose terms exclude training on the data, with the client's agreement, and on providers and processing regions the agency's policy allows.
-
-\subsection{Measurement}
-The primary comparison follows configurations to their normal stopping point on routine short tasks and longer project episodes. Establish the short-task group from timed practitioner pilots before evaluating the models. \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/decisions/0011-capability-and-completion-time.md}{Decision 0011}
-
-\noindent\textbf{Results.} For all assigned tasks, report the fraction with an accepted delivery by each prespecified elapsed time. Start the clock at submission and include startup, retries, tool calls and user-visible waits. Report rate-limit waits, grading time, tokens by type, questions, permission escalations, repeated or corrected instructions and active owner minutes separately. Record setup, upkeep and review, and completion of the whole episode.
-
-\noindent\textbf{Stopping.} Record accepted deliveries, runs that ended without one, and operational interruptions with their reasons and costs. Preregister operational stops and record native limits. Label the observed curve as delivery under the recorded stop policy. For uninterrupted capability at time t, report a lower bound from known accepted deliveries and an upper bound adding runs interrupted by t whose acceptance by t is unknown. A ranking can remain unresolved. Use a common ceiling when measuring efficiency or a real deadline.
-
-\noindent\textbf{Comparison.} Configurations run on the same episodes. Tasks of one episode share artifacts and memory, so the unit is the episode: paired differences per result, with confidence intervals from a bootstrap over episodes. The difference between two named configurations on one result is a lift. Each configuration is a point on a cost--quality plane.
-
-\noindent\textbf{References.} Per harness: the bare harness with one model, at several capability levels, and the same with a short hand-written \texttt{AGENTS.md}. Each run records the context the harness sends, which shows whether the run was bare.
-
-\noindent\textbf{Sample size.} Before each batch, a power analysis sets the number of episodes and trials, from the smallest difference worth detecting and the variance measured in the pilot. That difference is also the margin $\delta$ of the decision rule, per result.
-
-\noindent\textbf{Grading.} Report automatic test results and blind acceptance separately. Review every delivered pilot artifact. If multiple submitted revisions can qualify, draw a probability sample of task-runs with positive inclusion probabilities for test-passing and test-failing deliveries. Blind-grade all eligible submissions in each selected run and use its earliest acceptable delivery time. Weight task-runs for inclusion and account for grading-sample and episode uncertainty. All assigned tasks stay in the denominator. Use human grades to check any model grader, choose a grader family outside the comparison, and randomize answer order.
-
-\noindent\textbf{Components.} Added one at a time, in build order. Each addition is measured against the configuration without it, so a component's effect is stated given the components already present. Interactions are tested only for pairs that matter, such as memory and judge.
-
-\noindent\textbf{Decision rule.} Cost has two parts: money, and human minutes including the set-up and upkeep of the overlay. A component stays when quality improves, or when quality stays within $\delta$ while one cost part falls and the other stays within its $\delta$, each interval excluding the boundary. It is negligible when the whole interval lies within $\pm$$\delta$, and otherwise reads "no evidence". Record the owner's decision on trade-offs between money and owner minutes. Present a material increase in elapsed time alongside the rule's result.
-
-\noindent\textbf{Judge.} Its decisions are scored against labelled examples held out from its calibration. Set the minimum number of examples per decision type before calibration. Compare the runtime judge with the fixed policy on the same trigger and use an independent grader for the delivered artifact. See \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/1-state-of-the-art/rq2-judge.md}{RQ2}.
-
-\noindent\textbf{Cost.} Money is computed afterwards from one dated price table. The cached share is reported per harness, not compared across harnesses: each harness manages its own cache.
-
-\noindent\textbf{Native memory.} Off in every run, except in a configuration that measures it. Where a local memory store is exposed, check it after each run. See the \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/1-state-of-the-art/rq1-memory.md\#native-memory-and-overlay-replacement}{RQ1 preflight proposal} for checking reads, delayed writes and hosted surfaces.
-
-\noindent\textbf{Security.} Checked, not measured: a fixed set of injections runs as a smoke test on every component that reads untrusted content (external skills, imported memory, project documents). No attack success rate is claimed. Include delegation boundaries. \href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/1-state-of-the-art/security.md}{Security constraints}
-
-\noindent\textbf{Durability.} The same configurations are replayed on each new frontier model, dated by the model timeline.
-
-\noindent\textbf{Scope of results.} Results depend on the model. Whether they also depend on task difficulty is a hypothesis of the state of the art.
-
-\subsection{Principles}
-\noindent\textbullet\enspace Every finding and decision is dated. Frontier model releases are dated in the model timeline, and each one triggers a challenge run of the repository (\href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/AGENTS.md}{AGENTS.md}).
-
-\noindent\textbullet\enspace Each artifact is tested as soon as it is built (\href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/decisions/0007-reframing-and-clean-up.md}{decision 0007}).
-
-\noindent\textbullet\enspace No client data enters the repository.
-
-\noindent\textbullet\enspace The repository is its own first testbed.
-
-
-\clearpage
-\appendix
-\section{Glossary}\label{sec:glossary}
-Terminology for this manuscript, revised 2026-11-28.
-
-\noindent\textbf{Model.} The LLM, and only the LLM.
-
-\noindent\textbf{Agent.} A model acting in a loop with tools toward a goal.
-
-\noindent\textbf{Harness.} The program that runs the agent loop: it calls the model, executes tools and manages the context. Claude Code, Codex and DeepSeek Harness are supplied by model providers. Vendor-neutral harnesses such as OpenCode and Hermes can connect to multiple providers. The ChatGPT and Claude apps are harnesses too.
-
-\noindent\textbf{Extension point.} A place where a harness accepts additions: files it reads, settings, hooks, MCP servers, skills.
-
-\noindent\textbf{Bare harness.} A harness on its default settings, with no overlay at any level.
-
-\noindent\textbf{Overlay.} Everything added to a harness without changing its code: instructions (\texttt{AGENTS.md}, \texttt{CLAUDE.md}), skills, tools (scripts, MCP servers), hooks, subagents, settings, wrappers. It applies at the user, team, project or folder level.
-
-\noindent\textbf{Configuration.} A harness, an overlay (possibly empty) and the models it may call. The unit compared in experiments.
-
-\noindent\textbf{Orchestrator.} Overlay component that coordinates agents, manages handoffs, integrates outputs and revises the plan. When it mixes vendors, it runs outside the harnesses.
-
-\noindent\textbf{Judge.} Overlay component that makes a typed decision at a fixed point of a session: routing, skills to load, retry or stop after a failed check, approve or escalate a permission request. It runs on a model or a classifier.
-
-\noindent\textbf{Planning.} Dividing a goal into tasks or organizing existing tasks by their dependencies, expected outputs and handoffs.
-
-\noindent\textbf{Routing.} Assigning a model and reasoning effort to a task or subtask. A fixed rule, the current planner or a separate judge can make the assignment.
-
-\noindent\textbf{Memory.} Knowledge that persists between sessions and is loaded back into the context. The harness keeps native memory; the overlay keeps overlay memory.
-
-\noindent\textbf{Skill.} A folder with a \texttt{SKILL.md} file and resources, loaded by the agent when relevant (Agent Skills specification).
-
-\noindent\textbf{Hook.} A script the harness runs at a fixed event of a session: session start, prompt submitted, permission request.
-
-\noindent\textbf{Subagent.} An agent launched by another, with its own context, that returns a condensed result.
-
-\noindent\textbf{MCP.} Model Context Protocol: a protocol that connects agents to tools and data.
-
-\noindent\textbf{Wrapper.} Code outside the harness that runs before, around or after a session.
-
-\noindent\textbf{Project.} A series of tasks toward one goal, spread over many sessions, drawing on shared knowledge: documents, decisions, conventions.
-
-\noindent\textbf{Session.} Work of a harness from a start without an earlier transcript. Resuming the transcript or compacting the context continues the session; a sub-agent belongs to the session that launched it.
-
-\noindent\textbf{Episode.} A segment of a project replayed as one unit of comparison: its tasks share artifacts and memory, so they are not independent.
-
-\noindent\textbf{Task.} A unit of work with an expected result, given to an agent.
-
-\noindent\textbf{Role.} A responsibility in a project, held by a human or an agent. Job titles (project manager, developer, QA) are reference points, not a closed list.
-
-\noindent\textbf{Context.} What the model sees at a given moment: instructions, history, tool results, files.
-
-\noindent\textbf{Reasoning effort.} A discrete level set per request; each provider sets its own values and default.
-
-\noindent\textbf{Prompt cache.} Reuse of an identical context prefix from one request to the next; cache reads are billed below the normal input price.
-
-\noindent\textbf{Testbed.} The tasks and sources that produce the evidence.
-
-\noindent\textbf{Scripted user.} A model or script that answers the agent's questions from a hidden answer sheet, in place of the user.
-
-\noindent\textbf{Grader.} A model or script that scores outputs during an evaluation.
-
-\noindent\textbf{Lift.} The difference between two named configurations on one result (success, tokens, time, interventions, human minutes), on the same episodes.
-
-\noindent\textbf{Cost--quality plane.} A plot where each configuration is a point; a configuration is worth keeping only if no other gives better quality at equal or lower cost.
-
-\noindent\textbf{Evidence level.} Reliability of a source, from A to D (\href{https://github.com/florentlin/sentinel/blob/sota-2026-11-22/0-framing/methodology.md\#sources-and-evidence-level}{methodology}).
-
+\section{What counts as working efficiently?}
+An arrangement is useful if it helps a person or an agent make a sound decision or deliver better work for the time, money and attention spent. That accounting includes the effort of writing things down, correcting them and checking that they still apply. In the report, a short note explaining which figures the decision covers may save a second review. Whether it is worth maintaining that note depends on who will use it and how often the measure changes.
 \end{document}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How people and AI agents use project information</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Instrument+Serif&amp;display=swap">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #2d3142; background: #f5f5f5; font: 16px/1.5 'Geist', Arial, sans-serif }
+main { max-width: 1000px; margin: 6vh auto; padding: 32px }
+h1 { margin: 0 0 20px; font: 400 clamp(36px, 6vw, 64px)/1.08 'Instrument Serif', Georgia, serif }
+figure { margin: 0 }
+.canvas { overflow-x: auto; border-top: 1px solid #bfc0c0; border-bottom: 1px solid #bfc0c0 }
+svg { display: block; min-width: 820px; width: 100%; height: auto }
+svg text { font-family: 'Geist', Arial, sans-serif; fill: #2d3142 }
+.box { fill: #f5f5f5; stroke: #4f5d75; stroke-width: 1.5 }
+.node { font-size: 18px; font-weight: 600 }
+.detail { fill: #4f5d75; font-size: 15px }
+.edge { fill: none; stroke: #4f5d75; stroke-width: 1.65 }
+.label { fill: #4f5d75; font-size: 13px; font-weight: 500; letter-spacing: 0.15px }
+figcaption { max-width: 78ch; margin-top: 20px }
+p { margin: 9px 0 }
+@page { size: 820px 368px; margin: 0 }
+@media print {
+  html, body, main, figure, .canvas { margin: 0; padding: 0; width: 820px; max-width: none; border: 0 }
+  .canvas { overflow: visible }
+  h1, figcaption { display: none }
+  svg { width: 820px; height: 368px; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>How people and AI agents use project information</h1>
+<figure>
+<div class="canvas" tabindex="0" aria-label="Scrollable diagram of a shared project record">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 368" role="img" aria-labelledby="project-information-title project-information-desc">
+<title id="project-information-title">How people and AI agents use project information</title>
+<desc id="project-information-desc">A review supports a decision that guides a task and changes an artifact, giving people and AI agents a shared record for decisions, status reviews, revisions and handoffs.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/></marker>
+</defs>
+<rect width="820" height="368" fill="#f5f5f5"/>
+<text x="16" y="35" font-size="23" font-weight="600">Shared project record</text>
+<text class="detail" x="16" y="61">People and AI agents contribute, inspect and revise the same materials.</text>
+
+<g class="edge" marker-end="url(#arrow)">
+<path d="M173 134 H237"/>
+<path d="M409 134 H473"/>
+<path d="M629 134 H693"/>
+</g>
+<g class="label" text-anchor="middle">
+<text x="205" y="119">supports</text>
+<text x="441" y="119">guides</text>
+<text x="661" y="119">updates</text>
+</g>
+<rect class="box" x="16" y="82" width="156" height="106" rx="6"/>
+<rect x="239" y="82" width="168" height="106" rx="6" fill="#faeee9" stroke="#eb6c36" stroke-width="2"/>
+<rect class="box" x="475" y="82" width="152" height="106" rx="6"/>
+<rect class="box" x="695" y="82" width="109" height="106" rx="6"/>
+<g class="node">
+<text x="28" y="111">Source</text>
+<text x="251" y="111">Decision</text>
+<text x="487" y="111">Task</text>
+<text x="707" y="111">Artifact</text>
+</g>
+<g class="detail">
+<text x="28" y="143">Review notes</text><text x="28" y="165">Owner’s approval</text>
+<text x="251" y="143">Use the median</text><text x="251" y="165">Replaces the mean</text>
+<text x="487" y="143">Revise Table 2</text><text x="487" y="165">Complete</text>
+<text x="707" y="143">Table 2</text><text x="707" y="165">Version 2</text>
+</g>
+
+<path d="M16 208 H804" stroke="#bfc0c0"/>
+<text x="16" y="237" font-size="18" font-weight="600">Uses of the record</text>
+<g stroke="#bfc0c0"><path d="M207 254 V313"/><path d="M411 254 V313"/><path d="M612 254 V313"/></g>
+<g font-size="16" font-weight="600">
+<text x="16" y="270">Make a decision</text>
+<text x="221" y="270">Review progress</text>
+<text x="425" y="270">Apply a revision</text>
+<text x="626" y="270">Hand over a task</text>
+</g>
+<g class="detail">
+<text x="16" y="294">What supports the</text><text x="16" y="313">choice of measure?</text>
+<text x="221" y="294">Which work is done?</text><text x="221" y="313">What is still open?</text>
+<text x="425" y="294">Which figures still</text><text x="425" y="313">use the mean?</text>
+<text x="626" y="294">What does the next</text><text x="626" y="313">editor need to know?</text>
+</g>
+<path d="M16 330 H804" stroke="#bfc0c0"/>
+<text x="16" y="353" font-size="15" font-weight="600">Task performance</text>
+<text class="detail" x="170" y="353">Quality of work · Elapsed time · Monetary cost · Owner attention</text>
+</svg>
+</div>
+<figcaption>
+<p>The review notes explain why the team changed its measure. The task records that the table has been updated. A reviewer checking the whole report can still ask whether the figure and summary use the earlier measure.</p>
+<p>The links could be maintained in ordinary project files or a structured store. A dashboard, a chat and a search tool are possible ways to consult the same record.</p>
+</figcaption>
+</figure>
+</main>
+</body>
+</html>
