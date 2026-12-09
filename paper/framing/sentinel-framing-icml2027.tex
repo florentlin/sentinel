@@ -1,14 +1,16 @@
-% Framing note, 2026-12-02.
+% Framing note, updated 2026-12-07.
 % Build with Tectonic and the official ICML 2027 preprint style.
 % https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip
+% Build from paper/framing so the two knowledge/ figure paths resolve.
 \documentclass{article}
 \usepackage{microtype}
-\usepackage{balance}
+
+\usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage[preprint]{icml2027}
 \usepackage[T1]{fontenc}
-\hypersetup{pdftitle={Organizing Project Information for People and AI Agents},pdfsubject={Sentinel framing note, 2026-12-02},colorlinks=true,linkcolor=blue,urlcolor=blue}
-\renewcommand{\today}{2026-12-02}
+\hypersetup{pdftitle={Organizing Project Information for People and AI Agents},pdfsubject={Sentinel framing note, 2026-12-07},colorlinks=true,linkcolor=blue,urlcolor=blue}
+\renewcommand{\today}{2026-12-07}
 \icmltitlerunning{Organizing Project Information for People and AI Agents}
 \begin{document}
 \twocolumn[
@@ -20,8 +22,8 @@
   \icmlkeywords{AI agents, human--AI collaboration, project information}
   \vskip 0.3in
 ]
-\printAffiliationsAndNotice{Working draft, 2026-12-02}
-\balance
+\printAffiliationsAndNotice{Working draft, 2026-12-07}
+
 \begin{abstract}
 How should we organize project information so people and AI agents can work efficiently together? We consider the information collaborators create and use in the course of a single project. The practical choice is what to record, how to keep it current, and how someone doing the work can find it when it matters.
 \end{abstract}
@@ -33,4 +35,46 @@ Consider a team preparing a report on waiting times. During review, an editor pr
 
 \section{What counts as working efficiently?}
 An arrangement is useful if it helps a person or an agent make a sound decision or deliver better work for the time, money and attention spent. That accounting includes the effort of writing things down, correcting them and checking that they still apply. In the report, a short note explaining which figures the decision covers may save a second review. Whether it is worth maintaining that note depends on who will use it and how often the measure changes.
+
+\section{Proposed knowledge base}
+\paragraph{Architecture (Figure~\ref{fig:aikb-components}).} Bronze keeps authorized originals and pinned Git references. Curation turns a stored revision into Silver: verbatim excerpts and separately labeled extractions such as candidate decisions. The hybrid index combines keyword and vector search over two kinds of entries: reviewed passages from the Gold wiki and eligible, automatically generated source cards derived from Silver. A card describes one source revision by date, topic, exact identifiers and evidence references. Its unreviewed status matters: it helps locate a record but does not establish that a proposal was adopted.
+
+\paragraph{Data flow (Figure~\ref{fig:aikb-sequence}).} Ingestion writes the authorized original and its provenance to Bronze. Only a successful Bronze commit triggers curation. The notification carries the source ID and revision, not the transcript. Curation uses the pair to load the exact original and writes the derived evidence to Silver. Eligible cards can be indexed before anyone writes a wiki page; wiki publication requires review. Canonical Git remains authoritative for adopted policy.
+
+When a question arrives, search checks access before returning either entry type. The agent cannot browse Bronze or Silver. Instead, it follows a reference through a resolver, which rechecks access and returns the cited evidence or verifies current Git as needed. If neither index entry leads to adequate evidence, the agent reports what it could not verify rather than inferring that the event or decision never occurred.
+
+\clearpage
+\section{Worked examples from Sentinel}
+These walkthroughs use existing Sentinel records. The conclusions were verified against those records; the retrieval steps illustrate the proposed design.
+
+\paragraph{Wiki route: Which writing rule still applies?} The existing project-rules guide points to Decisions 0001 and 0004. A Gold hit would direct the agent to both records. Checking them shows that \href{https://github.com/florentlin/sentinel/blob/00b575a/decisions/0004-english-everywhere.md}{Decision 0004} supersedes item~2 of \href{https://github.com/florentlin/sentinel/blob/00b575a/decisions/0001-structure-and-conventions.md}{Decision 0001}: documentation and AI rules are both in English. It does not replace the rest of 0001. The wiki helps the agent find the right pair; the decisions establish the scope of the change.
+
+\paragraph{Card route: Did Sentinel remove time limits?} A contributor returning to the project asks whether an unfinished task still counts as a failure at a fixed cutoff. Suppose no reviewed wiki page covers the change. Bronze records a reference to the Git revision containing \href{https://github.com/florentlin/sentinel/blob/00b575a/decisions/0011-capability-and-completion-time.md}{Decision 0011}. Once that reference is stored, curation reads the pinned decision and prepares Silver excerpts from its Decision and Consequences sections. An unreviewed source card can then surface the decision ID, date, topic and evidence references before a wiki page is ready.
+
+A Gold-only search may return no relevant evidence. With cards enabled, Hermes can follow the card's reference through the resolver and check the current canonical decision before answering: in the primary comparison, measure elapsed time from submission to delivery of an artifact later judged acceptable. Real deadlines and explicitly budgeted tests keep their limits. The card makes the decision findable; the canonical record determines the answer and its exceptions.
+
+\newpage
+\section{Planned comparison}
+Run the same questions against Gold alone and identical Gold plus eligible cards. Fix the corpus and revisions, permissions, model and ranker, retrieval settings and context settings. Include wiki-covered questions, recent evidence discoverable through cards, detail omitted from the wiki, contradictory evidence, no-answer cases and forbidden evidence.
+
+Score retrieval, answers, citation support and calibrated abstention. Following \href{https://github.com/florentlin/sentinel/blob/00b575a/decisions/0011-capability-and-completion-time.md}{Decision 0011}, measure elapsed time from submission to delivery of an answer later judged acceptable by blind review. Report acceptance by prespecified times over all questions, retaining failures and interruptions. Separate ingestion and maintenance cost from per-question cost. Where available, record retrieved evidence tokens, total model input tokens and peak context separately. The comparison has not been run.
+
+\clearpage
+\onecolumn
+\appendix
+\section{Architecture and data-flow diagrams}
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\linewidth,height=.77\textheight,keepaspectratio]{../../knowledge/architecture-components.png}
+  \caption{Component map. The dashed Bronze-to-curation edge is a post-commit notification; the solid edge carries the retrieved original and its provenance. Reviewed Gold passages and unreviewed source cards feed the same hybrid index. Hermes reaches evidence stores only through the resolver.}
+  \label{fig:aikb-components}
+\end{figure}
+
+\clearpage
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\linewidth,height=.82\textheight,keepaspectratio]{../../knowledge/architecture-sequence.png}
+  \caption{Sequence from transcript intake to a later answer. Read top to bottom: commit the original, notify curation, fetch the exact revision and prepare Silver. Card indexing can precede Gold review. At answer time, search returns authorized entries and the resolver verifies any evidence the agent follows.}
+  \label{fig:aikb-sequence}
+\end{figure}
 \end{document}
